@@ -1,0 +1,73 @@
+-- verify_free_clifford.input -- feasibility probe for supplement/fricas_package_spec.md (prefix FS),
+-- section 3: operator identities checked in the Clifford algebra of a FREE module with a
+-- symbolic bilinear form hold in every rank and over every commutative ring (universal property).
+--
+-- FriCAS 1.4.0 release, CliffordAlgebra(n, K, B) with K = Fraction Polynomial Integer and a
+-- bilinear form B that need not be symmetric: e_i e_j = e_i /\ e_j + B_ij.
+--   P1  MG1 (Magnetismo (4.6.1)-(4.8)): generators cr_alpha, cr_beta, ev_X with
+--       {ev_X, cr_alpha} = s = alpha(X), {ev_X, cr_beta} = b = beta(X)
+--   P2  D is a derivation, M an algebra map up to s, as operator identities (with must-fail variants)
+--   P3  analysis/observer_idempotents.md OI1 and OI3 for bodies X, Y, Z with X^2 = Y^2 = Z^2 = 1
+--       and symbolic symmetric products c_XY, c_YZ, c_ZX
+-- Needs FriCAS (run on Bill Page's server, run_fricas); not run by CI.
+)expose UnittestCount UnittestAux Unittest
+testsuite "free Clifford"
+testcase "P1 MG1 from ev_X and cr_alpha"
+P := Polynomial Integer
+K := Fraction P
+B := matrix([[0, 0, 0], [0, 0, 0], [s, b, 0]]) :: SquareMatrix(3, K)
+A := CliffordAlgebra(3, K, B)
+cra := e(1)$A
+crb := e(2)$A
+evX := e(3)$A
+sA := (s :: K) :: A
+bA := (b :: K) :: A
+U := evX + cra
+D := cra*evX
+M := evX*cra
+testTrue("zero?(evX*evX) and zero?(cra*cra) and zero?(crb*crb)")
+testTrue("zero?(evX*cra + cra*evX - sA) and zero?(evX*crb + crb*evX - bA)")
+testTrue("zero?(cra*crb + crb*cra)")
+testTrue("zero?(U*U - sA)")
+testTrue("zero?(D + M - sA)")
+testTrue("zero?(D*D - sA*D) and zero?(M*M - sA*M)")
+testTrue("zero?(D*M) and zero?(M*D)")
+testTrue("zero?(U*D*U - sA*M)")
+testTrue("zero?(cra*evX*cra - sA*cra) and zero?(evX*cra*evX - sA*evX)")
+testcase "P2 D a derivation, M an algebra map up to s"
+P := Polynomial Integer
+K := Fraction P
+B := matrix([[0, 0, 0], [0, 0, 0], [s, b, 0]]) :: SquareMatrix(3, K)
+A := CliffordAlgebra(3, K, B)
+cra := e(1)$A
+crb := e(2)$A
+evX := e(3)$A
+sA := (s :: K) :: A
+bA := (b :: K) :: A
+D := cra*evX
+M := evX*cra
+testTrue("zero?(D*crb - crb*D - bA*cra)")
+testTrue("zero?(sA*M*crb - (sA*crb - bA*cra)*M)")
+xftestTrue("zero?(M*crb - (crb - bA*cra)*M)")
+xftestTrue("zero?(D*crb + crb*D - bA*cra)")
+testcase "P3 OI1 and OI3 for three bodies"
+P := Polynomial Integer
+K := Fraction P
+G := matrix([[1, cxy, czx], [cxy, 1, cyz], [czx, cyz, 1]]) :: SquareMatrix(3, K)
+A := CliffordAlgebra(3, K, G)
+X := e(1)$A
+Y := e(2)$A
+Z := e(3)$A
+one := 1$A
+h := ((1/2) :: K) :: A
+eX := h*(one + X)
+eY := h*(one + Y)
+eZ := h*(one + Z)
+cxyA := (cxy :: K) :: A
+testTrue("zero?(X*X - one) and zero?(X*Y + Y*X - (2::K)::A*cxyA)")
+testTrue("zero?(eX*eX - eX)")
+testTrue("zero?(eX*Y*eX - cxyA*eX)")
+xftestTrue("zero?(eX*Y*eX - eX)")
+testTrue("zero?(eX*eZ*eY*eX - ((1/8)::K)::A*(one + X*Z)*(one + Z*Y)*(one + Y*X)*eX)")
+xftestTrue("zero?(eX*eZ*eY*eX - ((1/8)::K)::A*(one + X*Y)*(one + Y*Z)*(one + Z*X)*eX)")
+statistics()
