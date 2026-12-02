@@ -104,4 +104,9 @@ not listed in `analysis/INDEX.md`.
   tested in FriCAS 1.4.0 (`src/verify_free_clifford.input`, 19 tests): identities proved in
   the Clifford algebra of a free module with a symbolic bilinear form hold in every rank, so
   MG1 and OI1, OI3 hold in every rank. Requirements, proposed domains, a test corpus with
-  source references, milestones, a wish list and open questions.
+  source references, milestones, a wish list and open questions. §10 takes the design of
+  [fricas-symbolic](https://github.com/billpage/fricas-symbolic) (axiom groups, a ladder of
+  free-algebra normalisers, evaluation by the universal property, Lean mirrors) as the model
+  for a layer shared with that project, uses FriCAS and Lean side by side, and proves MG1, the
+  Galois relation and OI1 for every module in Lean 4 with Mathlib
+  (`lean/Oziewicz/Observers.lean`).
