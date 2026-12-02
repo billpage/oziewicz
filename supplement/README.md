@@ -95,3 +95,13 @@ not listed in `analysis/INDEX.md`.
   Clifford construction with SageMath in `src/verify_clifford_sage.sage` (26 checks) and
   `src/compare_clifford_sage.py`; the observer identities in ranks 2 to 8 and over
   Z, GF(3), GF(2) in `src/verify_observers_sage.sage` (204 checks).
+- **[`fricas_package_spec.md`](fricas_package_spec.md)** (prefix FS). A specification for a
+  FriCAS/Spad package for Oziewicz's operator calculus in abstract form, with no basis and no
+  dimension: Grassmann algebras of forms and multivectors, the operators cr and ev, observers
+  as idempotents, Clifford algebras of an arbitrary bilinear form, Cartan's calculus, and the
+  solving of simple equations. Based on a review of the project's checks and of the
+  translations of *Calculus without Infinitesimals* and *Magnetismo*. Its key observation,
+  tested in FriCAS 1.4.0 (`src/verify_free_clifford.input`, 19 tests): identities proved in
+  the Clifford algebra of a free module with a symbolic bilinear form hold in every rank, so
+  MG1 and OI1, OI3 hold in every rank. Requirements, proposed domains, a test corpus with
+  source references, milestones, a wish list and open questions.
