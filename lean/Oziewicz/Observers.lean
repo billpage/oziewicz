@@ -1,11 +1,9 @@
 /-
-  verify_observers.lean: the observer identities of Oziewicz's *Magnetismo* in Lean 4 and
-  Mathlib, for every module over every commutative ring (no basis, no dimension).
+  Oziewicz/Observers.lean: the observer identities of Oziewicz's *Magnetismo* in Lean 4
+  and Mathlib, for every module over every commutative ring (no basis, no dimension).
 
-  Companion of supplement/fricas_package_spec.md, section 10.3. Checked with
-  `run_lean` (project `scratch`, Lean 4.36.0, Mathlib v4.36.0) on Bill Page's server;
-  this repository has no `lean/` project yet, so this is a scratch-run check, not a
-  recorded result in the sense of the `lean` skill. CI does not run Lean.
+  Companion of supplement/fricas_package_spec.md, section 10.3. Built with `lean_build`
+  (skill `lean`); `lean/Axioms.lean` lists the axioms of each theorem. CI does not run Lean.
 
   Copyright (C) 2026 Bill Page. AGPL-3.0-or-later.
 
@@ -102,6 +100,8 @@ theorem galois (x : L R M) :
 
 end Observers
 
+namespace Observers
+
 /-! ### OI1 of analysis/observer_idempotents.md; FS P3, first identity
 
 In any `R`-algebra (a Clifford algebra of any form, any rank), a body `X` with `X² = 1` and
@@ -128,13 +128,4 @@ theorem OI1 {R A : Type*} [CommRing R] [Ring A] [Algebra R A] [Invertible (2 : R
     congr 1
     linear_combination (⅟2 * c) * h2
 
-#print axioms Observers.U_sq
-#print axioms Observers.D_add_M
-#print axioms Observers.D_sq
-#print axioms Observers.M_sq
-#print axioms Observers.D_M
-#print axioms Observers.M_D
-#print axioms Observers.UDU
-#print axioms Observers.D_cr
-#print axioms Observers.galois
-#print axioms OI1
+end Observers

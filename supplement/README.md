@@ -106,6 +106,7 @@ not listed in `analysis/INDEX.md`.
   MG1 and OI1, OI3 hold in every rank. Requirements, proposed domains, a test corpus with
   source references, milestones, a wish list and open questions. §10 takes the design of
   [fricas-symbolic](https://github.com/billpage/fricas-symbolic) (axiom groups, a ladder of
-  free-algebra normalisers, evaluation by the universal property, Lean mirrors) as the model,
-  and proves MG1, the Galois relation and OI1 for every module in Lean 4 with Mathlib
-  (`src/verify_observers.lean`, scratch run).
+  free-algebra normalisers, evaluation by the universal property, Lean mirrors) as the model
+  for a layer shared with that project, uses FriCAS and Lean side by side, and proves MG1, the
+  Galois relation and OI1 for every module in Lean 4 with Mathlib
+  (`lean/Oziewicz/Observers.lean`).

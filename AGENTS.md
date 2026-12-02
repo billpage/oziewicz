@@ -46,4 +46,11 @@ Read [`README.md`](README.md), [`ORIENTATION.md`](ORIENTATION.md) and
   Clifford cross-check of `supplement/cartan_calculus_in_sympy.md` §13.5). Note that
   `CliffordAlgebra(Q)` sets `v^2 = Q(v)`, so its anticommutator is `Q.matrix()`, twice
   `Q.Gram_matrix()`. CI cannot run Sage.
+- **Lean 4.36.0 with Mathlib v4.36.0** is available on the same server, through the
+  `run_lean` and `lean_build` tools (skill `research:lean`). Proofs live in the `lean/`
+  project (pins in `lean-toolchain`, `lakefile.toml`, `lake-manifest.json`; never run
+  `lake update`). A theorem is a recorded result only when `lean_build` of the pushed commit
+  returns `ok` and `lean/Axioms.lean` shows at most `propext`, `Classical.choice` and
+  `Quot.sound`; cite the commit, versions, date and build log, and say in words what the
+  Lean statement says. CI cannot build Lean.
 - Drop version suffixes from filenames. Code is for verification and graphics only.

@@ -1,6 +1,6 @@
 # Specification: a coordinate-free operator calculus in FriCAS
 
-> A specification for a FriCAS/Spad package that manipulates the expressions of Oziewicz's operator calculus (the Grassmann algebra of forms and multivectors, the creation and evaluation operators, his observers as idempotents, Clifford algebras of an arbitrary bilinear form, and Cartan's calculus) in abstract form, without a choice of basis and without fixing a dimension. It starts from a review of the project's verification work and of the English translations of *Calculus without Infinitesimals* and *Magnetismo*: every check so far was made in coordinates of a fixed rank, so rank independence was evidence, not proof. The design rests on one observation, tested in FriCAS 1.4.0: the operators of a computation generate the Clifford algebra of a *free* module with a symbolic bilinear form, and by the universal property an identity that holds there holds in every rank and over every commutative ring. FriCAS's own `CliffordAlgebra` already accepts a non-symmetric form and symbolic coefficients; with it, Oziewicz's observer identities MG1, the derivation property of $`\mathcal D`$, the algebra-map property of $`\mathcal M`$, and the idempotent identities OI1 and OI3 of step 5 are proved in every rank (19 tests, 4 must-fail variants). The specification sets out the mathematical model, numbered requirements, a proposed set of Spad domains and packages, a test corpus taken from Oziewicz's texts with source references (including identities that fail as printed), milestones, a wish list of features that FriCAS lacks, and open questions for the implementation conversation. A last section takes the foundations of Bill Page's fricas-symbolic project (terms modulo named axiom groups, a ladder of normalisers built as canonical forms of free algebras, evaluation by the universal property) as the model for the package, and its use of Lean as the model for verification; Lean 4 with Mathlib proves MG1, the derivation and Galois relations and OI1 for every module over every commutative ring.
+> A specification for a FriCAS/Spad package that manipulates the expressions of Oziewicz's operator calculus (the Grassmann algebra of forms and multivectors, the creation and evaluation operators, his observers as idempotents, Clifford algebras of an arbitrary bilinear form, and Cartan's calculus) in abstract form, without a choice of basis and without fixing a dimension. It starts from a review of the project's verification work and of the English translations of *Calculus without Infinitesimals* and *Magnetismo*: every check so far was made in coordinates of a fixed rank, so rank independence was evidence, not proof. The design rests on one observation, tested in FriCAS 1.4.0: the operators of a computation generate the Clifford algebra of a *free* module with a symbolic bilinear form, and by the universal property an identity that holds there holds in every rank and over every commutative ring. FriCAS's own `CliffordAlgebra` already accepts a non-symmetric form and symbolic coefficients; with it, Oziewicz's observer identities MG1, the derivation property of $`\mathcal D`$, the algebra-map property of $`\mathcal M`$, and the idempotent identities OI1 and OI3 of step 5 are proved in every rank (19 tests, 4 must-fail variants). The specification sets out the mathematical model, numbered requirements, a proposed set of Spad domains and packages, a test corpus taken from Oziewicz's texts with source references (including identities that fail as printed), milestones, a wish list of features that FriCAS lacks, and open questions for the implementation conversation. A last section takes the foundations of Bill Page's fricas-symbolic project (terms modulo named axiom groups, a ladder of normalisers built as canonical forms of free algebras, evaluation by the universal property) as the model for a layer shared between the two projects, and its use of Lean as the model for verification, side by side with FriCAS; Lean 4 with Mathlib proves MG1, the derivation and Galois relations and OI1 for every module over every commutative ring.
 
 **Status.** Supplement: a specification for software, not a ladder step and not a reading
 of a paper. Requested by Bill Page, 2 December 2026, as the starting point for a separate
@@ -12,8 +12,10 @@ Electricidad* (2020) and the exact checks that accompany them; those translation
 private repository (`billpage/OziewiczCalculus`), available from Bill Page on request.
 Claims about what the texts say are readings of the translations, not of the Spanish.
 §10, added the same day, compares the design with
-[fricas-symbolic](https://github.com/billpage/fricas-symbolic) and records a Lean 4 check,
-[`src/verify_observers.lean`](../src/verify_observers.lean).
+[fricas-symbolic](https://github.com/billpage/fricas-symbolic), proposes a layer shared with
+it, and records a Lean 4 check, [`lean/Oziewicz/Observers.lean`](../lean/Oziewicz/Observers.lean).
+Bill Page decided the same day to share foundational code with fricas-symbolic and to use
+FriCAS and Lean side by side (FS-R14, FS-R15).
 [PDF](https://github.com/billpage/oziewicz/releases/latest/download/fricas_package_spec.pdf)
 
 ---
@@ -305,7 +307,9 @@ declared rank $`n`$ adds the relations only on request.
 scalars, in Wick normal form (§3.2); its action on $`\Lambda V^*`$ (and dually on
 $`\Lambda V`$); graded commutators with Koszul signs; operators defined by their values on
 generators and extended as derivations, antiderivations or algebra maps; tests of those
-properties.
+properties. The relations applied are a parameter, a list of named relation groups checked for
+admissibility when the type is formed, as in fricas-symbolic (§10.4). An expression keeps the
+form the user wrote next to its normal form, so that a statement can be tested as printed.
 
 **FS-R5, Clifford algebras.** $`Cl(W, B)`$ for a symbolic bilinear form, symmetric or not, with
 dynamic generator sets; Oziewicz's $`\gamma_v = e_v + \iota_{\varphi v}`$; the gauge
@@ -342,10 +346,13 @@ coefficients);
 (e) quadratic ones, such as all idempotents of a given shape, by Gröbner bases.
 Differential equations (Frobenius, $`d\tau = \tau \wedge \beta`$) are on the wish list.
 
-**FS-R11, representations.** Maps from a free model to coordinate models (rank $`n`$, basis,
-matrices; FriCAS's `DeRhamComplex` for $`d`$ and `CliffordAlgebra` for Clifford products),
-evaluation there, sweeps over $`n`$, and export of normal forms in the dictionary format of
-the project's Python scripts for cross-checks with SymPy, Maple and Sage.
+**FS-R11, representations.** A coordinate model is not a separate algebra but a target of
+evaluation by the universal property (FS-T1, fricas-symbolic decision 0011): `eval(w, φ)`
+sends a word to any FriCAS algebra $`D`$ in which the images $`\varphi(s)`$ of the generators
+satisfy the relations, such as `CliffordAlgebra(n, K, B)`, matrices, or operators on
+`DeRhamComplex`; `eval` refuses a $`D`$ without the category the relations need. Also: sweeps
+over $`n`$, and export of normal forms in the dictionary format of the project's Python
+scripts for cross-checks with SymPy, Maple and Sage.
 
 **FS-R12, notation.** Input close to the texts: `cr(alpha)`, `ev(X)`, `alpha(X)`, `X(f)`,
 `wedge`, `L(X)`, `d`, `bracket(X, Y)`, `gcomm(A, B)` (graded commutator), `tensor(X, alpha)`.
@@ -353,12 +360,30 @@ Output as Oziewicz writes it ($`\mathrm{cr}_\alpha`$, $`\mathrm{ev}_X`$, $`\alph
 pairing, $`\circ`$ for composition when asked) and as LaTeX through FriCAS's `latex`.
 
 **FS-R13, tests and records.** A test file per milestone in FriCAS's `Unittest` format with
-the corpus of §6, must-fail variants included; recorded runs as the `fricas` skill describes;
-CI where the repository can install FriCAS.
+the corpus of §6, must-fail variants included; random-word tests ($`N(N(w)) = N(w)`$, and
+$`\mathrm{eval}(N(w)) = \mathrm{eval}(w)`$ in `CliffordAlgebra` of ranks 1 to 6); recorded runs
+as the `fricas` skill describes; CI where the repository can install FriCAS.
+
+**FS-R14, Lean side by side** (decided by Bill Page, 2 December 2026). Each milestone has a
+Lean part in the repository's `lean/` project (Lean 4.36.0, Mathlib v4.36.0), with two kinds
+of result: *theorems* about the mathematics, the identities of the corpus stated in Mathlib's
+`CliffordAlgebra`, `ExteriorAlgebra` and `Module.End` for every module over every commutative
+ring; and *theorems about the code*, a Lean mirror of each normaliser checked against the Spad
+code by a differential test, with its correctness (N1) and canonicity (N2) proved. FriCAS
+computes, explores and solves; Lean proves what the notes rely on. A Lean result counts as
+recorded under the rules of the `lean` skill.
+
+**FS-R15, shared foundations** (decided by Bill Page, 2 December 2026). The term, relation-group,
+term-order and evaluation layers are shared with fricas-symbolic, extended there to
+noncommutative and graded-commutative algebras and to evaluation targets other than
+`Expression` (§10.4). This package builds on that layer and adds what is specific to
+Oziewicz's calculus.
 
 ## 5. Proposed design in Spad
 
-Names and abbreviations were checked against FriCAS 1.4.0 on 2 December 2026 (none exists).
+Names and abbreviations were checked against FriCAS 1.4.0 on 2 December 2026 (none exists;
+`FCLIF2` the same day). The shared layer of §10.4 is not listed here: its names belong to
+fricas-symbolic's own specification.
 The design is a proposal for the implementation conversation, not a commitment.
 
 | Constructor (abbreviation) | Kind | Role |
@@ -367,14 +392,15 @@ The design is a proposal for the implementation conversation, not a commitment.
 | `ScalarAtom` (SCALAT) | domain | pairings, form values, $`g(x, y)`$, $`x f`$, $`N`$, as kernels or polynomial variables |
 | `SideConditions(R)` (SIDECON) | package | Gröbner basis of the side conditions; reduction; reporting |
 | `FreeCliffordCategory(R, S)` (FCLIFC) | category | algebras $`Cl(W_S, B)`$: grade, contractions, exponentials of nilpotents, normal form |
-| `FreeClifford(R, S, B)` (FCLIF) | domain | $`Cl(W_S, B)`$ with `B : (S, S) -> R` a function, generators created on demand; $`B = 0`$ gives the Grassmann algebra |
+| `FreeClifford(R, S, A, B)` (FCLIF) | domain | words in generators modulo the relation groups `A` (§10.4): the free algebra, $`\Lambda`$, or $`Cl(W_S, B)`$ with `B : (S, S) -> R` a function; generators created on demand; keeps the written form |
+| `FreeCliffordFunctions2(R, S, A, D)` (FCLIF2) | package | `eval` by the universal property into an algebra `D` (FS-R11); refuses a `D` without the needed category |
 | `FockOperators(R)` (FOCKOP) | domain | the operator algebra of FS-R4 as an `FCLIF` with the Wick order, and its action on forms and multivectors |
 | `OperatorWord` (OPWORD) | domain | unevaluated words in operators that are not in a free model ($`d`$, $`L_X`$), kept in `XDistributedPolynomial` until reduced |
 | `IdempotentPackage(R, A)` (IDEMPK) | package | §3.6 for any `FreeCliffordCategory` or matrix algebra |
 | `RankOneAlgebra(R, S)` (ROOALG) | domain | words $`x \otimes \xi`$ with the product and trace of §3.5 |
 | `LieRinehartAlgebra(R, S)` (LRALG) | domain | scalars and vector fields of §3.4, with the normal form |
 | `CartanPackage(R, S)` (CARTANP) | package | $`d`$, $`L_X`$, Schouten, $`\mathrm{div}`$, evaluation on generic vectors |
-| `CoordinateModel(n, R)` (COORDM) | domain | representations of FS-R11 |
+| `CoordinateModel(n, R)` (COORDM) | package | targets and maps $`\varphi`$ for `FCLIF2` in rank $`n`$ (`CliffordAlgebra`, matrices, `DeRhamComplex`), and sweeps over $`n`$ |
 
 **The product of `FreeClifford`.** For a generator $`x`$ and a monomial
 $`u = y_1 \wedge \cdots \wedge y_k`$ in generator order,
@@ -449,14 +475,14 @@ repository's. "Free" means the test runs in a free model and so holds in every r
 
 ## 7. Milestones
 
-| Milestone | Content | Acceptance |
-|---|---|---|
-| M0 | Conventions document; test harness; `CoordinateModel` over `CliffordAlgebra`, `DeRhamComplex` and matrices | T1–T5 pass in a coordinate model of rank 4 and agree with the project's scripts |
-| M1 | `GeneratorSymbol`, `ScalarAtom`, `SideConditions`, `FreeClifford` (with $`B = 0`$ the Grassmann algebra) | T1–T5, T14–T17 in the free model; P1–P3 reproduced without `CliffordAlgebra` |
-| M2 | `FockOperators`, action on forms and multivectors, graded commutators, operators defined on generators, `IdempotentPackage` | T6–T13 |
-| M3 | `RankOneAlgebra`, metrics, intertwiners, trace with $`N`$ | T18, T19, T28, T29 |
-| M4 | `LieRinehartAlgebra`, `CartanPackage` | T20–T27 |
-| M5 | Equations (FS-R10 (a)–(e)), export, documentation | worked examples from steps 3, 6 and 7 of the ladder |
+| Milestone | FriCAS | Lean | Acceptance |
+|---|---|---|---|
+| M0 | Conventions document; test harness; coordinate targets (`CliffordAlgebra`, `DeRhamComplex`, matrices) | `lean/` project; `Oziewicz.Observers` (§10.3) | T1–T5 pass in rank 4 and agree with the project's scripts; `lean_build` status `ok` |
+| M1 | the shared rungs of §10.4 in fricas-symbolic; `GeneratorSymbol`, `ScalarAtom`, `SideConditions`, `FreeClifford`, `FreeCliffordFunctions2` | mirror of the Chevalley product; `eval` into Mathlib's `CliffordAlgebra` a homomorphism (N1); differential test; T1–T5, T14–T17 as theorems | T1–T5, T14–T17 in the free model; P1–P3 without `CliffordAlgebra`; random-word tests |
+| M2 | `FockOperators`, action on forms and multivectors, graded commutators, operators defined on generators, `IdempotentPackage` | induction over generators (W4): derivation and algebra-map properties for all forms; T6–T13 as theorems | T6–T13 |
+| M3 | `RankOneAlgebra`, metrics, intertwiners, trace with $`N`$ | trace and rank-one maps in `Module.End` of a free module of rank $`N`$ | T18, T19, T28, T29 |
+| M4 | `LieRinehartAlgebra`, `CartanPackage` | assessment of Mathlib's `Derivation` and Kähler differentials for T20–T27 | T20–T27 |
+| M5 | Equations (FS-R10 (a)–(e)), export, documentation | solutions found in FriCAS stated and proved as theorems | worked examples from steps 3, 6 and 7 of the ladder |
 
 ## 8. Wish list
 
@@ -501,8 +527,9 @@ in FriCAS.
 1. **Earlier work.** Bill Page's 2012 FriCAS wiki pages *SandBoxObserverAsIdempotent*
    (with Oziewicz, on the centre and unit of the observer algebra) could not be read from
    this session. What did they establish, and should the package reproduce them?
-2. **Where the code lives**: a new repository, Bill's `fricas-dev` (`dev` branch), or this
-   repository's `src/`? The licences differ (FriCAS is BSD, this repository's code AGPL).
+2. **Where the code lives**: the shared layer in fricas-symbolic (FS-R15); the rest in a new
+   repository, Bill's `fricas-dev` (`dev` branch), or this repository's `src/`? The licences
+   differ (FriCAS is BSD, this repository's code AGPL).
 3. **Scalars**: `Polynomial Integer` in atoms (decidable, Gröbner-friendly) or `Expression
    Integer` (kernels, functions such as $`\sqrt{\ }`$ and $`\cosh`$ for OI3)? Possibly both, by a
    parameter.
@@ -512,12 +539,13 @@ in FriCAS.
    how much can stay as evidence in coordinate models?
 6. **Spad or Aldor**, and whether categories such as `FreeCliffordCategory` should be offered
    upstream to FriCAS.
-7. **Shared foundations with fricas-symbolic** (§10): reuse its term, axiom-group and bridge
-   code, depend on it, or copy only the design? Its signature is commutative; this package
-   needs words in noncommuting generators.
-8. **A `lean/` project in this repository** (§10.3): should the scratch-run file
-   `src/verify_observers.lean` become the first module, so that its theorems are recorded
-   results?
+7. ~~Shared foundations with fricas-symbolic~~ Decided (Bill Page, 2 December 2026): share
+   foundational code, factoring out noncommutative and anticommutative expressions and
+   algebras other than `Expression` (FS-R15, §10.4). Open: the order of the work in the two
+   repositories, and the decision records fricas-symbolic needs first.
+8. ~~A `lean/` project in this repository~~ Decided (Bill Page, 2 December 2026): FriCAS and
+   Lean side by side (FS-R14). The project is `lean/`, its first module
+   `Oziewicz.Observers` (§10.3).
 
 ## 10. Foundations from fricas-symbolic, and Lean
 
@@ -570,7 +598,7 @@ $`\mathrm{End}(\Lambda V^*)`$, a Clifford algebra or a matrix algebra.
 | fricas-symbolic | This package | Change to §§3–7 |
 |---|---|---|
 | terms over a commutative signature, `InputForm` | words in generators, `XDistributedPolynomial` (`OperatorWord`) | none |
-| axiom groups, `List Symbol`, admissibility | relation groups for `FreeClifford(R, S, A)`: `linear` (free algebra $`R\langle S\rangle`$), `car` (the Clifford algebra $`Cl(W_S, B)`$), `exterior` (the case $`B = 0`$), `nilpotent`, `pairing` (values of $`B`$ given as definitions); requirements as in decision 0009 | FS-R4 and §5 take the group list as a parameter |
+| axiom groups, `List Symbol`, admissibility | relation groups for `FreeClifford(R, S, A, B)` that select the rungs of §10.4: the free algebra $`R\langle S\rangle`$, the graded-commutative algebra, or $`Cl(W_S, B)`$ with $`B`$ as data; requirements as in decision 0009 | FS-R4; §5 |
 | ladder of free algebras, (N1), (N2) | $`R\langle S\rangle`$ (words), $`Cl(W_S, B)`$ (Chevalley/Wick basis, §3.2), $`\Lambda`$; each a free algebra with a known basis, so canonical forms need no completion | (N1) and (N2) become acceptance criteria of M1 |
 | beyond the ladder: rewriting with (T), (CR) modulo $`B`$ | relations that give no known free algebra (idempotents declared $`e^2 = e`$, Galois relations as axioms) need noncommutative completion; its proof obligations are those of fricas-symbolic §2.4 | W1, W5 |
 | term order $`\prec`$, display only | an order on generators (all $`\mathrm{cr}`$ before $`\mathrm{ev}`$ for Wick order) and on words | `GeneratorSymbol` exports it, with a totality test |
@@ -608,7 +636,7 @@ over *any* commutative ring: `CliffordAlgebra Q` with its universal property `li
 bilinear form that need not be symmetric (Oziewicz's 1986 construction, and FS-R5), and
 `equivExterior` when 2 is invertible (Wieser and Song). So operator identities can be proved
 directly in every rank, with no free model and no faithfulness question.
-[`src/verify_observers.lean`](../src/verify_observers.lean) does this for the identities of
+[`lean/Oziewicz/Observers.lean`](../lean/Oziewicz/Observers.lean) does this for the identities of
 §3.3. Forms are the Clifford algebra of the zero quadratic form on a module $`M`$ (the 1-forms),
 $`\mathrm{cr}_a`$ is left multiplication by $`a \in M`$, and $`\mathrm{ev}`$ is `contractLeft d`
 for $`d \in M^*`$; for $`d = \mathrm{ev}_X`$ these are Oziewicz's operators and $`d(a) = s`$.
@@ -624,10 +652,13 @@ Mathlib's convention $`v^2 = Q(v)`$ does not enter, since $`Q = 0`$.
 | `OI1` | in any $`R`$-algebra with $`\tfrac12 \in R`$: $`X^2 = 1`$, $`XY + YX = 2c`$ $`\Rightarrow`$ $`e_X^2 = e_X`$, $`e_X Y e_X = c\, e_X`$ | OI1, FS P3 |
 
 Run: `run_lean`, project `scratch`, Lean 4.36.0 with Mathlib v4.36.0, 2 December 2026, saved on
-Bill Page's server as `lean-work/host-runs/20261202-142212-verify_observers`; status `ok`; every
-theorem depends only on `propext`, `Classical.choice` and `Quot.sound` (`OI1` on `propext` and
-`Quot.sound`). This is a scratch-run check, not a recorded result in the sense of the `lean`
-skill, because this repository has no `lean/` project (open question 8). CI does not run Lean.
+Bill Page's server as `lean-work/host-runs/20261202-142212-verify_observers` (the file as
+first written) and `…-145313-observers_module_check` (the module as committed); status `ok`;
+every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` (`OI1` on
+`propext` and `Quot.sound`). These are scratch runs. The theorems become recorded results in
+the sense of the `lean` skill once `lean_build` of a pushed commit returns `ok` and
+[`lean/Axioms.lean`](../lean/Axioms.lean) is run against it; that needs the repository
+registered on the server. CI does not run Lean.
 These proofs share no code with the FriCAS run of §3.3 or with the Sage checks of
 [`cartan_calculus_in_sympy.md`](cartan_calculus_in_sympy.md) §13.6.
 
@@ -652,6 +683,53 @@ Oziewicz's text, which is an interpretation and is said in words next to each th
 The wish W6 changes accordingly: fricas-symbolic's experience is that a mirror with a
 differential test, and theorems about the normaliser, catch more than exporting proof traces
 would.
+
+### 10.4 The shared layer (proposal)
+
+Bill Page decided on 2 December 2026 to share foundational code with fricas-symbolic, and to
+factor out noncommutative and anticommutative expressions and algebras other than
+`Expression`. This section proposes what that layer contains. fricas-symbolic's rule is
+specification first, so each item becomes a decision record there before any code.
+
+**What is already general.** Terms as `InputForm` trees, the term order $`\prec`$, the
+admissibility check of a group list, the read-back from `InputForm`, `Unittest` practice, and
+`InputFormEvaluation(D)` for any `D : Ring`. Its Lean theorem E4 already shows that
+evaluation into a noncommutative ring respects the groups that do not assume commutativity,
+and that $`x y \to y x`$ fails for 2×2 matrices.
+
+**What is to be factored out.**
+
+1. **Groups per operator.** fricas-symbolic's `commutativity` and `associativity` act on
+   $`+`$ and $`\cdot`$ together. A noncommutative algebra needs them separately: $`+`$
+   commutative, $`\cdot`$ associative but not commutative.
+2. **Three new rungs**, each a free algebra with a known basis, so each normaliser builds a
+   canonical form, as decision 0008 requires:
+
+   | Rung | Relations on the product | Free algebra | FriCAS container | Mathlib |
+   |----|----------|-------|------------|----------|
+   | NC | associative, distributive, scalars central | $`K\langle X\rangle`$ | `XDistributedPolynomial` | `FreeAlgebra` |
+   | Graded | atoms with a parity; odd atoms anticommute and square to zero | free graded-commutative algebra | none (W2) | `ExteriorAlgebra` with `MvPolynomial` coefficients |
+   | Clifford | odd atoms with $`x y + y x = B(x, y) + B(y, x)`$, $`B`$ as data | $`Cl(W_X, B)`$, Chevalley basis | `CliffordAlgebra` (fixed rank only) | `CliffordAlgebra`, `changeForm` |
+
+   The Clifford rung with $`B = 0`$ is the Graded rung without even atoms; the graded rung over
+   even atoms alone is fricas-symbolic's Ring rung.
+3. **Targets other than `Expression`.** `eval` in the style of `SymbolicTermFunctions2(R, A, D)`,
+   with the category check extended: `D : Ring` and `Algebra R` for NC; for the graded and
+   Clifford rungs FriCAS has no category asserting the relations (W3), so `eval` accepts
+   `D : Algebra R` and checks the relations on the images of the generators when it is called.
+4. **Lean.** The same pattern as fricas-symbolic's R4 and E2, with Mathlib's `FreeAlgebra`,
+   `ExteriorAlgebra` and `CliffordAlgebra` and their `lift` in place of `MvPolynomial` and
+   `aeval`.
+
+**What stays in this package**: generator kinds (vector, covector, Clifford), pairings and
+side conditions, the operator algebra and its action on forms, idempotents, rank-one maps and
+traces, Lie–Rinehart algebras and Cartan's calculus.
+
+**A later rung**, beyond the free algebras listed: the universal enveloping algebra of a
+Lie–Rinehart pair, words in vector fields and scalars modulo $`X f - f X = X(f)`$, which is
+where operators such as $`L_X`$ live (§3.4). Its normal form (Rinehart's
+Poincaré–Birkhoff–Witt theorem, for a projective module of vector fields) would make it a
+rung too, but it needs the bracket of the generators as data.
 
 ## References
 

@@ -65,6 +65,7 @@ notebooks/    Notebook companions (outputs stripped; rendered copies are on
               the `output` branch)
 src/          Verification and graphics code only
   ozlib/      Shared modules: output-path helpers and the linters
+lean/         Lean 4 and Mathlib proofs (see lean/README.md)
 references/   bibliography.md (links to papers; PDFs are NOT committed)
 ```
 
