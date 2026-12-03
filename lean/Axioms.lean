@@ -16,3 +16,10 @@ import Oziewicz
 #print axioms Observers.OI1
 #print axioms Observers.rank_one_mul
 #print axioms Observers.rank_one_comm
+#print axioms Acceleration.accel_eq
+#print axioms Acceleration.accel_along_body
+#print axioms Acceleration.strange_accel
+#print axioms Acceleration.mutual_sum
+#print axioms Acceleration.compose_newtonian
+#print axioms Acceleration.clock_of_accel
+#print axioms Acceleration.material_eq_lie_add
