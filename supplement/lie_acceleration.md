@@ -497,10 +497,28 @@ files. CI does not run it (the workflow checks the markdown only).
 `accel_eq`, `accel_along_body`, `strange_accel`, `mutual_sum`, `compose_newtonian`,
 `clock_of_accel`, `material_eq_lie_add`, for derivations of any commutative algebra over
 any commutative ring (`material_eq_lie_add` for any operation $`\nabla`$ additive in both
-slots with zero torsion). Scratch run `20261203-122551-acceleration_module`, 3 December
-2026, status `ok`; axioms `propext`, `Classical.choice`, `Quot.sound` (the last two theorems
-only `propext`, `Quot.sound`). The recorded build of the pushed commit is reported in the
-pull request. CI does not build Lean.
+slots with zero torsion). **Recorded build:** `lean_build` of commit `f2f8aa0` (branch
+`claude/lie-acceleration`), 3 December 2026, status `ok` ("Build completed successfully
+(3894 jobs)"; only the harmless "consider adding `module`" warnings), log
+`20261203-123344-build-oziewicz/build.out`. **Axioms** (`lean/Axioms.lean`, run
+`20261203-123357-axioms_f2f8aa0` with `project="oziewicz"`, status `ok`):
+
+```text
+'Acceleration.accel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Acceleration.accel_along_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Acceleration.strange_accel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Acceleration.mutual_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Acceleration.compose_newtonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Acceleration.clock_of_accel' depends on axioms: [propext, Quot.sound]
+'Acceleration.material_eq_lie_add' depends on axioms: [propext, Quot.sound]
+```
+
+In words: `accel_eq` is (1.8.9) with $`u`$ in place of $`1/\gamma`$; `accel_along_body` is
+$`[X, v] = [uY, v]`$; `strange_accel` and `mutual_sum` are LA6 for any $`u`$ (the symmetry
+$`\alpha_X Y = \alpha_Y X`$ enters only through using one $`u`$ for both directions);
+`compose_newtonian` is the first equation of LA7; `clock_of_accel` is LA5's identity for any
+$`A`$-linear form $`\alpha`$ with $`\alpha v = 0`$; `material_eq_lie_add` is LA2 for any
+operation additive in both slots with torsion equal to the bracket. CI does not build Lean.
 
 ---
 
