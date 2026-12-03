@@ -651,14 +651,36 @@ Mathlib's convention $`v^2 = Q(v)`$ does not enter, since $`Q = 0`$.
 | `galois` | $`s\, \mathcal M\, \mathrm{cr}_b = (s\, \mathrm{cr}_b - \beta\, \mathrm{cr}_a)\, \mathcal M`$ | FS P2 |
 | `OI1` | in any $`R`$-algebra with $`\tfrac12 \in R`$: $`X^2 = 1`$, $`XY + YX = 2c`$ $`\Rightarrow`$ $`e_X^2 = e_X`$, $`e_X Y e_X = c\, e_X`$ | OI1, FS P3 |
 
-Run: `run_lean`, project `scratch`, Lean 4.36.0 with Mathlib v4.36.0, 2 December 2026, saved on
-Bill Page's server as `lean-work/host-runs/20261202-142212-verify_observers` (the file as
-first written) and `…-145313-observers_module_check` (the module as committed); status `ok`;
-every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` (`OI1` on
-`propext` and `Quot.sound`). These are scratch runs. The theorems become recorded results in
-the sense of the `lean` skill once `lean_build` of a pushed commit returns `ok` and
-[`lean/Axioms.lean`](../lean/Axioms.lean) is run against it; that needs the repository
-registered on the server. CI does not run Lean.
+**Recorded result.** `lean_build("oziewicz", "main")` of commit `57dcabb` (the merge of
+pull request #56), Lean 4.36.0 with Mathlib v4.36.0, 2 December 2026, build log
+`lean-work/host-runs/20261202-203247-build-oziewicz/build.out` on Bill Page's server: status
+`ok`, no errors and no `sorry`; the only warnings are Mathlib's advice to use the module
+system. [`lean/Axioms.lean`](../lean/Axioms.lean), run with `run_lean` in project `oziewicz`
+(`…-203426-oziewicz_axioms`), gives for each theorem in the table:
+
+```text
+'Observers.car' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.U_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.D_add_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.D_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.M_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.D_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.M_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.UDU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.D_cr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.galois' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.OI1' depends on axioms: [propext, Quot.sound]
+```
+
+Earlier scratch runs of the same proofs: `…-142212-verify_observers` and
+`…-145313-observers_module_check`. CI does not build Lean.
+
+**What the Lean statements say.** Each theorem holds for every commutative ring $`R`$, every
+$`R`$-module $`M`$ (the 1-forms), every $`a, b \in M`$, every $`d \in M^*`$ and every form
+$`x`$, with $`s = d(a)`$ and $`\beta = d(b)`$. Oziewicz's case is $`M = V^*`$ and
+$`d = \mathrm{ev}_X`$; the theorems do not need $`M^{**} = M`$, a basis or a dimension. `OI1`
+holds in every $`R`$-algebra in which 2 is invertible. That these are the statements of
+*Magnetismo* and of the ladder notes is a reading of those texts, as in the Source column.
 These proofs share no code with the FriCAS run of §3.3 or with the Sage checks of
 [`cartan_calculus_in_sympy.md`](cartan_calculus_in_sympy.md) §13.6.
 

@@ -3,6 +3,7 @@
 -- Each line must list at most propext, Classical.choice and Quot.sound.
 import Oziewicz
 
+#print axioms Observers.car
 #print axioms Observers.U_sq
 #print axioms Observers.D_add_M
 #print axioms Observers.D_sq
