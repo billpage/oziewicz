@@ -110,3 +110,14 @@ not listed in `analysis/INDEX.md`.
   for a layer shared with that project, uses FriCAS and Lean side by side, and proves MG1, the
   Galois relation and OI1 for every module in Lean 4 with Mathlib
   (`lean/Oziewicz/Observers.lean`).
+- **[`fricas_package_review.md`](fricas_package_review.md)**. A review of the spec from the
+  FriCAS side (2 December 2026, a separate conversation, unchanged): symbolic pairings, a
+  generator type, forms and multivectors as two modules of one algebra, no relation-group
+  parameter, a faithfulness bound at rank $`\max(k, l)`$, and Clifford generators as defined
+  elements $`\gamma_v = e_v + i_{\phi v}`$.
+- **[`fricas_package_review_response.md`](fricas_package_review_response.md)**. The response:
+  accepts the foundation; forms need even generators (a graded-commutative algebra of named
+  forms with antiderivations); definitions are substitutions; Cartan's operators without
+  functions form the enveloping algebra of a Lie superalgebra; rank-one maps are
+  $`\mathrm{cr}_x \mathrm{ev}_\xi`$ for commutators but not products (Lean,
+  `lean/Oziewicz/RankOne.lean`).

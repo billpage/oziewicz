@@ -9,6 +9,7 @@ describe.
 | Module | Contents |
 |---|---|
 | `Oziewicz/Observers.lean` | the operators cr and ev on forms over any module and any commutative ring; MG1 of *Magnetismo*, the derivation property of 𝒟 along a 1-form, the Galois relation, and OI1 (spec §10.3) |
+| `Oziewicz/RankOne.lean` | rank-one maps `x ⊗ ξ` as `cr_x ev_ξ`: commutators are those of `gl(M)`, products carry a two-body term (review response §4) |
 | `Axioms.lean` | `#print axioms` of the cited theorems (not part of the library) |
 
 **Build.** On the owner's server: `lean_build("oziewicz", ref)` on a pushed branch (skill
