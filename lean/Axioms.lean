@@ -14,3 +14,5 @@ import Oziewicz
 #print axioms Observers.D_cr
 #print axioms Observers.galois
 #print axioms Observers.OI1
+#print axioms Observers.rank_one_mul
+#print axioms Observers.rank_one_comm

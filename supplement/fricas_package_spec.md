@@ -15,7 +15,10 @@ Claims about what the texts say are readings of the translations, not of the Spa
 [fricas-symbolic](https://github.com/billpage/fricas-symbolic), proposes a layer shared with
 it, and records a Lean 4 check, [`lean/Oziewicz/Observers.lean`](../lean/Oziewicz/Observers.lean).
 Bill Page decided the same day to share foundational code with fricas-symbolic and to use
-FriCAS and Lean side by side (FS-R14, FS-R15).
+FriCAS and Lean side by side (FS-R14, FS-R15). A review from the FriCAS side,
+[`fricas_package_review.md`](fricas_package_review.md), and the response,
+[`fricas_package_review_response.md`](fricas_package_review_response.md), revise the design
+of step 1; the spec's sections are not yet updated to match.
 [PDF](https://github.com/billpage/oziewicz/releases/latest/download/fricas_package_spec.pdf)
 
 ---
