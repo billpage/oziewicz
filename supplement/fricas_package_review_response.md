@@ -15,7 +15,7 @@
 [`fricas_package_review.md`](fricas_package_review.md) (abbreviated *the review*; S*n* its
 suggestions) on [`fricas_package_spec.md`](fricas_package_spec.md) (*the spec*; FS-R*n*,
 FS-T1, FS-Q1, T*n*, M*n* as there). The reasoning below is mathematical and checks the review
-against the texts; it adds one Lean result (§4) and no FriCAS runs. On 3 December Bill Page
+against the texts; it adds one recorded Lean result (§4) and no FriCAS runs. On 3 December Bill Page
 also asked whether a FriCAS package is still the right approach, given Lean and AI-assisted
 reasoning. That question is open; this response does not depend on its answer.
 
@@ -164,9 +164,10 @@ are not those of rank-one maps:
 
 where the two-body term vanishes only in degree 1. Both are proved in Lean for every module over
 every commutative ring, [`lean/Oziewicz/RankOne.lean`](../lean/Oziewicz/RankOne.lean)
-(`rank_one_comm`, `rank_one_mul`; scratch run `20261203-114107-rankone_lie_hom3`, 3 December
-2026, axioms `propext`, `Classical.choice`, `Quot.sound`; the build record is in the pull
-request). So commutators of rank-one maps can be computed in `FreeClifford`, products cannot,
+(`rank_one_comm`, `rank_one_mul`). Recorded result: `lean_build` of commit `b1a0690`, Lean
+4.36.0 with Mathlib v4.36.0, 3 December 2026, log `20261203-114310-build-oziewicz`, status
+`ok`; `#print axioms` (run `20261203-114320-oziewicz_axioms_rankone`) gives `propext`,
+`Classical.choice` and `Quot.sound` for both. CI does not build Lean. So commutators of rank-one maps can be computed in `FreeClifford`, products cannot,
 and the trace with $`\mathrm{tr}\, 1_V = N`$ does not exist in the rank-free algebra at all.
 `RankOneAlgebra` (spec M3) stays a separate domain, and "FockOperators reduces to two `apply`
 functions" (S3) does not cover it.
