@@ -106,7 +106,8 @@ not listed in `analysis/INDEX.md`.
   time-like part is the reference's own acceleration; mutual accelerations fail to be
   reciprocal by the variation of $`\gamma`$; accelerations compose only up to a bracket.
   Lean (`lean/Oziewicz/Acceleration.lean`) and SymPy (`src/verify_lie_acceleration.py`).
-- **[`fricas_package_spec.md`](fricas_package_spec.md)** (prefix FS). A specification for a
+- **[`fricas_package_spec.md`](fricas_package_spec.md)** (prefix FS; paused 3 December 2026,
+  see its status). A specification for a
   FriCAS/Spad package for Oziewicz's operator calculus in abstract form, with no basis and no
   dimension: Grassmann algebras of forms and multivectors, the operators cr and ev, observers
   as idempotents, Clifford algebras of an arbitrary bilinear form, Cartan's calculus, and the
