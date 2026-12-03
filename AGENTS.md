@@ -30,8 +30,13 @@ Read [`README.md`](README.md), [`ORIENTATION.md`](ORIENTATION.md) and
   `talks/npa2009/README.md`). Publish only a page the owner has checked.
 - **Claims about Oziewicz's papers** are interpretations. Say which paper and
   which statement, and do not present a summary as verified fact about the paper.
-- **Exact before numerical:** check identities with a computer algebra system and
-  say which; mark anything numerical as numerical.
+- **Proved, then exact, then numerical** (decided 3 December 2026). What a note relies on
+  and what follows from definitions is proved in Lean (below), stated as generally as it
+  holds (any module, any commutative ring), with its reading of Oziewicz's text said in
+  words. Computer algebra (SymPy, FriCAS, Maple, Sage) is for quick checks before a proof,
+  exploration, examples, side conditions and large expansions; say which system. Mark
+  anything numerical as numerical. A derivation or review by Claude is a proposal until
+  one of these checks confirms it.
 - **Maple 2022 is available** on the owner's server: in a chat started from the Claude
   desktop app, through the `run_maple` tool (skill `research:maple`). Use it where it
   suits a check better than SymPy, or for an independent check (its DifferentialGeometry

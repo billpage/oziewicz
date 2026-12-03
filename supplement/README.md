@@ -95,6 +95,17 @@ not listed in `analysis/INDEX.md`.
   Clifford construction with SageMath in `src/verify_clifford_sage.sage` (26 checks) and
   `src/compare_clifford_sage.py`; the observer identities in ranks 2 to 8 and over
   Z, GF(3), GF(2) in `src/verify_observers_sage.sage` (204 checks).
+- **[`lie_acceleration.md`](lie_acceleration.md)** (prefix LA). Oziewicz's proposal, in
+  §1.8 of the long version of *Many-body mass-centre* and in letters of 2015 to 2020, to
+  define the acceleration of one body relative to another as the Lie derivative
+  $`L_X v_{XY}`$ of their binary velocity, set against Matolcsi's relative acceleration and
+  the unfinished question of 2017: Lie or covariant derivative? The two differ by a
+  convective term, $`\nabla_U v = L_X v + \nabla_v U`$; for an inertial reference the Lie
+  acceleration is the local derivative $`\partial_t v`$, the upper convected derivative of
+  the velocity field, so it depends on the congruence and not only on the world line. Its
+  time-like part is the reference's own acceleration; mutual accelerations fail to be
+  reciprocal by the variation of $`\gamma`$; accelerations compose only up to a bracket.
+  Lean (`lean/Oziewicz/Acceleration.lean`) and SymPy (`src/verify_lie_acceleration.py`).
 - **[`fricas_package_spec.md`](fricas_package_spec.md)** (prefix FS; paused 3 December 2026,
   see its status). A specification for a
   FriCAS/Spad package for Oziewicz's operator calculus in abstract form, with no basis and no
