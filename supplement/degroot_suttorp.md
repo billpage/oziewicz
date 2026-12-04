@@ -331,12 +331,13 @@ with `ALL CHECKS PASSED`.
 | `DeGroot.det_congr_neg` | Over an ordered field with $`\det J \ne 0`$: $`\det(J^{\mathsf T} g J) < 0 \iff \det g < 0`$ (DS7) |
 
 The derivative along the world line is not formalised; the theorems are the algebraic
-step after it. **Build record:** `lean_build` of commit `2f1246f` (branch
-`claude/degroot-suttorp`), Lean 4.36.0 with Mathlib v4.36.0, 4 December 2026, status `ok`
-(log `20261204-111551-build-oziewicz`). `#print axioms` (run `20261204-111601-degroot-axioms`):
-`parallel_of_evWedge` and `momentum_of_moving_clock` use `propext`, `Classical.choice`;
-`det_congr` and `det_congr_neg` use `propext`, `Classical.choice`, `Quot.sound`. The SymPy
-checks (Part A, C, E) share no code with the Lean proofs. CI does not build Lean.
+step after it. **Build record:** `lean_build` of commit `729de20` (branch
+`claude/degroot-suttorp`, rebased on `main` at `8756434`), Lean 4.36.0 with Mathlib v4.36.0,
+4 December 2026, status `ok` (log `20261204-123444-build-oziewicz`). `#print axioms` (run
+`20261204-123456-degroot-axioms-rebased`): `parallel_of_evWedge` and
+`momentum_of_moving_clock` use `propext`, `Classical.choice`; `det_congr` and
+`det_congr_neg` use `propext`, `Classical.choice`, `Quot.sound`. The SymPy checks (Part A,
+C, E) share no code with the Lean proofs. CI does not build Lean.
 
 ---
 
