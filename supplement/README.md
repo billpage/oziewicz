@@ -104,7 +104,10 @@ not listed in `analysis/INDEX.md`.
   acceleration is the local derivative $`\partial_t v`$, the upper convected derivative of
   the velocity field, so it depends on the congruence and not only on the world line. Its
   time-like part is the reference's own acceleration; mutual accelerations fail to be
-  reciprocal by the variation of $`\gamma`$; accelerations compose only up to a bracket.
+  reciprocal by the variation of $`\gamma`$; accelerations alone have no composition law
+  and compose only with the velocities, twisted by their bracket; the 2003 acceleration of
+  an observer projector (Cruz Guzmán and Oziewicz) is the same bracket in the body's rest
+  space. Ends with a hypothesis: the congruence is part of the physical state.
   Lean (`lean/Oziewicz/Acceleration.lean`) and SymPy (`src/verify_lie_acceleration.py`).
 - **[`fricas_package_spec.md`](fricas_package_spec.md)** (prefix FS; paused 3 December 2026,
   see its status). A specification for a

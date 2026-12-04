@@ -4,7 +4,7 @@ Coordinate checks of Oziewicz's relative acceleration L_X v_XY (long version of
 *Many-body mass-centre*, revised 11 April 2017, §1.8) against Matolcsi's relative
 acceleration (Matolcsi and Matolcsi 2005, eq. (8); *Spacetime Without Reference
 Frames*, 2nd ed., II.4.5) and the material derivative.  The algebraic identities
-(LA1, LA2, LA6, LA7) are proved in Lean, lean/Oziewicz/Acceleration.lean; the parts
+(LA1, LA2, LA5, LA6, LA7, LA10) are proved in Lean, lean/Oziewicz/Acceleration.lean; the parts
 here are the coordinate statements and cross-checks of those identities.
 
 Vector fields are component lists in Cartesian coordinates of Minkowski space (or
@@ -20,6 +20,8 @@ Parts (all exact, SymPy)
   F  LA7: Newtonian composition
   G  LA8: the covector route, L_Y(gY) and L_U(g v)
   H  LA3: the upper convected derivative of Matolcsi and Van (2006)
+  I  LA7: no composition law on accelerations alone; the three-step law
+  J  LA10: the projector acceleration of Cruz Guzman and Oziewicz (2003)
 
 Run:  PYTHONPATH=src python3 -u src/verify_lie_acceleration.py
 """
@@ -243,6 +245,39 @@ upper = sp.Matrix([0] + [sp.diff(W[i], t) + vx * sp.diff(W[i], x) + vy * sp.diff
 check("H1 L_U w = d_t w + (v . grad) w - (w . grad) v (their eq. (30))", zero(bracket(Ug, W, xsg) - upper))
 check("H2 with w = v: the upper convected derivative of v is d_t v = L_X v_XY",
       zero(upper.subs({wx: vx, wy: vy}) - vf(0, sp.diff(vx, t), sp.diff(vy, t))))
+
+# ---------------------------------------------------------------------------
+print("Part I: accelerations alone do not compose (LA7)")
+yy = sp.Symbol("y")
+xs3 = [t, x, yy]
+P3 = vf(1, 0, 0)
+v1 = vf(0, 1, 0)                                  # v_PQ = d_x: a_PQ = 0
+Q3 = P3 + v1
+br3 = lambda A, B: bracket(A, B, xs3)
+wA, wB = vf(0, 0, x - t), vf(0, 0, 0)             # two choices of v_QS, both with a_QS = 0
+check("I1 a_PQ = 0 and, for both choices of v_QS, a_QS = 0",
+      zero(br3(P3, v1)) and zero(br3(Q3, wA)) and zero(br3(Q3, wB)))
+check("I2 the same (a_PQ, a_QS) give different a_PS (-d_y and 0): no law on accelerations alone",
+      zero(br3(P3, v1 + wA) - vf(0, 0, -1)) and zero(br3(P3, v1 + wB)))
+f9 = [sp.Function(n)(t, x, yy) for n in "abcdefghk"]
+u1, u2, u3 = vf(*f9[0:3]), vf(*f9[3:6]), vf(*f9[6:9])
+check("I3 three steps: a_PS = a_1 + a_2 + a_3 - [v1, v2] - [v1, v3] - [v2, v3] (associative)",
+      zero(br3(P3, u1 + u2 + u3) - br3(P3, u1) - br3(P3 + u1, u2) - br3(P3 + u1 + u2, u3)
+           + br3(u1, u2) + br3(u1, u3) + br3(u2, u3)))
+
+# ---------------------------------------------------------------------------
+print("Part J: the projector acceleration of Cruz Guzman and Oziewicz (2003) (LA10)")
+tauY = lower(GD, YE) / (YE.T * GD * YE)[0]       # clock of Y, tau(Y) = 1
+pY = YE * tauY.T                                  # p = Y (x) tau, a (1,1) tensor
+jac = lambda A: sp.Matrix(2, 2, lambda i, j: sp.diff(A[i], xs2[j]))
+# (L_X p)^i_j = X(p^i_j) - (dX)^i_k p^k_j + p^i_k (dX)^k_j
+LXp = sp.Matrix(2, 2, lambda i, j: apply(XE, pY[i, j], xs2)) - jac(XE) * pY + pY * jac(XE)
+idm = sp.eye(2)
+check("J1 tau(Y) = 1 and p is idempotent", zero(pair(tauY, YE) - 1) and zero(pY * pY - pY))
+check("J2 (L_X p) Y = (id - p)[X, Y]", zero(LXp * YE - (idm - pY) * bracket(XE, YE, xs2)))
+gXE = sp.simplify(pair(lower(GD, XE) / (XE.T * GD * XE)[0], YE))
+aXY = bracket(XE, YE / gXE - XE, xs2)
+check("J3 (L_X p) Y = gamma (id - p)(L_X v_XY)", zero(LXp * YE - gXE * (idm - pY) * aXY))
 
 # ---------------------------------------------------------------------------
 print()

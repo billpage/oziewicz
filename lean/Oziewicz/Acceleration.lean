@@ -17,6 +17,7 @@
   identities hold for every pair of derivations and every u.
 -/
 import Mathlib.RingTheory.Derivation.Lie
+import Mathlib.Tactic.Module
 
 namespace Acceleration
 
@@ -86,5 +87,44 @@ theorem material_eq_lie_add (nabla : 𝔛 → 𝔛 → 𝔛)
     nabla (X + v) v = ⁅X, v⁆ + nabla v (X + v) := by
   rw [hadd₁, hadd₂, ← htor]
   abel
+
+/-- LA7, three steps: with `Q = P + v₁`, `R = Q + v₂`, `S = R + v₃` and `γ = 1`, the
+acceleration `[P, v₁ + v₂ + v₃]` of `S` relative to `P` is the sum of the three one-step
+accelerations minus the three brackets of the velocities. Either grouping of the
+two-step law gives this, so the law is associative. -/
+theorem compose_three (P v₁ v₂ v₃ : 𝔛) :
+    ⁅P, v₁ + v₂ + v₃⁆ = ⁅P, v₁⁆ + ⁅P + v₁, v₂⁆ + ⁅P + v₁ + v₂, v₃⁆
+      - ⁅v₁, v₂⁆ - ⁅v₁, v₃⁆ - ⁅v₂, v₃⁆ := by
+  simp only [lie_add, add_lie]
+  abel
+
+/-- The projector `p = τ ⊗ P` of a body `P` with clock `τ` (Cruz Guzmán and Oziewicz
+2003), as a map of derivations, `p Z = (τ Z) P`. -/
+def proj (τ : 𝔛 →ₗ[A] A) (P : 𝔛) (Z : 𝔛) : 𝔛 := τ Z • P
+
+/-- The Lie derivative along `Q` of a map `f` of derivations, `(L_Q f) Z = [Q, f Z] - f [Q, Z]`. -/
+def lieEnd (Q : 𝔛) (f : 𝔛 → 𝔛) (Z : 𝔛) : 𝔛 := ⁅Q, f Z⁆ - f ⁅Q, Z⁆
+
+/-- LA10: `L_Q p = (L_Q τ) ⊗ P + τ ⊗ [Q, P]`. -/
+theorem lie_proj (Q P : 𝔛) (τ : 𝔛 →ₗ[A] A) (Z : 𝔛) :
+    lieEnd Q (proj τ P) Z = lieForm Q τ Z • P + τ Z • ⁅Q, P⁆ := by
+  simp only [lieEnd, proj, lieForm, bracket_smul_right, sub_smul]
+  abel
+
+/-- LA10 on the body itself: if `τ P = 1`, then `(L_Q p) P = [Q, P] - τ [Q, P] P`, the
+bracket of the two bodies projected along `P` into the kernel of `τ`. -/
+theorem lie_proj_body (Q P : 𝔛) (τ : 𝔛 →ₗ[A] A) (h : τ P = 1) :
+    lieEnd Q (proj τ P) P = ⁅Q, P⁆ - τ ⁅Q, P⁆ • P := by
+  rw [lie_proj, lieForm, h, Derivation.map_one_eq_zero, one_smul, zero_sub, neg_smul]
+  abel
+
+/-- LA10, relation to Definition 1.8.1: if `τ Y = 1`, the 2017 acceleration `L_X v_XY`,
+projected along `Y` into the kernel of `τ`, is `u` times the 2003 acceleration
+`(L_X p) Y` of the body's projector. With `u = 1/γ`: `(L_X p) Y = γ (id - p)(L_X v_XY)`. -/
+theorem proj_accel (X Y : 𝔛) (τ : 𝔛 →ₗ[A] A) (u : A) (h : τ Y = 1) :
+    ⁅X, relVel X Y u⁆ - proj τ Y ⁅X, relVel X Y u⁆ = u • lieEnd X (proj τ Y) Y := by
+  rw [lie_proj_body X Y τ h, accel_eq, proj]
+  simp only [map_add, map_smul, h, smul_eq_mul, mul_one]
+  module
 
 end Acceleration
