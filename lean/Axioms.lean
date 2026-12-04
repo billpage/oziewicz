@@ -27,3 +27,7 @@ import Oziewicz
 #print axioms Acceleration.lie_proj
 #print axioms Acceleration.lie_proj_body
 #print axioms Acceleration.proj_accel
+#print axioms DeGroot.parallel_of_evWedge
+#print axioms DeGroot.momentum_of_moving_clock
+#print axioms DeGroot.det_congr
+#print axioms DeGroot.det_congr_neg

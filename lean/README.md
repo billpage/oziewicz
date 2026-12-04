@@ -11,6 +11,7 @@ describe.
 | `Oziewicz/Observers.lean` | the operators cr and ev on forms over any module and any commutative ring; MG1 of *Magnetismo*, the derivation property of 𝒟 along a 1-form, the Galois relation, and OI1 (spec §10.3) |
 | `Oziewicz/RankOne.lean` | rank-one maps `x ⊗ ξ` as `cr_x ev_ξ`: commutators are those of `gl(M)`, products carry a two-body term (review response §4) |
 | `Oziewicz/Acceleration.lean` | Oziewicz's relative acceleration $`L_X v_{XY}`$ as a bracket of derivations of any commutative algebra: (1.8.9), mutual and "strange" accelerations, Newtonian composition (two and three steps), the time-like part, Lie against material acceleration, the 2003 projector acceleration (supplement LA) |
+| `Oziewicz/DeGroot.lean` | the algebra of de Groot and Suttorp's (118)-(119) and of the Mathisson–Pirani momentum for any covector over any module; $`\det(J^{\mathsf T} g J) = (\det J)^2 \det g`$ and the invariance of its sign (supplement DS) |
 | `Axioms.lean` | `#print axioms` of the cited theorems (not part of the library) |
 
 **Build.** On the owner's server: `lean_build("oziewicz", ref)` on a pushed branch (skill
