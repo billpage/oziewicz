@@ -687,8 +687,20 @@ operation additive in both slots with torsion equal to the bracket.
 `lie_proj_body` and `proj_accel` (LA10) were added; in words, `lie_proj` is
 $`L_Q(\tau \otimes P) = (L_Q \tau) \otimes P + \tau \otimes [Q, P]`$ for any $`A`$-linear
 $`\tau`$, `lie_proj_body` its value on $`P`$ when $`\tau P = 1`$, and `proj_accel` the
-relation $`(\mathrm{id} - p)\, L_X v_{XY} = u\, (L_X p) Y`$. The recorded build of the
-revision is given in the pull request. CI does not build Lean.
+relation $`(\mathrm{id} - p)\, L_X v_{XY} = u\, (L_X p) Y`$. **Recorded build:**
+`lean_build` of commit `b48e2ee` (branch `claude/lie-acceleration-revision`), 4 December
+2026, status `ok` ("Build completed successfully (3894 jobs)"; only the "consider adding
+`module`" warnings), log `20261204-104725-build-oziewicz/build.out`. **Axioms** (run
+`20261204-104737-axioms_b48e2ee`, status `ok`; the earlier seven lines unchanged):
+
+```text
+'Acceleration.compose_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Acceleration.lie_proj' depends on axioms: [propext, Quot.sound]
+'Acceleration.lie_proj_body' depends on axioms: [propext, Quot.sound]
+'Acceleration.proj_accel' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+CI does not build Lean.
 
 ---
 
