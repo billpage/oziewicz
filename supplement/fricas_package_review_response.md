@@ -17,7 +17,7 @@ suggestions) on [`fricas_package_spec.md`](fricas_package_spec.md) (*the spec*; 
 FS-T1, FS-Q1, T*n*, M*n* as there). The reasoning below is mathematical and checks the review
 against the texts; it adds one recorded Lean result (§4) and no FriCAS runs. On 3 December Bill Page
 also asked whether a FriCAS package is still the right approach, given Lean and AI-assisted
-reasoning. That question is open; this response does not depend on its answer.
+reasoning. He decided the same day to pause the package (§7); this response does not depend on that.
 
 Notation: $`R`$ is the commutative ring of scalars, $`K`$ a field, $`V`$ a module of vectors
 and $`V^*`$ its dual; $`\xi, \eta`$ are covectors, $`x, y, X, Y`$ vectors; $`\mathrm{cr}_\xi`$ is
@@ -204,7 +204,10 @@ The review's step 1 (§4 there), with:
   This response agrees with the review, because the Graded rung with even atoms (§3.1) is
   part of what the shared layer must carry, and it is not yet designed.
 - S11, a separate BSD repository. The review's reason holds whichever order is chosen.
-- Whether a FriCAS package is still the right approach (Status, above).
+- ~~Whether a FriCAS package is still the right approach~~ Decided (Bill Page, 3 December
+  2026): paused here. Lean is the record for this project; the package may be built later as
+  an extension of fricas-symbolic, with the spec, the review and this response as its
+  requirements.
 
 ## References
 

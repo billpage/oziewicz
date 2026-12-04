@@ -19,6 +19,15 @@ FriCAS and Lean side by side (FS-R14, FS-R15). A review from the FriCAS side,
 [`fricas_package_review.md`](fricas_package_review.md), and the response,
 [`fricas_package_review_response.md`](fricas_package_review_response.md), revise the design
 of step 1; the spec's sections are not yet updated to match.
+
+**Paused (Bill Page, 3 December 2026).** The project's main goal is to understand, verify and
+extend Oziewicz's work. For that, Lean 4 with Mathlib is the record of what the notes rely on,
+reasoning proposes, and FriCAS, Sage, SymPy and Maple serve as quick checks and for
+exploration; FriCAS's `CliffordAlgebra` with symbolic coefficients already decides the free
+model in a fixed rank (review S8). This package is paused at the spec, the review and the
+response. It may still be built for FriCAS's own sake, as an extension and demonstration of
+[fricas-symbolic](https://github.com/billpage/fricas-symbolic); this document, the review and
+the response are its requirements.
 [PDF](https://github.com/billpage/oziewicz/releases/latest/download/fricas_package_spec.pdf)
 
 ---

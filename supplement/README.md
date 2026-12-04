@@ -107,8 +107,10 @@ not listed in `analysis/INDEX.md`.
   reciprocal by the variation of $`\gamma`$; accelerations alone have no composition law
   and compose only with the velocities, twisted by their bracket; the 2003 acceleration of
   an observer projector (Cruz Guzmán and Oziewicz) is the same bracket in the body's rest
-  space. Ends with a hypothesis: the congruence is part of the physical state. Lean (`lean/Oziewicz/Acceleration.lean`) and SymPy (`src/verify_lie_acceleration.py`).
-- **[`fricas_package_spec.md`](fricas_package_spec.md)** (prefix FS). A specification for a
+  space. Ends with a hypothesis: the congruence is part of the physical state.
+  Lean (`lean/Oziewicz/Acceleration.lean`) and SymPy (`src/verify_lie_acceleration.py`).
+- **[`fricas_package_spec.md`](fricas_package_spec.md)** (prefix FS; paused 3 December 2026,
+  see its status). A specification for a
   FriCAS/Spad package for Oziewicz's operator calculus in abstract form, with no basis and no
   dimension: Grassmann algebras of forms and multivectors, the operators cr and ev, observers
   as idempotents, Clifford algebras of an arbitrary bilinear form, Cartan's calculus, and the
