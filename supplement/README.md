@@ -136,3 +136,15 @@ not listed in `analysis/INDEX.md`.
   functions form the enveloping algebra of a Lie superalgebra; rank-one maps are
   $`\mathrm{cr}_x \mathrm{ev}_\xi`$ for commutators but not products (Lean,
   `lean/Oziewicz/RankOne.lean`).
+- **[`degroot_suttorp.md`](degroot_suttorp.md)** (prefix DS). Chapter IV, §3 of de Groot and
+  Suttorp, *Foundations of Electrodynamics* (1972), the book Oziewicz and Bill Page read in
+  2019, set against the questions of their letters. Its centre of energy is the centre of the
+  clock $`g(p, \cdot)`$, Pryce's (d) (DS1); for a free body a constant clock moves its centre
+  along $`p`$, so $`p = m u`$ (119) is a theorem and (120) a definition, the reverse of
+  Oziewicz's proposal of November 2019 (DS2); the Mathisson–Pirani clock turns with the body
+  and gives $`p = m u - c^{-2} a \cdot s`$ and free helices whose radii fill Møller's disk
+  (DS3); with fields (122)-(124) (DS4); $`L_u P = 0`$ is $`\iota_u dP = 0`$, not $`dP = 0`$
+  (DS5); $`u \wedge p`$ is a torque, not a spin (DS6); the sign of $`\det g`$ is invariant,
+  its value is units (DS7); the split of $`dP`$ is MG1 (DS8). 25 exact checks and four Lean
+  theorems; the book is not committed. Companion script `src/verify_degroot.py`, Lean
+  `lean/Oziewicz/DeGroot.lean`.
