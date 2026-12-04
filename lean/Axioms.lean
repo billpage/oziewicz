@@ -23,3 +23,7 @@ import Oziewicz
 #print axioms Acceleration.compose_newtonian
 #print axioms Acceleration.clock_of_accel
 #print axioms Acceleration.material_eq_lie_add
+#print axioms Acceleration.compose_three
+#print axioms Acceleration.lie_proj
+#print axioms Acceleration.lie_proj_body
+#print axioms Acceleration.proj_accel
