@@ -165,3 +165,11 @@ not listed in `analysis/INDEX.md`.
   are proved in Lean (`lean/Oziewicz/CartanMechanics.lean`); 45 exact checks
   (`src/verify_cartan_mechanics.py`), a numerical figure (`src/cartan_integral_invariant.py`)
   and a numerical comparison of Verlet and RK4 (`src/cartan_discrete_numerics.py`).
+- **[`souriau.md`](souriau.md)** (prefix SO). A reading of Souriau's *Structure of Dynamical
+  Systems* (1970; English 1997). Mechanics starts from the closed Lagrange 2-form, whose kernel
+  is the motion; the action form is only a local primitive (SO1). His characteristic foliation
+  holds for derivations of any commutative algebra (SO2, Lean). His relativistic barycentre is the
+  CS1 centre of the clock $`g(P, \cdot)`$, Pryce's (d) (SO3). With a time for each particle,
+  $`d\sigma = 0`$ forbids interaction, which bears on how Oziewicz's bodies, each with its own
+  clock, can interact (SO4, SO-SP2). 6 exact checks (`src/verify_souriau.py`) and four Lean
+  theorems (`lean/Oziewicz/Souriau.lean`).
