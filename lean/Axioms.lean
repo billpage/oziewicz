@@ -45,3 +45,7 @@ import Oziewicz
 #print axioms CartanMechanics.accel_multiple_clock
 #print axioms CartanMechanics.lie1_eq_lieForm
 #print axioms CartanMechanics.d1_eq_dForm
+#print axioms Souriau.kernel_sub
+#print axioms Souriau.kernel_bracket
+#print axioms Souriau.char_foliation_one
+#print axioms Souriau.motion_unique

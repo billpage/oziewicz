@@ -129,6 +129,12 @@ on extended phase space $`(t, q^1, \dots, q^n, p_1, \dots, p_n)`$ always has thi
 2e). So $`\iota_X d\theta = 0`$ fixes the line of $`X`$ at every point, and the clock condition
 $`dt(X) = 1`$ fixes its length. Nothing is chosen: the form determines the motion.
 
+**The reverse order (Souriau).** Souriau builds mechanics from the closed 2-form, not from
+$`\theta`$: his Lagrange form $`\sigma`$ is written from the forces, its kernel is the motion for
+any forces, and $`d\sigma = 0`$ is a separate law; $`\theta`$ is a local, gauge-dependent
+primitive, and for a particle with spin no global one exists. See
+[`souriau.md`](souriau.md), SO1; the kernel's closure under the bracket is SO2.
+
 ---
 
 ## 4. Example 1: Hamilton's equations
@@ -505,7 +511,9 @@ that no 1-cell is lightlike, and defers general space-time meshes to future work
    Particles interacting through a potential need one $`\theta`$ on a larger space: for
    $`N`$ particles, $`\theta = \sum_i P_i \cdot dR_i - H\, dt`$ with a single clock $`dt`$
    for all of them, which in relativity has to be some body's clock (the mass centre's is the
-   natural choice). For example, the harmonic interaction
+   natural choice; on the asynchronous space, with a time for each particle, a closed
+   Lagrange form admits no interaction at all, [`souriau.md`](souriau.md) SO4). For example,
+   the harmonic interaction
    $`H = \sum_i P_i^2/2m_i + \tfrac{\kappa}{2} \sum_{i<j} m_i m_j |R_i - R_j|^2`$ gives each
    particle the force $`-\kappa M m_i (R_i - R)`$ towards the mass centre $`R`$.
 4. **Two kinds of Lie derivative.** Along the body, of the action form:
@@ -558,7 +566,10 @@ that no 1-cell is lightlike, and defers general space-time meshes to future work
 - **CM-SP3 (baroclinic flow).** Can a baroclinic fluid be given one action form on a larger
   space, with the state variables or potentials for them as extra coordinates? Variational
   principles of this kind, with Clebsch-type potentials, are attributed to Seliger and Whitham
-  (1968); not read.
+  (1968); not read. Souriau would ask a different question: his Lagrange form needs no
+  potential, its kernel is the motion even when it is not closed, and closedness is a separate
+  law ([`souriau.md`](souriau.md), SO1). Is the baroclinic Lagrange form closed on some larger
+  evolution space?
 - **CM-SP4 (a discrete clock).** On a space-time mesh, which parts of the grammar of a body are
   exact? The clock $`\alpha`$ as a 1-cochain, $`d\alpha`$ and every clock circulation are exact.
   The acceleration form $`a = \iota_X d\alpha`$ and the split $`d\alpha = \alpha \wedge a + \Omega`$
@@ -623,9 +634,12 @@ jobs)"; only the "consider adding `module`" warnings), log `20261205-122821-buil
   1989), chapter 9, §44, "The integral invariant of Poincaré–Cartan",
   [doi:10.1007/978-1-4757-2063-1](https://doi.org/10.1007/978-1-4757-2063-1). The vortex-line
   picture of §1 is his. Section title and pages as cited by others; not re-read.
-- J.-M. Souriau, *Structure des systèmes dynamiques* (Dunod, Paris, 1970). Mechanics on the
-  "evolution space" with a 2-form whose kernel gives the motions, including the relativistic
-  particle. From memory; not read.
+- J.-M. Souriau, *Structure des systèmes dynamiques* (Dunod, Paris, 1970); English
+  translation *Structure of Dynamical Systems: A Symplectic View of Physics* (Birkhäuser,
+  Boston, 1997), [doi:10.1007/978-1-4612-0281-3](https://doi.org/10.1007/978-1-4612-0281-3).
+  Mechanics on the evolution space with a closed 2-form whose kernel gives the motions,
+  including the relativistic particle (14.4). Read in translation for
+  [`souriau.md`](souriau.md), 5 December 2026.
 - A. Scotti, "Fluid dynamics in the spirit of Cartan: a coordinate-free formulation for an
   inviscid fluid in inertial and non-inertial frames",
   [arXiv:1607.06437](https://arxiv.org/abs/1607.06437) (2016). Read (version 3) for §10;
