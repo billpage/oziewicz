@@ -144,7 +144,7 @@ defined in the [glossary](../GLOSSARY.md).
 | [MF-SP3](metric_free_body.md#12-open-items) | Linear non-symmetric clocks; the meaning of the cycle ratio | open |
 | [MF-SP4](metric_free_body.md#12-open-items) | Position space when `F^X` is trivial | open |
 | [MF-SP5](metric_free_body.md#12-open-items) | Keres read only in part; the Kiev chapters of 1972 and 1973 are not located | open |
-| [MF-SP6](metric_free_body.md#12-open-items) | Which text was emailed on 13 April 2017: two compiled texts print that revision date | open |
+| [MF-SP6](metric_free_body.md#12-open-items) | Which text was emailed on 13 April 2017: two compiled texts print that revision date | answered: a third, 44 pages, compiled 12 April 2017, in the 2015 layout |
 | [CS-SP1](clock_centre.md#8-open-items) | CS6 beyond dust and beyond stationary flows | open |
 | [CS-SP2](clock_centre.md#8-open-items) | The disk on a non-quadric surface | open |
 | [CS-SP3](clock_centre.md#8-open-items) | Møller's (29) from `Gamma >= 1` | open |

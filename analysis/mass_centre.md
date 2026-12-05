@@ -49,14 +49,15 @@ value. Their statements below are withdrawn; the reason is the section given.
 
 ## 1. Sources and their history
 
-The paper exists in three versions.
+Four texts are known.
 
 - **Short version (2014).** [Oziewicz 2014](../references/bibliography.md) in *J. Phys.: Conf. Ser.*, 15 pages.
 - **Public long version (2015).** *Many-body mass-centre for finite radiation-speed: Homological Algebra approach to relativity theory of position-space and simultaneity*, dated 7 December 2013 with "improved notation" of 31 March 2015, 45 pages, [on Academia.edu](https://www.academia.edu/12338867/Many_body_mass_centre_for_finite_radiation_speed_Homological_Algebra_approach_to_relativity_theory_of_position_space_and_simultaneity). The mass centre is its §8 and the reduced momenta its §9.
-- **Last long version (2017).** *Many-body mass-centre: Homological Algebra for relativity of position-spaces*, 62 pages, "Revised April 11, 2017". Oziewicz emailed it to Bill Page on 13 April 2017 as a draft needing serious revision, not ready for ResearchGate. It is not known to be public.
+- **Emailed draft (2017).** The title of the 2015 version, 44 pages, "Revised April 11, 2017", compiled by TeX on 12 April 2017. Oziewicz emailed it to Bill Page on 13 April 2017 as a draft needing serious revision, not ready for ResearchGate. It keeps the 2015 layout (mass centre §8, reduced momenta §9) with the factors of `det g` written in; (8.3), (8.5), (8.14) with its misprint, (9.4) and (9.8) were compared with the 2015 column of the table below and agree with it. It is not known to be public.
+- **Last long version.** *Many-body mass-centre: Homological Algebra for relativity of position-spaces*, 62 pages. It also prints "Revised April 11, 2017", but the copy in Bill Page's files was compiled on 8 May 2020; when it reached him is not recorded here. It is not known to be public. An earlier version of this note said that this was the text emailed on 13 April 2017; it is not (MF-SP6, [`metric_free_body.md`](metric_free_body.md) §1).
 
-Section and equation numbers below are those of the 2017 version, which is
-Oziewicz's last statement. Its chapter 2 is the 2015 §§8-9 with the same
+Section and equation numbers below are those of the 62-page version, called "2017"
+in the table, which is Oziewicz's last statement. Its chapter 2 is the 2015 §§8-9 with the same
 content, renumbered, with the factors of `det g` written in and with the
 relative accelerations of §1.8 added. A reader with only the public version can
 translate with this table.

@@ -205,6 +205,23 @@ clocks (postulate 1.6.3), which MF4 shows is the metric, is the choice that make
   form. Must the interaction go through a field (as in de Groot and Suttorp, DS9 (iii)), or through
   one shared clock, for example the mass centre's (Bakamjian–Thomas, TV)? Which, if either,
   does the relativity groupoid choose?
+
+  *Later (5 December 2026).* Two answers that use a shared clock, neither checked here.
+  (a) Stueckelberg–Horwitz–Piron (SHP), the framework of the IARD meetings, keeps each
+  particle's time $`t_j`$ as a coordinate, so the space is asynchronous, and adds one invariant
+  parameter $`\tau`$ shared by all particles and the clock of none of them. On the space of
+  $`(\tau, x_j, p_j)`$, with $`x_j`$ including $`t_j`$, the 2-form
+  $`\sigma = d(\sum_j p_j \cdot dx_j - K\, d\tau)`$ is exact, hence closed, for any $`K`$, and
+  $`K`$ may contain interaction. In Souriau's terms this is a synchronous evolution space with
+  $`\tau`$ in place of $`t`$, so SO4 does not forbid interaction; the price is a parameter that
+  no body measures. (b) Oziewicz's drafts choose the mass centre. The balance (2.1.4) of the
+  62-page *Many-body mass-centre* ((8.3) of the text he emailed on 13 April 2017) sets the bound
+  system, its centre $`Z`$ with total mass $`M`$ and the radiation $`G`$, against the free bodies
+  $`X_i`$, and the reduced momentum (2.2.8) is said there to show "actual forces and
+  accelerations". No force law follows (MC-SP2), so the shared clock carries a balance and
+  not yet a dynamics. Both drafts cite Horwitz and Piron (1973) and Fanchi (2008), not Souriau.
+  Whether SHP's $`\tau`$ can be read as the clock $`g(Z, \cdot)`$ of the mass centre, which
+  would join (a) and (b), is a question, not a result.
 - **SO-SP3 (spin).** Souriau's particle with spin (14.4) has an 8-dimensional space of motions,
   a straight trajectory parallel to $`P`$ and constant spin; in a field (§15) he cites Bargmann,
   Michel and Telegdi. How does this compare with the Mathisson–Pirani helices and the hidden
