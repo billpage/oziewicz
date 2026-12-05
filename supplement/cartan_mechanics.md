@@ -20,6 +20,7 @@ Noether identity of §7 is DS9 of [`degroot_suttorp.md`](degroot_suttorp.md). Th
 derivation of §3, the examples in coordinates and §§10-11 are checked in SymPy, not proved. Nothing here is new mathematics except the questions CM-SP1 to CM-SP4: it is the
 classical theory (Cartan 1922; Arnold 1989, §44) in the notation of the repository. What §10
 says of Scotti's paper is a reading of its arXiv version 3.
+[PDF](https://github.com/billpage/oziewicz/releases/latest/download/cartan_mechanics.pdf)
 
 ---
 
