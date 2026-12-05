@@ -171,5 +171,7 @@ not listed in `analysis/INDEX.md`.
   holds for derivations of any commutative algebra (SO2, Lean). His relativistic barycentre is the
   CS1 centre of the clock $`g(P, \cdot)`$, Pryce's (d) (SO3). With a time for each particle,
   $`d\sigma = 0`$ forbids interaction, which bears on how Oziewicz's bodies, each with its own
-  clock, can interact (SO4, SO-SP2). 6 exact checks (`src/verify_souriau.py`) and four Lean
-  theorems (`lean/Oziewicz/Souriau.lean`).
+  clock, can interact (SO4, SO-SP2). The scalar product in his Lagrange form is a Legendre map,
+  which MF7's unit surface supplies without a metric; a clock not tied to its process gives no
+  dynamics (SO5, SO-SP4). 14 exact checks (`src/verify_souriau.py`) and four Lean theorems
+  (`lean/Oziewicz/Souriau.lean`).

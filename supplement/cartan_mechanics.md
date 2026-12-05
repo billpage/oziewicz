@@ -292,7 +292,10 @@ unconstrained: a congruence of straight world lines may rotate.
 
 Here **one form does both jobs**. The clock $`\alpha`$ fixes when ($`\alpha(u) = 1`$), and
 $`d\alpha`$ fixes where ($`\iota_u d\alpha = 0`$). For a free relativistic body the pair
-(process, clock) is already a complete dynamics, with $`\theta = -mc^2 \alpha`$. An interaction
+(process, clock) is already a complete dynamics, with $`\theta = -mc^2 \alpha`$, because here the
+clock is tied to the process by the metric. Without a metric it still works for the natural clock
+of a unit surface (MF7), and fails for a clock given independently of the process
+([`souriau.md`](souriau.md), SO5). An interaction
 adds to $`\theta`$: for a charge $`e`$ in an electromagnetic potential $`A`$ (which de Groot and
 Suttorp write $`a`$), $`\theta = -mc^2 \alpha + c^{-1} e\, g(A, \cdot)`$, and
 $`\iota_u d\theta = 0`$ is the Lorentz force law, checked against their (112) in DS9 (i).
