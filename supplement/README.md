@@ -160,6 +160,8 @@ not listed in `analysis/INDEX.md`.
   $`\iota_X d\theta = 0`$; what discrete exterior calculus (Desbrun, Hirani, Leok and Marsden
   2005) keeps exactly on a mesh ($`d`$, Stokes, circulations; not contraction or the wedge
   product) and how a variational integrator keeps the integral invariant step by step; and four
-  questions on a body's clock (CM-SP1 to CM-SP4). 45 exact checks
+  questions on a body's clock (CM-SP1 to CM-SP4). Cartan's formula, $`d \circ d = 0`$, the
+  identity $`L_X d\theta = d(\iota_X d\theta)`$ behind Kelvin's theorem and the step of CM-SP1
+  are proved in Lean (`lean/Oziewicz/CartanMechanics.lean`); 45 exact checks
   (`src/verify_cartan_mechanics.py`), a numerical figure (`src/cartan_integral_invariant.py`)
   and a numerical comparison of Verlet and RK4 (`src/cartan_discrete_numerics.py`).

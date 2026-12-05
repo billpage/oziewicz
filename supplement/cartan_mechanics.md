@@ -11,9 +11,13 @@ and subject to review. Companion files: [`src/verify_cartan_mechanics.py`](../sr
 Scotti and of the exact statements of §11),
 [`src/cartan_integral_invariant.py`](../src/cartan_integral_invariant.py) (the figure;
 numerical) and [`src/cartan_discrete_numerics.py`](../src/cartan_discrete_numerics.py)
-(§11; numerical). Only the Noether identity of §7 is proved in Lean (DS9 of
-[`degroot_suttorp.md`](degroot_suttorp.md)); the rest is classical and checked in SymPy, not
-proved. Nothing here is new mathematics except the questions CM-SP1 to CM-SP4: it is the
+(§11; numerical). What follows from the definitions alone is proved in Lean, in
+[`lean/Oziewicz/CartanMechanics.lean`](../lean/Oziewicz/CartanMechanics.lean), for
+derivations of any commutative algebra: Cartan's formula (§2), the equation of motion in the
+form $`L_X \theta = d(\theta X)`$ (§3), $`d \circ d = 0`$ and $`L_X d\theta = d(\iota_X d\theta)`$,
+which give the integral invariant and Kelvin's theorem (§§6, 9), and the step of CM-SP1; the
+Noether identity of §7 is DS9 of [`degroot_suttorp.md`](degroot_suttorp.md). The variational
+derivation of §3, the examples in coordinates and §§10-11 are checked in SymPy, not proved. Nothing here is new mathematics except the questions CM-SP1 to CM-SP4: it is the
 classical theory (Cartan 1922; Arnold 1989, §44) in the notation of the repository. What §10
 says of Scotti's paper is a reading of its arXiv version 3.
 
@@ -70,6 +74,9 @@ three:
 L_X \theta = \iota_X d\theta + d(\theta X).
 ```
 
+(Lean `CartanMechanics.cartan_one`, for any function $`\theta`$ of derivations; on
+antisymmetric 2-forms, `cartan_two`.)
+
 *A small example.* On the plane with coordinates $`(q, p)`$, $`\theta = p\, dq`$ has
 $`d\theta = dp \wedge dq`$. For a closed loop $`c`$, Stokes' theorem gives
 $`\oint_c p\, dq = \int d\theta`$ over the enclosed region: up to sign, the enclosed area.
@@ -113,7 +120,7 @@ $`\iota_X d\theta = 0`$; by Cartan's formula this is the same as
 L_X \theta = d(\theta X),
 ```
 
-and on a solution $`\theta X`$ is the Lagrangian (§4, §5).
+(Lean `motion_iff`), and on a solution $`\theta X`$ is the Lagrangian (§4, §5).
 
 **Why the solution is unique.** In odd dimension $`2n + 1`$, a 2-form of the largest possible
 rank $`2n`$ has a kernel of dimension exactly one. For mechanics, $`\theta = p_i\, dq^i - H\, dt`$
@@ -202,7 +209,8 @@ what Cartan's title *invariants intégraux* refers to. For a loop at one instant
 $`dt = 0`$ on the loop, so $`\oint \theta = \oint p\, dq`$, which is minus the enclosed area
 when the loop runs anticlockwise in the $`(q, p)`$ plane: phase-space area is conserved (Liouville's theorem with one degree of freedom). For the oscillator the flow map is
 linear with determinant 1 (checks 4b, 4c). Equivalently, the 2-form itself is carried along,
-$`L_X d\theta = d(\iota_X d\theta) = 0`$ (check 4d).
+$`L_X d\theta = d(\iota_X d\theta) = 0`$ (check 4d; Lean `kelvin` and `kelvin_of_motion`,
+which rest on $`d \circ d = 0`$, `dd_zero`).
 
 **The pendulum.** $`H = p^2/2 - \cos q`$, in units where mass, length and gravity are 1. The
 flow is not linear: a round loop is sheared into a crescent, but its area does not change
@@ -322,7 +330,7 @@ Oziewicz's local acceleration $`\partial_t \mathbf v`$ (LA3, LA8 of
 [`lie_acceleration.md`](lie_acceleration.md)).
 
 The integral invariant of §6 becomes **Kelvin's circulation theorem**: since
-$`L_X d\theta = d(\iota_X d\theta)`$ for any fields (check 7c), a solution has
+$`L_X d\theta = d(\iota_X d\theta)`$ for any fields (check 7c; Lean `kelvin`), a solution has
 $`L_X d\theta = 0`$, and $`\oint \theta`$ round a loop moving with the dust is constant. At one
 instant this is $`m \oint \mathbf v \cdot d\mathbf x`$, the circulation.
 
@@ -538,7 +546,9 @@ that no 1-cell is lightlike, and defers general space-time meshes to future work
   $`\alpha(X) = 1`$ gives $`f = 0`$. So only a free body (inertial in the sense of LA5) gives
   Scotti's construction along its own flow, and slices exist only where
   $`\alpha \wedge d\alpha = 0`$. What replaces the Cartan derivative for an accelerated or
-  rotating reference? (The argument is two lines; it is not machine-checked.)
+  rotating reference? (The step from $`a = f\alpha`$ to $`a = 0`$ is proved in Lean:
+  `clock_accel`, `accel_self`, `accel_multiple_clock`. The wedge-product step,
+  $`L_X(\alpha \wedge \beta) = a \wedge \beta + \alpha \wedge L_X \beta`$, is not formalised.)
 - **CM-SP2 (the helicity of a clock).** By GB4, $`\alpha \wedge d\alpha = \alpha \wedge \Omega`$,
   since $`\alpha \wedge \alpha = 0`$. It vanishes exactly when the clock's simultaneity is
   integrable, and for a free congruence it is carried along
@@ -578,6 +588,29 @@ that no 1-cell is lightlike, and defers general space-time meshes to future work
 the loop areas quoted in §6 (numerical: RK4 with step 0.001).
 `PYTHONPATH=src python3 -u src/cartan_discrete_numerics.py` prints the comparison of §11
 (numerical: Verlet and RK4, step 0.1, $`10^4`$ steps; run 5 December 2026).
+
+**Lean.** [`lean/Oziewicz/CartanMechanics.lean`](../lean/Oziewicz/CartanMechanics.lean).
+The setting is that of `Oziewicz.Acceleration`: derivations $`X, Y, Z`$ of any commutative
+algebra $`A`$ over any commutative ring, with their commutator as bracket. A 1-form is a
+function from derivations to $`A`$ and a 2-form a function of two derivations, given by the
+invariant formulas of §2; additivity is assumed only where stated.
+
+| Theorem | Statement in words |
+|---|---|
+| `cartan_one` | $`(L_X \theta)(Y) = d\theta(X, Y) + Y(\theta X)`$ for any function $`\theta`$ (§2) |
+| `motion_iff` | $`\iota_X d\theta = 0`$ if and only if $`L_X \theta = d(\theta X)`$ (§3) |
+| `cartan_two` | $`L_X \omega = \iota_X d\omega + d(\iota_X \omega)`$ for an antisymmetric 2-form $`\omega`$ |
+| `d1_skew`, `dd_zero` | for additive $`\theta`$: $`d\theta`$ is antisymmetric and $`d(d\theta) = 0`$ (by the commutator rule and the Jacobi identity) |
+| `kelvin`, `kelvin_of_motion` | for additive $`\theta`$: $`L_X d\theta = d(\iota_X d\theta)`$; so $`\iota_X d\theta = 0`$ gives $`L_X d\theta = 0`$ (§§6, 9) |
+| `clock_accel` | if $`\alpha(X) = 1`$ then $`L_X \alpha = \iota_X d\alpha`$ (CM-SP1, GB4) |
+| `accel_self`, `accel_multiple_clock` | for additive $`\alpha`$ with $`\alpha(X) = 1`$: $`d\alpha(X, X) = 0`$, and if $`L_X \alpha = f\alpha`$ then $`L_X \alpha = 0`$ (CM-SP1) |
+| `lie1_eq_lieForm`, `d1_eq_dForm` | for linear forms these are `Acceleration.lieForm` and `DeGroot.dForm` |
+
+Build record: `lean_build` of commit `b07cb90` (branch `claude/cartan-lean`), Lean 4.36.0
+with Mathlib v4.36.0, 5 December 2026, status `ok` ("Build completed successfully (3910
+jobs)"; only the "consider adding `module`" warnings), log `20261205-122821-build-oziewicz`.
+`#print axioms` (run `20261205-122835-cm-axioms-b07cb90`): every theorem uses at most
+`propext`, `Classical.choice` and `Quot.sound`. CI does not build Lean.
 
 ---
 

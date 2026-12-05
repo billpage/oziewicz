@@ -33,3 +33,15 @@ import Oziewicz
 #print axioms DeGroot.det_congr_neg
 #print axioms DeGroot.noether_identity
 #print axioms DeGroot.conserved_of_symmetry
+#print axioms CartanMechanics.cartan_one
+#print axioms CartanMechanics.motion_iff
+#print axioms CartanMechanics.cartan_two
+#print axioms CartanMechanics.d1_skew
+#print axioms CartanMechanics.dd_zero
+#print axioms CartanMechanics.kelvin
+#print axioms CartanMechanics.kelvin_of_motion
+#print axioms CartanMechanics.clock_accel
+#print axioms CartanMechanics.accel_self
+#print axioms CartanMechanics.accel_multiple_clock
+#print axioms CartanMechanics.lie1_eq_lieForm
+#print axioms CartanMechanics.d1_eq_dForm
