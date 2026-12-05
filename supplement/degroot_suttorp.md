@@ -436,7 +436,13 @@ step after it. **Build record:** `lean_build` of commit `729de20` (branch
 `20261204-123456-degroot-axioms-rebased`): `parallel_of_evWedge` and
 `momentum_of_moving_clock` use `propext`, `Classical.choice`; `det_congr` and
 `det_congr_neg` use `propext`, `Classical.choice`, `Quot.sound`. The SymPy checks (Part A,
-C, E) share no code with the Lean proofs. CI does not build Lean.
+C, E) share no code with the Lean proofs. **DS9 build record:** `lean_build` of commit
+`e64bc2d` (branch `claude/degroot-conservation`), Lean 4.36.0 with Mathlib v4.36.0, 4 December
+2026, status `ok` ("Build completed successfully (3908 jobs)"; only the "consider adding
+`module`" warnings), log `20261204-225234-build-oziewicz`. `#print axioms` (run
+`20261204-225246-degroot-axioms-e64bc2d`): `noether_identity` and `conserved_of_symmetry` use
+`propext`, `Classical.choice`, `Quot.sound`. SymPy Part F checks the identity in coordinates
+and shares no code with Lean. CI does not build Lean.
 
 ---
 
