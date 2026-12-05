@@ -399,7 +399,7 @@ body whose spin is fixed by $`P`$ and its own clock alone: the chapter needs the
 - **DS-SP4.** Chapter VIII: the covariant position operator of the Dirac particle (Suttorp
   and de Groot 1970) against Pryce's (e) and CS-SP4.
 - **DS-SP5.** Can the field have an action form too, so that (158) becomes a law of the DS9
-  kind (as in the multisymplectic formulation of field theory), and what does $`	heta`$ then
+  kind (as in the multisymplectic formulation of field theory), and what does $`\theta`$ then
   become for a body in Oziewicz's algebraic setting? Not attempted.
 
 ---

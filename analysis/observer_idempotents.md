@@ -167,7 +167,7 @@ and:
 e_Z\,e_Y\,e_X=\frac{(1+ZX)\,\Lambda\,e_X}{8(1+\gamma_{ZX})}=\cosh\tfrac{r_{ZY}}2\cosh\tfrac{r_{YX}}2\;L_{ZX}\,H\,e_X ;
 ```
 
-6. for a closed polygon $`X 	o X_2 	o \dots 	o X_n 	o X`$ the same argument gives
+6. for a closed polygon $`X \to X_2 \to \dots \to X_n \to X`$ the same argument gives
 
 ```math
 e_X\,e_{X_n}\cdots e_{X_2}\,e_X=2^{-n}\,(1+XX_n)(1+X_nX_{n-1})\cdots(1+X_2X)\,e_X=\Big(\prod_{\text{sides}}\cosh\tfrac{r}2\Big)\,H\,e_X ,
