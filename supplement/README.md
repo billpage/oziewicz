@@ -157,6 +157,9 @@ not listed in `analysis/INDEX.md`.
   examples (Hamilton, Lagrange, the oscillator and pendulum with the Poincaré–Cartan integral
   invariant, Noether, a free relativistic body with $`\theta = -mc^2 \alpha`$, dust with Euler
   and Kelvin); a reading of Scotti (2016), whose action equation is the barotropic case of
-  $`\iota_X d\theta = 0`$; and three questions on a body's clock (CM-SP1 to CM-SP3). 38 exact
-  checks (`src/verify_cartan_mechanics.py`) and a numerical figure
-  (`src/cartan_integral_invariant.py`).
+  $`\iota_X d\theta = 0`$; what discrete exterior calculus (Desbrun, Hirani, Leok and Marsden
+  2005) keeps exactly on a mesh ($`d`$, Stokes, circulations; not contraction or the wedge
+  product) and how a variational integrator keeps the integral invariant step by step; and four
+  questions on a body's clock (CM-SP1 to CM-SP4). 45 exact checks
+  (`src/verify_cartan_mechanics.py`), a numerical figure (`src/cartan_integral_invariant.py`)
+  and a numerical comparison of Verlet and RK4 (`src/cartan_discrete_numerics.py`).

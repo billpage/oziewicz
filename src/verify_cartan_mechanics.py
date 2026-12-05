@@ -6,7 +6,8 @@ d theta has components W_ij = d_i theta_j - d_j theta_i, so
     (L_Z theta)_i = Z^k d_k theta_i + theta_k d_i Z^k.
 
 Parts 1-7 check the examples of sections 3-9; Part 8 checks the two formulas taken from
-Scotti (arXiv:1607.06437) in section 10.
+Scotti (arXiv:1607.06437) in section 10; Part 9 the exact statements of section 11 on discrete
+exterior calculus and a variational integrator.
 
 Run:  PYTHONPATH=src python3 -u src/verify_cartan_mechanics.py      (about 30 s)
 """
@@ -241,6 +242,68 @@ for i in range(2):
           zero(ib[i + 1] - (along(Xd, vv[i], E3) + sp.diff(Wt, E3[i + 1]))))
 check("8e the dt component of i_X d theta is -v.(spatial part), even with W depending on t",
       zero(ib[0] + vv[0] * ib[1] + vv[1] * ib[2]))
+
+# ---------------------------------------------------------------------------
+print("Part 9: discrete exterior calculus and a variational integrator (section 11)")
+# A 3 x 3 grid of squares, each cut into two triangles. Chains with integer coefficients;
+# a discrete k-form is a k-cochain, and d is the coboundary (the transpose of the boundary).
+nx = 3
+verts = [(i, j) for j in range(nx + 1) for i in range(nx + 1)]
+vid = {v: k for k, v in enumerate(verts)}
+edges, faces = [], []
+def edge(a, b):
+    """Index and orientation (+1 or -1) of the edge from vertex a to vertex b."""
+    e = (min(a, b), max(a, b))
+    if e not in edges:
+        edges.append(e)
+    return edges.index(e), (1 if a < b else -1)
+for i in range(nx):
+    for j in range(nx):
+        v00, v10, v01, v11 = vid[(i, j)], vid[(i + 1, j)], vid[(i, j + 1)], vid[(i + 1, j + 1)]
+        faces.append([edge(v00, v10), edge(v10, v11), edge(v11, v00)])   # anticlockwise
+        faces.append([edge(v00, v11), edge(v11, v01), edge(v01, v00)])
+B1 = sp.zeros(len(verts), len(edges))       # boundary of edges
+for k, (a, b) in enumerate(edges):
+    B1[a, k], B1[b, k] = -1, 1
+B2 = sp.zeros(len(edges), len(faces))       # boundary of faces
+for f, fe in enumerate(faces):
+    for k, o in fe:
+        B2[k, f] += o
+check("9a d d = 0 exactly: (B1 B2)^T = 0 for the coboundaries d0 = B1^T, d1 = B2^T",
+      (B1 * B2).is_zero_matrix)
+theta_c = sp.Matrix([sp.Symbol(f"t{k}") for k in range(len(edges))])   # a general 1-cochain
+dtheta_c = B2.T * theta_c
+loop = B2 * sp.ones(len(faces), 1)          # the boundary of the whole region, as a 1-chain
+check("9b discrete Stokes: the sum of d theta over all faces = theta on the boundary loop",
+      zero(sum(dtheta_c) - (theta_c.T * loop)[0]))
+check("9c the boundary loop is a cycle (a closed chain)", (B1 * loop).is_zero_matrix)
+
+# Discrete Hamilton's principle: L_d(q0, q1) = h [m ((q1 - q0)/h)^2 / 2 - (V(q0) + V(q1))/2].
+hs = sp.Symbol("h", positive=True)
+q0_, q1_, q2_ = sp.symbols("q_0 q_1 q_2")
+Vq = sp.Function("V")
+Ld = lambda a, b: hs * (m * ((b - a) / hs)**2 / 2 - (Vq(a) + Vq(b)) / 2)
+DEL = sp.diff(Ld(q0_, q1_), q1_) + sp.diff(Ld(q1_, q2_), q1_)          # D2 L_d + D1 L_d = 0
+verlet = m * (q2_ - 2 * q1_ + q0_) / hs**2 + sp.diff(Vq(q1_), q1_)
+check("9d the discrete Euler-Lagrange equation is the Stormer-Verlet scheme", zero(DEL + hs * verlet))
+# The map (q, p) -> (q', p') with p = -D1 L_d(q, q'), p' = D2 L_d(q, q'): velocity Verlet.
+qq, pp = sp.symbols("q p")
+ydum = sp.Symbol("y")
+F = lambda x: -sp.diff(Vq(ydum), ydum).subs(ydum, x)   # force -V'(x) at any argument
+q_new = qq + hs * pp / m + hs**2 * F(qq) / (2 * m)
+p_new = pp + hs * (F(qq) + F(q_new)) / 2
+check("9e this map satisfies p = -D1 L_d(q, q') and p' = D2 L_d(q, q')",
+      zero(pp + sp.diff(Ld(qq, q1_), qq).subs(q1_, q_new))
+      and zero(p_new - sp.diff(Ld(q0_, q1_), q1_).subs({q0_: qq, q1_: q_new})))
+J = sp.Matrix([[sp.diff(q_new, qq), sp.diff(q_new, pp)], [sp.diff(p_new, qq), sp.diff(p_new, pp)]])
+check("9f its Jacobian has determinant 1 for every potential V: dp ^ dq is kept exactly",
+      zero(J.det() - 1))
+# RK4 on the oscillator q' = p, p' = -q: one step is a matrix with determinant != 1.
+A = sp.Matrix([[0, 1], [-1, 0]])
+I2 = sp.eye(2)
+R4 = I2 + hs * A + (hs * A)**2 / 2 + (hs * A)**3 / 6 + (hs * A)**4 / 24
+check("9g RK4 on the oscillator: det = 1 - h^6/72 + h^8/576, so areas shrink",
+      zero(R4.det() - (1 - hs**6 / 72 + hs**8 / 576)))
 
 print(f"sympy {sp.__version__}")
 print(f"CHECKS {COUNT}")

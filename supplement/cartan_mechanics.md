@@ -1,16 +1,19 @@
 # Cartan's form of mechanics: a tutorial
 
-> Mechanics can be written with one 1-form $`\theta`$, the action form. Its exterior derivative $`d\theta`$ picks out a direction at each point, and the motions are the curves along that direction. A clock $`\alpha`$, with $`\alpha(X) = 1`$, picks out the length of the vector $`X`$ along it. In short, $`d\theta`$ says *where* and $`\alpha`$ says *when*. The equation of motion is $`\iota_X d\theta = 0`$. This tutorial derives it from Hamilton's principle and works through six examples: Hamilton's equations, the Lagrangian form, the oscillator and the pendulum with Poincaré and Cartan's integral invariant, constants of motion from symmetries, a free relativistic body whose clock is its action form, and dust, where the equation becomes Euler's equation and the invariant becomes Kelvin's circulation theorem. It then reads Scotti's exterior-calculus derivation of the Euler equations (2016) against these examples: his action equation is the spatial part of $`\iota_X d\theta = 0`$ for a barotropic fluid, he assumes Kelvin's theorem where the action form gives it, and he handles the baroclinic case, where no single action form exists. The last section says how this applies to a body $`(X, \alpha)`$ in the Oziewicz project, with three open questions on the clock.
+> Mechanics can be written with one 1-form $`\theta`$, the action form. Its exterior derivative $`d\theta`$ picks out a direction at each point, and the motions are the curves along that direction. A clock $`\alpha`$, with $`\alpha(X) = 1`$, picks out the length of the vector $`X`$ along it. In short, $`d\theta`$ says *where* and $`\alpha`$ says *when*. The equation of motion is $`\iota_X d\theta = 0`$. This tutorial derives it from Hamilton's principle and works through six examples: Hamilton's equations, the Lagrangian form, the oscillator and the pendulum with Poincaré and Cartan's integral invariant, constants of motion from symmetries, a free relativistic body whose clock is its action form, and dust, where the equation becomes Euler's equation and the invariant becomes Kelvin's circulation theorem. It then reads Scotti's exterior-calculus derivation of the Euler equations (2016) against these examples: his action equation is the spatial part of $`\iota_X d\theta = 0`$ for a barotropic fluid, he assumes Kelvin's theorem where the action form gives it, and he handles the baroclinic case, where no single action form exists. A section on discrete exterior calculus (Desbrun, Hirani, Leok and Marsden 2005) says which of these structures survive exactly on a mesh: $`d`$, Stokes' theorem and circulations do, contraction and the wedge product do not; discretising Hamilton's principle in time gives integrators that keep the integral invariant exactly. The last section says how this applies to a body $`(X, \alpha)`$ in the Oziewicz project, with four open questions on the clock.
 
 **Status.** Supplement (a tutorial, with a reading of one paper), prefix **CM**. Written for
 Bill Page, 4 December 2026, after the remark that Cartan's form of mechanics was new to him;
-§10 on Scotti (2016) added 5 December 2026 at his request. Drafted with Claude (Anthropic)
+§10 on Scotti (2016) and §11 on discrete exterior calculus added 5 December 2026 at his
+request. Drafted with Claude (Anthropic)
 and subject to review. Companion files: [`src/verify_cartan_mechanics.py`](../src/verify_cartan_mechanics.py)
-(SymPy, 38 exact checks of every formula in the examples and of the two formulas taken from
-Scotti) and [`src/cartan_integral_invariant.py`](../src/cartan_integral_invariant.py) (the
-figure; numerical). Only the Noether identity of §7 is proved in Lean (DS9 of
+(SymPy, 45 exact checks of every formula in the examples, of the two formulas taken from
+Scotti and of the exact statements of §11),
+[`src/cartan_integral_invariant.py`](../src/cartan_integral_invariant.py) (the figure;
+numerical) and [`src/cartan_discrete_numerics.py`](../src/cartan_discrete_numerics.py)
+(§11; numerical). Only the Noether identity of §7 is proved in Lean (DS9 of
 [`degroot_suttorp.md`](degroot_suttorp.md)); the rest is classical and checked in SymPy, not
-proved. Nothing here is new mathematics except the questions CM-SP1 to CM-SP3: it is the
+proved. Nothing here is new mathematics except the questions CM-SP1 to CM-SP4: it is the
 classical theory (Cartan 1922; Arnold 1989, §44) in the notation of the repository. What §10
 says of Scotti's paper is a reading of its arXiv version 3.
 
@@ -421,7 +424,67 @@ forms, which bears on Oziewicz's Clifford-algebra work. None of these was read.
 
 ---
 
-## 11. How this applies to a body $`(X, \alpha)`$ in the project
+## 11. Discretising in Cartan's form: discrete exterior calculus
+
+Bill Page suggested this section (5 December 2026): if the equations are written with forms,
+a discretisation of the forms themselves may keep their structure. The basic reference is
+M. Desbrun, A. N. Hirani, M. Leok and J. E. Marsden, "Discrete exterior calculus",
+[arXiv:math/0508341](https://arxiv.org/abs/math/0508341) (2005), which Scotti cites. What
+follows is a reading of that preprint and the abstracts of two related papers.
+
+**What is exact and what is not.** Space (or space-time) is replaced by a simplicial complex,
+a mesh of triangles or tetrahedra, together with its circumcentric dual. A discrete $`k`$-form
+is a cochain: one number on each $`k`$-simplex, standing for the integral of the smooth form
+over it. The exterior derivative is the coboundary, $`\langle d\alpha, c \rangle = \langle \alpha, \partial c \rangle`$,
+so Stokes' theorem holds by definition and $`d \circ d = 0`$ follows from
+$`\partial \circ \partial = 0`$. Both are exact integer identities, independent of the metric
+and the mesh size (checks 9a-9c, on a triangulated square). The metric enters only through the
+Hodge star, the ratio of primal and dual volumes (their Definition 6.1). The rest is
+approximate. The wedge product is associative only for closed forms (Lemma 8.3); contraction
+$`\iota_X`$ and the Lie derivative satisfy Leibniz only for closed forms, or in the limit of a
+fine mesh; and the authors call the work "for the most part formal", without convergence
+proofs.
+
+**What this means for $`\iota_X d\theta = 0`$.** In this supplement, $`d\theta`$ and every
+circulation $`\oint \theta`$ are topological and survive exactly on a mesh. The contraction
+$`\iota_X`$, which turns $`d\theta`$ into an equation of motion, does not. The DEC fluid scheme
+of Elcott, Tong, Kanso, Schröder and Desbrun, "Stable, circulation-preserving, simplicial
+fluids", *ACM Trans. Graph.* 26 (1) (2007) 4, is built around the integral invariant of §9
+rather than the equation: its abstract says it keeps the circulation along loops carried by the
+flow, so discrete vorticity is not diffused. For an Euler fluid that is Kelvin's theorem on a
+mesh. (The scheme itself was not read.)
+
+**Discretising Hamilton's principle in time.** The same idea applies to the time direction, and
+there it is complete. J. E. Marsden and M. West, "Discrete mechanics and variational integrators",
+*Acta Numerica* 10 (2001) 357-514, replace the action $`\int \theta`$ of §3 by a sum of discrete
+Lagrangians $`L_d(q_k, q_{k+1})`$ and vary it. For
+$`L_d = h\,[\tfrac12 m ((q_1 - q_0)/h)^2 - \tfrac12 (V(q_0) + V(q_1))]`$ the discrete
+Euler–Lagrange equation is the Störmer–Verlet scheme (check 9d). The resulting map on
+$`(q, p)`$ keeps $`dp \wedge dq`$ exactly, for every potential (check 9f): the integral
+invariant of §6 holds step by step, not only in the limit. RK4, used for the figure of §6, does
+not: on the oscillator one step multiplies areas by $`1 - h^6/72 + h^8/576`$ (check 9g).
+Symmetries of $`L_d`$ give exactly conserved discrete momenta, a discrete Noether theorem (§7).
+Their Part 4 treats extended phase space, the setting of §4.
+
+**Numerically** (`src/cartan_discrete_numerics.py`, step $`h = 0.1`$, $`10^4`$ steps): an
+oscillator loop keeps its area to twelve digits under Verlet, and under RK4 shrinks by the
+factor $`0.999861294342`$, the predicted $`(1 - h^6/72 + h^8/576)^{10^4}`$. For the pendulum
+the energy error of RK4 grows linearly ($`-5.8 \times 10^{-6}`$ at $`t = 100`$,
+$`-5.8 \times 10^{-5}`$ at $`t = 1000`$), while that of Verlet stays bounded but is larger over
+this run (at most $`1.4 \times 10^{-3}`$). A structure-preserving method keeps the invariants,
+not necessarily the accuracy; it wins over long times.
+
+**For the project.** A system on phase space, with one $`\theta`$ given in advance, is best
+discretised in time by a variational integrator. A body as a field on event space would be a
+cochain on a space-time mesh: the clock $`\alpha`$ a 1-cochain, $`d\alpha`$ an exact 2-cochain
+and the clock circulation of CS6 a sum over edges, all exact. The split
+$`d\alpha = \alpha \wedge a + \Omega`$ of GB4 needs the wedge product and the contraction, which
+are not exact (CM-SP4). The DEC paper also assumes, for its Lorentzian construction in §12,
+that no 1-cell is lightlike, and defers general space-time meshes to future work.
+
+---
+
+## 12. How this applies to a body $`(X, \alpha)`$ in the project
 
 1. **The division of labour.** A body is a process $`X`$ with a clock $`\alpha`$,
    $`\alpha(X) = 1`$. A dynamics adds an action form $`\theta`$ with $`\iota_X d\theta = 0`$:
@@ -449,10 +512,12 @@ forms, which bears on Oziewicz's Clifford-algebra work. None of these was read.
    momentum. That connection is noted here and not checked.
 6. **Fluids and frames.** Scotti's reading of fluids (§10) uses absolute time; replacing
    $`dt`$ by a body's clock raises CM-SP1 and CM-SP2.
+7. **Numerics.** On a mesh, the clock's $`d\alpha`$ and circulations are exact; its
+   acceleration and rotation forms are not (§11, CM-SP4).
 
 ---
 
-## 12. Three exercises
+## 13. Three exercises
 
 1. For $`H = p^2/2m + V(q)`$, find the kernel of $`d\theta`$ directly from the matrix
    $`W_{ij}`$ of §2 (three by three) and check that it has rank 2 everywhere.
@@ -463,7 +528,7 @@ forms, which bears on Oziewicz's Clifford-algebra work. None of these was read.
 
 ---
 
-## 13. Open questions
+## 14. Open questions
 
 - **CM-SP1 (a Cartan derivative for a body's clock).** Scotti's Cartan derivative rests on
   $`L_X dt = 0`$: the ideal generated by $`dt`$ is kept by every flow (check 8b). For a body's
@@ -483,13 +548,19 @@ forms, which bears on Oziewicz's Clifford-algebra work. None of these was read.
   space, with the state variables or potentials for them as extra coordinates? Variational
   principles of this kind, with Clebsch-type potentials, are attributed to Seliger and Whitham
   (1968); not read.
+- **CM-SP4 (a discrete clock).** On a space-time mesh, which parts of the grammar of a body are
+  exact? The clock $`\alpha`$ as a 1-cochain, $`d\alpha`$ and every clock circulation are exact.
+  The acceleration form $`a = \iota_X d\alpha`$ and the split $`d\alpha = \alpha \wedge a + \Omega`$
+  use the contraction and the wedge product, which in DEC satisfy their rules only for closed
+  forms. Is the helicity $`\alpha \wedge d\alpha`$ of CM-SP2 exact on a mesh, given that
+  $`d\alpha`$ is closed (their Lemma 8.3 makes the wedge associative for closed forms)?
 
 ---
 
-## 14. Verification
+## 15. Verification
 
-`PYTHONPATH=src python3 -u src/verify_cartan_mechanics.py` runs 38 exact checks with SymPy
-1.14.0 and prints `CHECKS 38` and `FAILURES []` (run 5 December 2026, a few seconds).
+`PYTHONPATH=src python3 -u src/verify_cartan_mechanics.py` runs 45 exact checks with SymPy
+1.14.0 and prints `CHECKS 45` and `FAILURES []` (run 5 December 2026, a few seconds).
 
 | Part | Section | What is checked |
 |---|---|---|
@@ -501,9 +572,12 @@ forms, which bears on Oziewicz's Clifford-algebra work. None of these was read.
 | 6 | §8 | $`\iota_u d\alpha = -g(\dot u, \cdot)/c^2`$ for a general normalised field |
 | 7 | §8-9 | Euler's equation; $`L_X d\theta = d(\iota_X d\theta)`$; the Newtonian limit of $`-mc^2\alpha`$ |
 | 8 | §10 | Scotti's Theorem II for 1-forms and $`L_X dt = 0`$; his (30) as the spatial part of $`\iota_X d\theta = 0`$ for a barotropic fluid, with a time-dependent potential |
+| 9 | §11 | on a triangulated square, $`d \circ d = 0`$ and discrete Stokes as exact identities; Störmer–Verlet as the discrete Euler–Lagrange equation; its step has determinant 1 for every potential; the RK4 determinant on the oscillator |
 
 `PYTHONPATH=src python3 -u src/cartan_integral_invariant.py` draws the figure and first prints
 the loop areas quoted in §6 (numerical: RK4 with step 0.001).
+`PYTHONPATH=src python3 -u src/cartan_discrete_numerics.py` prints the comparison of §11
+(numerical: Verlet and RK4, step 0.1, $`10^4`$ steps; run 5 December 2026).
 
 ---
 
@@ -522,6 +596,14 @@ the loop areas quoted in §6 (numerical: RK4 with step 0.001).
   inviscid fluid in inertial and non-inertial frames",
   [arXiv:1607.06437](https://arxiv.org/abs/1607.06437) (2016). Read (version 3) for §10;
   publication status not checked.
+- M. Desbrun, A. N. Hirani, M. Leok and J. E. Marsden, "Discrete exterior calculus",
+  [arXiv:math/0508341](https://arxiv.org/abs/math/0508341) (2005). Read for §11; journal
+  publication not checked.
+- S. Elcott, Y. Tong, E. Kanso, P. Schröder and M. Desbrun, "Stable, circulation-preserving,
+  simplicial fluids", *ACM Trans. Graph.* 26 (1) (2007) 4. Abstract only.
+- J. E. Marsden and M. West, "Discrete mechanics and variational integrators", *Acta Numerica*
+  10 (2001) 357-514, [doi:10.1017/S096249290100006X](https://doi.org/10.1017/S096249290100006X).
+  Abstract and table of contents only.
 - In the repository: [`degroot_suttorp.md`](degroot_suttorp.md) (DS9: Noether in this form,
   proved in Lean), [`lie_acceleration.md`](lie_acceleration.md) (LA2, LA3, LA5, LA8),
   [`grammar_of_a_body.md`](../analysis/grammar_of_a_body.md) (GB4, and GB5 on Kiehn's reading of
