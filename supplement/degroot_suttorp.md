@@ -1,17 +1,19 @@
 # De Groot and Suttorp's centre of energy, and the questions of 2019
 
-> In 2019 Oziewicz and Bill Page read chapter IV of S. R. de Groot and L. G. Suttorp, *Foundations of Electrodynamics* (1972), the covariant equations of motion of a composite particle, against Oziewicz's programme of putting spin in $`dP`$. This supplement reads §3 of that chapter in the repository's terms and answers the questions their letters raised. De Groot and Suttorp's centre of energy is the centre of the clock $`g(p, \cdot)`$ of step 4, Pryce's (d) (DS1). For a free body any constant clock moves its centre along $`p`$, so their $`p = m u`$ (119) is a theorem and $`m = -c^{-2} p \cdot u`$ (120) is a definition; Oziewicz's proposal of 3 November 2019, to keep (120) as an axiom and give up (119), has the logic reversed (DS2, Lean). A clock that turns with the body, Mathisson and Pirani's $`u_\alpha s^{\alpha \beta} = 0`$, gives $`p = m u - c^{-2} a \cdot s`$ and free helical motions, whose radii fill exactly Møller's disk; a free body with $`u \wedge p \ne 0`$ is one of these helices (DS3, Lean). With fields, (122) and (123) are exact and (124) is first order: $`p - m u`$ is driven by the force and torque (DS4). $`L_u P = 0`$ is not equivalent to $`dP = 0`$, even with $`P(u) = 1`$: it is $`\iota_u dP = 0`$ (DS5). $`u \wedge p`$ has the dimension of a torque, not of a spin, and by (117) it is minus the rate of change of spin (DS6). $`\det g`$ is a density of weight 2: its sign can be proved, its value $`-c^2`$ is a choice of units (DS7, Lean). The split of $`dP`$ discussed on 4 November 2019 is MG1, acceleration plus rotation, and neither part is spin (DS8). No new prediction.
+> In 2019 Oziewicz and Bill Page read chapter IV of S. R. de Groot and L. G. Suttorp, *Foundations of Electrodynamics* (1972), the covariant equations of motion of a composite particle, against Oziewicz's programme of putting spin in $`dP`$. This supplement reads §3 of that chapter in the repository's terms and answers the questions their letters raised. De Groot and Suttorp's centre of energy is the centre of the clock $`g(p, \cdot)`$ of step 4, Pryce's (d) (DS1). For a free body any constant clock moves its centre along $`p`$, so their $`p = m u`$ (119) is a theorem and $`m = -c^{-2} p \cdot u`$ (120) is a definition; Oziewicz's proposal of 3 November 2019, to keep (120) as an axiom and give up (119), has the logic reversed (DS2, Lean). A clock that turns with the body, Mathisson and Pirani's $`u_\alpha s^{\alpha \beta} = 0`$, gives $`p = m u - c^{-2} a \cdot s`$ and free helical motions, whose radii fill exactly Møller's disk; a free body with $`u \wedge p \ne 0`$ is one of these helices (DS3, Lean). With fields, (122) and (123) are exact and (124) is first order: $`p - m u`$ is driven by the force and torque (DS4). $`L_u P = 0`$ is not equivalent to $`dP = 0`$, even with $`P(u) = 1`$: it is $`\iota_u dP = 0`$ (DS5). $`u \wedge p`$ has the dimension of a torque, not of a spin, and by (117) it is minus the rate of change of spin (DS6). $`\det g`$ is a density of weight 2: its sign can be proved, its value $`-c^2`$ is a choice of units (DS7, Lean). The split of $`dP`$ discussed on 4 November 2019 is MG1, acceleration plus rotation, and neither part is spin (DS8). The book gets its conservation laws from the balance law (158) of a symmetric tensor of particles and fields; for a body with an action form $`\theta`$ they come instead from $`X(\theta Z) = (L_Z \theta)(X) + d\theta(X, Z)`$, a symmetry giving a constant of motion along $`X`$ with no metric and no integral (DS9, Lean). The book's (112) and its non-relativistic Hamiltonian (I.15)-(I.16) have such a $`\theta`$; its interacting relativistic particles do not, and for dust the two laws agree up to the density. No new prediction.
 
 **Status.** Supplement (a reading of a source, with the questions of a correspondence), prefix
 **DS**. Requested by Bill Page, 4 December 2026, after the book was found in his correspondence
 with Oziewicz: look at the book and start a supplement on the questions raised in the
-letters. Companion files: [`src/verify_degroot.py`](../src/verify_degroot.py) (SymPy, 25
+letters. Companion files: [`src/verify_degroot.py`](../src/verify_degroot.py) (SymPy, 41
 exact checks) and [`lean/Oziewicz/DeGroot.lean`](../lean/Oziewicz/DeGroot.lean) (Lean 4
 with Mathlib). **Every statement of what the book says is a reading** of the page images of
-pp. 180-193 (§3a to §3c) of the 1972 English edition; the rest of the chapter was read only
-in the text layer, which garbles formulas. The letters between Oziewicz and Bill Page (22
+pp. 180-193 (§3a to §3c) of the 1972 English edition and, for DS9, of pp. 6, 110-111, 129,
+146-147 and 155-156; the rest of the chapter was read only in the text layer, which garbles
+formulas. The letters between Oziewicz and Bill Page (22
 May to 4 November 2019) are used for background and are paraphrased, not quoted. Drafted
-with Claude (Anthropic) and subject to review. The book is not committed.
+with Claude (Anthropic) and subject to review. The book is not committed. **Revised 4
+December 2026:** DS9 added at Bill Page's request.
 [PDF](https://github.com/billpage/oziewicz/releases/latest/download/degroot_suttorp.pdf)
 
 ---
@@ -248,6 +250,96 @@ the spin locally (CS5: on a rotor the $`\rho\, d\alpha`$ term gives $`-I \Omega`
 $`d\rho \wedge \alpha`$ term $`+2 I \Omega`$), and its grade-3 integral is helicity, which is
 independent of spin (HH4). (No new check.)
 
+**DS9 (two routes to conservation laws).** The book's route is a balance law. For a set of
+charged particles, (157) is rewritten (p. 155) as
+
+```math
+\partial_\beta t^{\alpha \beta} = f^\alpha \quad (158), \qquad
+t^{\alpha \beta} = c \sum_i m_i \int u_i^\alpha u_i^\beta\, \delta^{(4)}\{R_i(s_i) - R\}\, ds_i + (\text{field terms}) \quad (159),
+```
+
+with the Lorentz force density $`f^\alpha = c^{-1} F^{\alpha \beta} j_\beta`$ (160) of the
+external field only, so (158) "reduces to a conservation law" when there is none (p. 156).
+A conserved quantity is then the integral over $`\Sigma`$ of $`t^{\alpha \beta} K_\alpha`$
+for a Killing field $`K`$ of $`g`$: the momentum (65) for translations, the angular momentum
+for Lorentz rotations, which needs $`t`$ symmetric. (The Killing contraction is standard,
+not the book's wording.)
+
+The other route belongs to a body $`X`$ with an action form $`\theta`$ and an equation of
+motion $`\iota_X d\theta = 0`$. For any one-form $`\theta`$ and derivations $`X, Z`$, with
+$`d\theta(X, Z) = X(\theta Z) - Z(\theta X) - \theta[X, Z]`$ and
+$`(L_Z \theta)(X) = Z(\theta X) - \theta[Z, X]`$,
+
+```math
+X(\theta Z) = (L_Z \theta)(X) + d\theta(X, Z) .
+```
+
+So if $`\iota_X d\theta = 0`$ and $`(L_Z \theta)(X) = X f`$ for some scalar $`f`$, then
+$`\theta Z - f`$ is constant along $`X`$. A symmetry needs to hold only on $`X`$, not as
+$`L_Z \theta = 0`$ everywhere.
+
+*Proof.* Substitute the two definitions and use $`[Z, X] = -[X, Z]`$. ∎ (Lean
+`DeGroot.noether_identity` and `DeGroot.conserved_of_symmetry`, for derivations of any
+commutative algebra over any commutative ring and any $`A`$-linear $`\theta`$; SymPy F1.)
+
+Where the book has such a $`\theta`$:
+
+**(i) One particle in a given field.** With $`f^{\alpha \beta} = \partial^\alpha a^\beta - \partial^\beta a^\alpha`$
+(III.10), checked on p. 129, and $`u \cdot u = -c^2`$,
+
+```math
+\theta = m\, g(u, \cdot) + c^{-1} e\, g(a, \cdot) = -m c^2 \alpha_u + c^{-1} e\, g(a, \cdot), \qquad
+(\iota_u d\theta)_\beta = m a_\beta - c^{-1} e f_{\beta \alpha} u^\alpha ,
+```
+
+so $`\iota_u d\theta = 0`$ is (112), $`m a^\alpha = c^{-1} e F^{\alpha \beta} u_\beta`$
+(p. 147). Here $`\alpha_u = g(u, \cdot)/(u \cdot u)`$ is the body's metric clock: the action
+form is the clock times $`-mc^2`$, plus the potential. Any normalised extension of $`u`$ off
+the world line gives the same equation, so the objection of DS5, that $`p`$ lives on one
+line, does not arise here. (SymPy F2.)
+
+**(ii) N particles, non-relativistic.** (I.15)-(I.16) (p. 6), without external fields, is
+$`\iota_X d\theta = 0`$ on extended phase space $`(t, R_i, P_i)`$ with
+$`\theta = \sum_i P_i \cdot dR_i - H\, dt`$. Time, translations, rotations and Galilean boosts
+satisfy $`L_Z \theta = df`$, with constants $`-H`$, $`P`$, $`L`$ and $`tP - MR`$; the last
+is the mass-centre theorem, the Galilean case of CS1. Appendix II (A27) (p. 110) makes the
+corresponding split for each atom, its centre of mass and relative coordinates, as a canonical
+transformation.
+(SymPy F3, three particles with the Coulomb terms of (I.16).)
+
+**(iii) N particles, relativistic.** The book gives no $`\theta`$ for (157). The particles
+interact through retarded fields, and the momentum in those fields is in (159) but in no
+particle's $`\theta`$. A Hamiltonian of the kind in (ii) cannot replace it: by the
+no-interaction theorem of Currie, Jordan and Sudarshan (1963), if the canonical coordinates
+are the particles' positions and their world lines are invariant, only free particles are
+possible. Bakamjian and Thomas avoid it by giving up the second condition
+([`ternary_mass_centre.md`](../analysis/ternary_mass_centre.md), step 2). The
+book does not cite either in the pages read.
+
+The two routes agree where both apply. For dust, $`t^{\alpha \beta} = \rho m u^\alpha u^\beta`$
+(the particle part of (159), smeared out), with $`\theta = m\, g(u, \cdot)`$ and a Killing field
+$`K`$,
+
+```math
+\partial_\beta (t^{\alpha \beta} K_\alpha) = \rho\, X(\theta K) + (\theta K)\, \partial_\beta(\rho u^\beta),
+\qquad (L_K \theta)(u) = 0, \qquad X(\theta K) = d\theta(u, K) = m\, a \cdot K .
+```
+
+So the particle part of the balance law, contracted with $`K`$, is the action-form law
+weighted by the density, plus the continuity equation. (SymPy F4.)
+
+| | Balance law (158) | Action form $`\theta`$ |
+|---|---|---|
+| Symmetry | Killing field of $`g`$ | $`(L_Z \theta)(X) = X f`$ |
+| Needs | metric, symmetric $`t`$ including the fields, integral over $`\Sigma`$ | $`\theta`$ only: no metric, no integral |
+| Conserved | $`\int_\Sigma t(K, \cdot)`$ for the whole system | $`\theta Z - f`$ along each $`X`$ |
+| Applies to | relativistic particles interacting through fields | one particle in a given field; the non-relativistic Hamiltonian |
+
+This bears on Oziewicz's wish of May 2019 to do without the energy-momentum tensor. The
+action form is a dynamics without $`t`$, and DS9 shows where it stops: when relativistic
+particles interact, the momentum held by the field needs $`t`$, or an action form for the
+field itself (DS-SP5).
+
 ---
 
 ## 4. The questions of 2019, point by point
@@ -259,7 +351,7 @@ The letters are paraphrased. Dates are those of the messages.
 | 22-23 May 2019 | After the Carbondale meeting, Oziewicz asks for the English edition and takes up Bill Page's suggestion that the mass centre could clarify chapter IV | DS1: the chapter's centre is the centre of the clock $`g(p, \cdot)`$, which is CS3 |
 | 25-27 May 2019 | Oziewicz reads (96)-(117) as $`L_u P = 0`$ and takes it to be equivalent to $`dP = 0`$; Bill Page: it is not; Oziewicz: almost, if $`P(u) = 1`$ | DS5: Bill Page was right. With $`P(u)`$ constant, $`L_u P = 0`$ is $`\iota_u dP = 0`$, implied by $`dP = 0`$ but weaker. The book's equations are derivatives along one line, not Lie derivatives |
 | 25-27 May 2019 | Bill Page: $`p`$ in (65) is a total over $`\Sigma`$, $`u = dX/ds`$, and nothing assumes $`p \parallel u`$. Oziewicz: total momentum and centre of energy should be the same | Bill Page's reading is the book's (pp. 183, 188). A momentum and a world line cannot be the same; what can coincide is the direction of $`u`$ and $`p`$, which holds free with a constant clock (DS2), and fails with fields (DS4) or with a turning clock (DS3) |
-| 25-27 May 2019 | Oziewicz: replace the tensor $`t`$ by the differential $`dp`$ and do without an energy-momentum tensor; spin $`s`$ should come from $`dp`$ | DS6: the spin (68) is a first moment of $`t`$, which $`p(s)`$ does not carry. With a density it is the second moment of $`d\pi`$ (CS5), not its local value |
+| 25-27 May 2019 | Oziewicz: replace the tensor $`t`$ by the differential $`dp`$ and do without an energy-momentum tensor; spin $`s`$ should come from $`dp`$ | DS6: the spin (68) is a first moment of $`t`$, which $`p(s)`$ does not carry. With a density it is the second moment of $`d\pi`$ (CS5), not its local value. Without $`t`$, conservation laws need an action form, which interacting relativistic particles lack (DS9) |
 | 3 Nov 2019 | Oziewicz accepts (120) as an axiom and rejects (119); a body is a pair $`\{P, u\}`$ with mass $`u(P)`$ and spin $`u \wedge P`$ | DS2: in the book (119) is the theorem and (120) the definition. Rejecting (119) for a free body means choosing a clock other than $`g(p, \cdot)`$, and then the body is on a Mathisson helix (DS3). $`u \wedge P`$ is a torque, not a spin (DS6) |
 | 3 Nov 2019 | Normalise clocks by $`u^2 = \det g`$ and prove $`\det g = -c^2`$; with spin he cannot prove $`\det g < 0`$ | DS7: the sign can be a theorem, the value is a choice of units |
 | 3 Nov 2019 | Many clocks $`u`$ give $`u(P) = m`$, so a body of given mass could have many spins; mass and spin together may fix the pair | CS1 and CS2: each clock has its own centre, the spin $`P \wedge L`$ is the same for all of them, and their centres fill Møller's disk (CS3); mass and spin do not pick a clock |
@@ -282,6 +374,7 @@ fields of a point charge, (93)-(98)). The reference may be to another edition or
 | A free body has spin $`u \wedge P \ne 0`$ | Only on a Mathisson helix, with a turning clock (DS3); $`u \wedge P`$ is a torque (DS6) |
 | $`L_u P = 0`$ is equivalent to $`dP = 0`$ | No; it is $`\iota_u dP = 0`$ when $`P(u)`$ is constant (DS5) |
 | Spin can be read from $`dp`$ without a tensor | Not for a world-line $`p`$ (DS6); as a second moment for a density (CS5) |
+| Conservation laws need an energy-momentum tensor | Not with an action form, for one particle in a given field or the non-relativistic Hamiltonian; yes for relativistic interaction through fields (DS9) |
 | $`\det g = -c^2`$ is a theorem | Its sign can be; its value is units (DS7) |
 | The book needs Lie derivatives | It does not use them here; its derivatives are along the line (DS5) |
 
@@ -305,12 +398,15 @@ body whose spin is fixed by $`P`$ and its own clock alone: the chapter needs the
   depending on the reference body, or a property of the body in the field?
 - **DS-SP4.** Chapter VIII: the covariant position operator of the Dirac particle (Suttorp
   and de Groot 1970) against Pryce's (e) and CS-SP4.
+- **DS-SP5.** Can the field have an action form too, so that (158) becomes a law of the DS9
+  kind (as in the multisymplectic formulation of field theory), and what does $`	heta`$ then
+  become for a body in Oziewicz's algebraic setting? Not attempted.
 
 ---
 
 ## 7. Verification
 
-`PYTHONPATH=src python3 -u src/verify_degroot.py` runs 25 exact checks (SymPy) and ends
+`PYTHONPATH=src python3 -u src/verify_degroot.py` runs 41 exact checks (SymPy) and ends
 with `ALL CHECKS PASSED`.
 
 | Part | What is checked |
@@ -320,6 +416,7 @@ with `ALL CHECKS PASSED`.
 | C | DS3: Mathisson-Pirani rearrangement; the free helix (parametrised by coordinate time, which leaves both conditions unchanged), $`\omega = -M/j`$, speed $`RM/j`$, $`u \wedge p \ne 0`$ |
 | D | DS5: Cartan's formula for general fields; the counterexample |
 | E | DS7: $`\det(J^{\mathsf T} g J)`$; $`(ct, \mathbf R)`$ against $`(t, \mathbf R)`$; sign under rescaling |
+| F | DS9: the identity for general fields; (112) as $`\iota_u d\theta = 0`$ with the sign of (III.10); (I.15)-(I.16) for three particles in three dimensions, and the constants of time, translation, rotation and boost; the dust balance law contracted with a general Killing field |
 
 **Lean.** `lean/Oziewicz/DeGroot.lean`, Lean 4.36.0 with Mathlib v4.36.0:
 
@@ -329,6 +426,8 @@ with `ALL CHECKS PASSED`.
 | `DeGroot.momentum_of_moving_clock` | The same setting: if $`\zeta(p) u - \zeta(u) p + w = 0`$ and $`\zeta(u)`$ is a unit, then $`p = \zeta(u)^{-1}(\zeta(p) u + w)`$ (DS3, with $`w = a \cdot s`$) |
 | `DeGroot.det_congr` | For square matrices over a commutative ring, $`\det(J^{\mathsf T} g J) = (\det J)^2 \det g`$ (DS7) |
 | `DeGroot.det_congr_neg` | Over an ordered field with $`\det J \ne 0`$: $`\det(J^{\mathsf T} g J) < 0 \iff \det g < 0`$ (DS7) |
+| `DeGroot.noether_identity` | For derivations $`X, Z`$ of any commutative algebra $`A`$ over any commutative ring and any $`A`$-linear one-form $`\theta`$: $`X(\theta Z) = (L_Z \theta)(X) + d\theta(X, Z)`$, with $`L_Z`$ as `Acceleration.lieForm` (DS9) |
+| `DeGroot.conserved_of_symmetry` | The same setting: if $`d\theta(X, Y) = 0`$ for every $`Y`$ and $`(L_Z \theta)(X) = X f`$, then $`X(\theta Z - f) = 0`$ (DS9) |
 
 The derivative along the world line is not formalised; the theorems are the algebraic
 step after it. **Build record:** `lean_build` of commit `729de20` (branch
@@ -347,6 +446,7 @@ C, E) share no code with the Lean proofs. CI does not build Lean.
 - L. G. Suttorp and S. R. de Groot, "Covariant equations of motion for a charged particle with a magnetic dipole moment", *Nuovo Cimento A* 65 (1970) 245-274, [doi:10.1007/BF02752917](https://doi.org/10.1007/BF02752917). Cited by the book; not read.
 - W. G. Dixon, "A covariant multipole formalism for extended test bodies in general relativity", *Nuovo Cimento* 34 (1964) 317-339, [doi:10.1007/BF02734579](https://doi.org/10.1007/BF02734579). Cited by the book; not read.
 - W. Tulczyjew, "Motion of multipole particles in general relativity theory", *Acta Phys. Polon.* 18 (1959) 393-409. Cited by the book; not read.
+- D. G. Currie, T. F. Jordan and E. C. G. Sudarshan, "Relativistic invariance and Hamiltonian theories of interacting particles", *Rev. Mod. Phys.* 35 (1963) 350-375, [doi:10.1103/RevModPhys.35.350](https://doi.org/10.1103/RevModPhys.35.350). Not read; the statement of the theorem is as summarised in later papers.
 - C. Møller, "Sur la dynamique des systèmes ayant un moment angulaire interne", *Ann. Inst. H. Poincaré* 11 (1949) 251-278, [Numdam](https://www.numdam.org/item/AIHP_1949__11_5_251_0/).
 - M. H. L. Pryce, "The mass-centre in the restricted theory of relativity and its connexion with the quantum theory of elementary particles", *Proc. R. Soc. Lond. A* 195 (1948) 62-81, [doi:10.1098/rspa.1948.0103](https://doi.org/10.1098/rspa.1948.0103).
 - L. F. O. Costa, C. Herdeiro, J. Natário and M. Zilhão, "Mathisson's helical motions for a spinning particle: are they unphysical?", [arXiv:1109.1019](https://arxiv.org/abs/1109.1019).

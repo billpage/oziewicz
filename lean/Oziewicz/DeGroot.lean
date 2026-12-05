@@ -16,7 +16,14 @@
   condition ev_ζ s = 0 along the world line is ev_ζ (p ∧ u) when ζ is constant (DS2), and
   ev_{ζ'} s + ev_ζ (p ∧ u) when ζ moves (DS3, with ζ' = g(a, ·) for Mathisson–Pirani).
   Differentiation along the line is not formalised; the theorems are the algebraic step.
+
+  Section Noether (DS9): for derivations of any commutative algebra A, a one-form θ is an
+  A-linear function of derivations, its exterior derivative is given on two derivations by
+  dθ(X, Y) = X(θY) - Y(θX) - θ[X, Y], and its Lie derivative is `Acceleration.lieForm`.
+  If X solves the equation of motion ι_X dθ = 0 and Z is a symmetry in the sense
+  (L_Z θ)(X) = X f, then θZ - f is constant along X. No metric, no tensor, no integral.
 -/
+import Oziewicz.Acceleration
 import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic.Positivity
@@ -82,5 +89,32 @@ theorem det_congr_neg {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing
   · intro h; nlinarith
 
 end Det
+
+section Noether
+
+variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
+
+local notation "𝔛" => Derivation R A A
+
+/-- The exterior derivative of a one-form, evaluated on two derivations:
+`dθ(X, Y) = X(θY) - Y(θX) - θ[X, Y]`. -/
+def dForm (θ : 𝔛 →ₗ[A] A) (X Y : 𝔛) : A := X (θ Y) - Y (θ X) - θ ⁅X, Y⁆
+
+/-- DS9, the identity: `X(θZ) = (L_Z θ)(X) + dθ(X, Z)` for any one-form `θ` and any two
+derivations `X`, `Z`. -/
+theorem noether_identity (θ : 𝔛 →ₗ[A] A) (X Z : 𝔛) :
+    X (θ Z) = Acceleration.lieForm Z θ X + dForm θ X Z := by
+  rw [Acceleration.lieForm, dForm, ← lie_skew X Z, map_neg]
+  ring
+
+/-- DS9, Noether's theorem for an action form: if `X` solves `ι_X dθ = 0` and
+`(L_Z θ)(X) = X f`, then `θZ - f` is constant along `X`. -/
+theorem conserved_of_symmetry (θ : 𝔛 →ₗ[A] A) (X Z : 𝔛) (f : A)
+    (hX : ∀ Y, dForm θ X Y = 0) (hZ : Acceleration.lieForm Z θ X = X f) :
+    X (θ Z - f) = 0 := by
+  rw [map_sub, noether_identity θ X Z, hX Z, hZ]
+  ring
+
+end Noether
 
 end DeGroot
