@@ -257,8 +257,14 @@ acceleration, projected, is the first term of their Lie version (LA2, LA3).
 
 **Not read:** Keres (1972) §2.8, which Oziewicz credits (MF-SP5); Koczan (2021,
 *Acta Phys. Pol. A* 139, 401), which defines a relativistic acceleration by differentiating
-velocity subtraction (abstract only); Scotti (2016), a Cartan-calculus formulation of
-Euler's equations that Bill Page cited on 17 August 2020.
+velocity subtraction (abstract only).
+
+**Read since:** Scotti (2016), a Cartan-calculus formulation of Euler's equations that Bill
+Page cited on 17 August 2020, is read in [`cartan_mechanics.md`](cartan_mechanics.md) §10
+(5 December 2026). His Cartan derivative of the velocity form,
+$`\partial_t \lambda + L_v \lambda`$ with $`\lambda = v^\flat`$, is the material acceleration plus
+$`d(\tfrac12 |v|^2)`$, the flat-space case of LA8, not Oziewicz's local acceleration
+$`\partial_t v`$.
 
 ---
 
@@ -736,7 +742,7 @@ CI does not build Lean.
 - G. M. Koczan, "Relativistic relative velocities and relativistic acceleration",
   *Acta Phys. Pol. A* 139 (2021) 401, [arXiv:2106.01308](https://arxiv.org/abs/2106.01308)
   (abstract only).
-- A. Scotti, "Fluid dynamics in the spirit of Cartan", [arXiv:1607.06437](https://arxiv.org/abs/1607.06437) (not re-read).
+- A. Scotti, "Fluid dynamics in the spirit of Cartan", [arXiv:1607.06437](https://arxiv.org/abs/1607.06437) (read for `cartan_mechanics.md` §10, 5 December 2026).
 - H. Keres, "Representations of Newtonian theory", in *Gravitation: Problems and Prospects*
   (Naukova Dumka, Kiev, 1972) 62-82 (not located).
 - S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, vol. I (Interscience,

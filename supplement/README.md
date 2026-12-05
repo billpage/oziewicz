@@ -151,3 +151,15 @@ not listed in `analysis/INDEX.md`.
   non-relativistic Hamiltonian but not interacting relativistic particles (DS9). 41 exact
   checks and six Lean theorems; the book is not committed. Companion script `src/verify_degroot.py`, Lean
   `lean/Oziewicz/DeGroot.lean`.
+- **[`cartan_mechanics.md`](cartan_mechanics.md)** (prefix CM). A tutorial on Cartan's form of
+  mechanics: the equation of motion $`\iota_X d\theta = 0`$ for an action form $`\theta`$, where
+  $`d\theta`$ fixes the direction of the motion and a clock $`\alpha(X) = 1`$ its parameter; six
+  examples (Hamilton, Lagrange, the oscillator and pendulum with the Poincaré–Cartan integral
+  invariant, Noether, a free relativistic body with $`\theta = -mc^2 \alpha`$, dust with Euler
+  and Kelvin); a reading of Scotti (2016), whose action equation is the barotropic case of
+  $`\iota_X d\theta = 0`$; what discrete exterior calculus (Desbrun, Hirani, Leok and Marsden
+  2005) keeps exactly on a mesh ($`d`$, Stokes, circulations; not contraction or the wedge
+  product) and how a variational integrator keeps the integral invariant step by step; and four
+  questions on a body's clock (CM-SP1 to CM-SP4). 45 exact checks
+  (`src/verify_cartan_mechanics.py`), a numerical figure (`src/cartan_integral_invariant.py`)
+  and a numerical comparison of Verlet and RK4 (`src/cartan_discrete_numerics.py`).
