@@ -329,6 +329,13 @@ form, and the velocity is related to it by the Legendre map, so the vector equat
 (2.1.4) assumes that map is linear. With a metric it is, and the two statements are one
 (MC3). Below the metric they are two different claims.
 
+*Later.* The supplement [`souriau.md`](../supplement/souriau.md), SO5, takes MF7 into Cartan's
+and Souriau's mechanics: the natural clock $`dL_X`$ is the Cartan form of the free Lagrangian
+$`L(1, v)`$, free motion is straight exactly where the curvature $`\kappa`$ of MF7 is nonzero, and in
+the Galilean limit $`\kappa`$ gives the scalar product of Souriau's Lagrange form. At rest on
+$`L^4 = t^4 - x^4`$, where $`\kappa = 0`$, free motion is not determined. A clock given
+independently of the process gives no dynamics at all.
+
 ---
 
 ## 8. Position space

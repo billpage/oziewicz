@@ -1,6 +1,6 @@
 # Souriau's *Structure of Dynamical Systems*: the Lagrange form, the space of motions, the barycentre and the failure of interactions
 
-> J.-M. Souriau's *Structure des systèmes dynamiques* (1970), read in its English translation (1997), puts mechanics on a closed 2-form, the Lagrange form $`\sigma`$ on the evolution space, whose kernel is the motion and whose quotient, the space of motions, is symplectic. He defines $`\sigma`$ from the forces for any system, takes $`d\sigma = 0`$ ("Maxwell's principle") as a separate law, and rejects the action form as a foundation, because its potentials are only local and gauge-dependent and have less symmetry than $`\sigma`$ (SO1, reading). His characteristic foliation (5.24) holds for derivations of any commutative algebra: the kernel of $`d\theta`$, and $`\ker\varphi \cap \ker d\varphi`$ for a 1-form, are closed under the bracket, and a clock makes the motion unique when no motion is invisible to it (SO2, Lean). His relativistic barycentre, the line where the angular momentum about the point annihilates $`P`$, is the CS1 centre of the clock $`g(P, \cdot)`$, hence Pryce's (d) (SO3, exact). On the asynchronous evolution space, where each particle keeps its own time as a relativistic model needs, $`d\sigma = 0`$ forbids every interaction; on the synchronous one interactions are allowed but the space depends on the Lorentz frame (SO4, exact). For Oziewicz, whose bodies each carry their own clock, this is the sharpest form found so far of the question how bodies interact. No new prediction.
+> J.-M. Souriau's *Structure des systèmes dynamiques* (1970), read in its English translation (1997), puts mechanics on a closed 2-form, the Lagrange form $`\sigma`$ on the evolution space, whose kernel is the motion and whose quotient, the space of motions, is symplectic. He defines $`\sigma`$ from the forces for any system, takes $`d\sigma = 0`$ ("Maxwell's principle") as a separate law, and rejects the action form as a foundation, because its potentials are only local and gauge-dependent and have less symmetry than $`\sigma`$ (SO1, reading). His characteristic foliation (5.24) holds for derivations of any commutative algebra: the kernel of $`d\theta`$, and $`\ker\varphi \cap \ker d\varphi`$ for a 1-form, are closed under the bracket, and a clock makes the motion unique when no motion is invisible to it (SO2, Lean). His relativistic barycentre, the line where the angular momentum about the point annihilates $`P`$, is the CS1 centre of the clock $`g(P, \cdot)`$, hence Pryce's (d) (SO3, exact). On the asynchronous evolution space, where each particle keeps its own time as a relativistic model needs, $`d\sigma = 0`$ forbids every interaction; on the synchronous one interactions are allowed but the space depends on the Lorentz frame (SO4, exact). For Oziewicz, whose bodies each carry their own clock, this is the sharpest form found so far of the question how bodies interact. The scalar product in Souriau's Lagrange form is not a metric requirement but a Legendre map from velocity to momentum: without such a link the kernel is too large, and a clock not tied to its process gives no dynamics at all; the unit surface of MF7 supplies the link with no metric, its natural clock is the Cartan form of the free Lagrangian, free motion is straight exactly where MF7's curvature is nonzero, and in the Galilean limit that curvature is the scalar product (SO5, exact). No new prediction.
 
 **Status.** Supplement (a reading of one book), prefix **SO**. Requested by Bill Page,
 5 December 2026, after he added the English translation to the Project: "check it and
@@ -11,9 +11,11 @@ mass and centre of mass; relativistic mechanics), §14 (a particle with spin; ma
 barycentre of a relativistic system) and §15 (systems of particles; interactions), in the
 text layer of the Project's copy. Equation numbers are Souriau's. **What is said here of the
 book is a reading**, paraphrased; the book is not committed. Companion files:
-[`src/verify_souriau.py`](../src/verify_souriau.py) (SymPy, 6 exact checks) and
+[`src/verify_souriau.py`](../src/verify_souriau.py) (SymPy, 14 exact checks) and
 [`lean/Oziewicz/Souriau.lean`](../lean/Oziewicz/Souriau.lean) (Lean 4 with Mathlib).
-Drafted with Claude (Anthropic) and subject to review.
+Drafted with Claude (Anthropic) and subject to review. **Revised 5 December 2026:** SO5
+added at Bill Page's request, after his question whether the scalar product bears on
+Oziewicz's metric-free approach.
 [PDF](https://github.com/billpage/oziewicz/releases/latest/download/souriau.pdf)
 
 ---
@@ -28,6 +30,7 @@ Drafted with Claude (Anthropic) and subject to review.
 | §14: the relativistic barycentre (14.56-14.59) | CS1, CS3 and DS1 ([`clock_centre.md`](../analysis/clock_centre.md), [`degroot_suttorp.md`](degroot_suttorp.md)); SO3 |
 | §15: interactions on the synchronous and asynchronous evolution spaces (15.56-15.60) | DS9 (iii), LA-SP10, the no-interaction theorem; SO4 |
 | §14-15: a particle with spin, alone and in a field | DS3, DS4 (Mathisson–Pirani, hidden momentum); SO-SP3 |
+| §12: the scalar product in the Lagrange form (12.40) | MF7, MF8 ([`metric_free_body.md`](../analysis/metric_free_body.md)): the unit surface, its natural clock and curvature; SO5 |
 
 ---
 
@@ -136,6 +139,56 @@ no-interaction theorem of Currie, Jordan and Sudarshan. It also answers LA-SP10 
 form admits no interaction; one shared time is the synchronous space, which needs a frame. An
 Oziewicz body carries its own clock, so a system of bodies is asynchronous by construction (SO-SP2).
 
+**SO5 (the scalar product is a Legendre map; exact).** In (12.40) the scalar product pairs
+$`m_j\, \delta v_j - F_j\, \delta t`$ with the displacement $`\delta' r_j - v_j\, \delta' t`$. If the
+momentum $`p_j`$ and the force $`F_j`$ are taken as covectors, as a force $`-dV`$ naturally is, that
+pairing is canonical and needs no metric:
+
+```math
+\sigma = \sum_j (dp_j - F_j\, dt) \wedge (dr_j - v_j\, dt) .
+```
+
+The metric enters only through the link $`p_j = m_j\, v_j^\flat`$ from velocity to momentum, a
+Legendre map. The 2-form, its kernel, Maxwell's principle and the space of motions need no metric,
+and the Lean proofs of SO2 use none. But the link cannot simply be dropped:
+
+1. with $`v`$ and $`p`$ as independent coordinates, $`\sigma`$ has rank 2 in dimension 4, so its
+   kernel is two-dimensional and the motion is not determined (check C1); the link $`p = m v`$
+   brings the kernel down to one dimension (check C2);
+2. Oziewicz's pair $`(X, \alpha)`$ with $`\alpha`$ as independent data has the same defect in
+   extreme form: if the clock is closed, $`\iota_X d\alpha = 0`$ for every $`X`$ with
+   $`\alpha(X) = 1`$, so the equation of motion of CM §8 says nothing (check C6).
+
+The unit surface of MF7 supplies the link with no metric. Let $`L`$ be homogeneous of degree 1 on a
+cone of event space, $`l(v) = L(1, v)`$, and let the clock of a unit process be MF7's natural clock
+$`\alpha_X = dL_X`$. Then:
+
+3. the Cartan form of the Lagrangian $`l(v)`$ (CM §5) is the natural clock at $`X = (1, v)`$
+   (check C3), so CM §8's "the clock is the action form" holds without a metric;
+4. $`\iota_X d\theta = 0`$ gives $`(v - w)\, l'' = 0`$ and $`A\, l'' = 0`$ for
+   $`X = \partial_t + w\, \partial_x + A\, \partial_v`$, so where $`l'' \ne 0`$ free motion is straight
+   (check C4);
+5. the Hessian of $`L`$ at $`(1, v)`$ is $`l''(v)`$ times a fixed rank-one matrix whose null vector
+   is $`X`$ (check C7), so $`l'' \ne 0`$ is MF7's condition that the curvature
+   $`\kappa_X = -\mathrm{Hess}\, L_X`$ on $`\ker \alpha_X`$ is nonzero;
+6. in the Galilean limit, with $`l(0) = 1`$, $`l'(0) = 0`$ and MF7's $`\kappa = h/c^2`$ for a ruler
+   $`h`$ on the rest space, $`-mc^2\, l(v) = -mc^2 + \tfrac12 m\, h(v, v) + O(v^4)`$ (check C8):
+   the scalar product in Souriau's Lagrange form is the ruler $`h`$, which MF7 obtains from the
+   curvature of the unit surface;
+7. MF7's own example $`L^4 = t^4 - x^4`$ has $`l''(0) = 0`$ (check C5): at rest its curvature
+   vanishes, the Legendre map degenerates, the kernel jumps, and the free motion of a body at rest
+   is not determined.
+
+So MF7's curvature condition has a dynamical meaning: it is what makes free motion
+deterministic. Souriau does use a metric elsewhere, in his symmetry groups (and so the moments)
+and in his choice of centre (SO3), which matches MF8: the Legendre map decides which mass centre
+is meant.
+
+*For Oziewicz.* The structure of Cartan and Souriau is compatible with a metric-free approach at
+the level of forms. The dynamical content is in the Legendre map, and Oziewicz's reciprocity of
+clocks (postulate 1.6.3), which MF4 shows is the metric, is the choice that makes that map linear
+(SO-SP4).
+
 ---
 
 ## 3. Open questions
@@ -156,13 +209,17 @@ Oziewicz body carries its own clock, so a system of bodies is asynchronous by co
   a straight trajectory parallel to $`P`$ and constant spin; in a field (§15) he cites Bargmann,
   Michel and Telegdi. How does this compare with the Mathisson–Pirani helices and the hidden
   momentum of DS3 and DS4? Not read in detail.
+- **SO-SP4 (what ties the clock to the process).** In Oziewicz's framework, what fixes the clock
+  $`\alpha`$ of a body from its process $`X`$? A metric does (postulate 1.6.3, MF4), and so does a
+  unit surface without one (MF7, SO5). If nothing does, the pair carries no dynamics (check C6).
+  Does Oziewicz ever state the link, or does he take it from the metric he set out to avoid?
 
 ---
 
 ## 4. Verification
 
-`PYTHONPATH=src python3 -u src/verify_souriau.py` runs 6 exact checks with SymPy 1.14.0 and
-prints `CHECKS 6` and `FAILURES []` (run 5 December 2026, a few seconds).
+`PYTHONPATH=src python3 -u src/verify_souriau.py` runs 14 exact checks with SymPy 1.14.0 and
+prints `CHECKS 14` and `FAILURES []` (run 5 December 2026, a few seconds).
 
 | Check | Result | What is checked |
 |---|---|---|
@@ -170,6 +227,11 @@ prints `CHECKS 6` and `FAILURES []` (run 5 December 2026, a few seconds).
 | B1 | SO4 | synchronous: $`d\sigma = 0`$ for a two-body potential $`V(r_1 - r_2)`$ |
 | B2 | SO4 | asynchronous: $`d\sigma = 0`$ is exactly $`F_j = F_j(t_j, r_j)`$ |
 | B3 | SO4 | asynchronous with $`V(r_1 - r_2)`$: $`d\sigma \ne 0`$ |
+| C1, C2 | SO5 | $`\sigma`$ on $`(t, r, v, p)`$ without a link has a kernel of dimension 2; with $`p = mv`$ on $`(t, r, v)`$, of dimension 1 |
+| C3, C4 | SO5 | for a general $`l`$: the Cartan form of $`l(v)`$ is $`dL`$ at $`(1, v)`$; the components of $`\iota_X d\theta`$ |
+| C5 | SO5 | $`l''(0) = 0`$ for $`L^4 = t^4 - x^4`$, and $`l''(1/2) \ne 0`$ |
+| C6 | SO5 | the clock $`dt`$ in 1+2 dimensions: $`\iota_X d\alpha = 0`$ for a general field $`X`$ |
+| C7, C8 | SO5 | the Hessian of $`L`$ at $`(1, v)`$; the expansion of $`-mc^2 l(v)`$ with $`\kappa = h/c^2`$ |
 
 **Lean.** [`lean/Oziewicz/Souriau.lean`](../lean/Oziewicz/Souriau.lean), in the setting of
 `Oziewicz.CartanMechanics`.
@@ -205,4 +267,5 @@ the "consider adding `module`" warnings), log `20261205-140003-build-oziewicz`.
   [`poirier_reddiger.md`](poirier_reddiger.md) (PR1),
   [`clock_centre.md`](../analysis/clock_centre.md) (CS1, CS3, CS6),
   [`grammar_of_a_body.md`](../analysis/grammar_of_a_body.md) (GB4),
-  [`ternary_mass_centre.md`](../analysis/ternary_mass_centre.md) (TV).
+  [`ternary_mass_centre.md`](../analysis/ternary_mass_centre.md) (TV),
+  [`metric_free_body.md`](../analysis/metric_free_body.md) (MF4, MF7, MF8).
