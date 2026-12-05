@@ -25,6 +25,7 @@ defined in the [glossary](../GLOSSARY.md).
 | OI | 5 | [`observer_idempotents.md`](observer_idempotents.md) |
 | GB | 6 | [`grammar_of_a_body.md`](grammar_of_a_body.md) |
 | HH | 7 | [`heat_and_helicity.md`](heat_and_helicity.md) |
+| MD | 8 | [`mass_centre_dynamics.md`](mass_centre_dynamics.md) |
 
 ## Results by note
 
@@ -37,7 +38,7 @@ defined in the [glossary](../GLOSSARY.md).
 | [Prop MC2](mass_centre.md#3-the-binary-velocity) | 3 | The velocity groupoid is the pair groupoid of the bodies; associativity is automatic; the metric postulates fix the Lorentz group | — |
 | [Thm MC3](mass_centre.md#4-the-mass-centre-is-the-centre-of-momentum-frame) | 4 | Def. 2.1.3 gives `Z` along `sum p_i - G/c^2` and `M` the invariant mass; (2.1.5)-(2.1.7), (2.1.14) hold for null `G` | — |
 | [Cor MC4](mass_centre.md#5-the-two-body-total-mass) | 5 | The radicand of (2.1.15) is misprinted (`gamma - 1` for `gamma^2 - 1`) and is zero without radiation | — |
-| [Prop MC5](mass_centre.md#6-reduced-momentum-and-reduced-mass) | 6 | Reduced momenta (2.2.4)-(2.2.11) hold without radiation; (2.2.4) as printed is `c^2` times Planck's momentum | Radiation terms open (MC-SP5); reading of `mu_kl` refined by TV2, TV9 |
+| [Prop MC5](mass_centre.md#6-reduced-momentum-and-reduced-mass) | 6 | Reduced momenta (2.2.4)-(2.2.11) hold without radiation; (2.2.4) as printed is `c^2` times Planck's momentum | Radiation terms open (MC-SP5); reading of `mu_kl` refined by TV2, TV9; with interaction (2.2.10) holds with `sum eps_i` for `E_ZZ`, and `mu_12` is not the dynamical inertia (MD4) |
 | [Thm MC6](mass_centre.md#7-the-mass-centre-as-an-idempotent) | 7 | `c = P/M^2` is the unique trace-1 idempotent with `cP = P = Pc`; it is `Z ⊗ clock_Z` | — |
 | [Prop MC7](mass_centre.md#8-what-the-mass-centre-leaves-open-position) | 8 | Every observer's centroid moves with `Z`, displaced by `(S x beta)/(Mc)` (Møller); `Z` fixes direction, not position | Checked on 8 cases; general statement is Møller's. §8 and §9 on the worldline corrected by CS3 |
 
@@ -124,12 +125,23 @@ defined in the [glossary](../GLOSSARY.md).
 | [Thm HH9](heat_and_helicity.md#7-gb-sp5-restated-and-a-route) | 7 | Granted finite order and polynomiality: the natural forms of a body are the exterior polynomials in `alpha`, `L_X^n a`, `L_X^n Omega`, i.e. the words | Rests on steps 1, 2 of §7 (outline); Parts K, L check weights 2, 3 |
 | [Conj HH10](heat_and_helicity.md#7-gb-sp5-restated-and-a-route) | 7 | Every natural vector-valued form of a body is `X ⊗ beta + gamma ^ I`; first cases the observer `Phi = X ⊗ alpha`, `I - Phi`, curvature `-Omega ⊗ X` | Conjecture; holds for vector fields and (1,1) tensors (Part M) |
 
+### Step 8: [`mass_centre_dynamics.md`](mass_centre_dynamics.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Def MD0](mass_centre_dynamics.md#2-the-bodies-and-their-mass-centre) | 2 | Bodies `p_i = m_i X_i` with interaction energy `V`: `(M c^2 - V) Z = sum m_i c^2 X_i`, `M = M_0 + V/c^2` | — |
+| [Prop MD1](mass_centre_dynamics.md#3-the-equation-of-motion-in-the-clock-of-the-mass-centre) | 3 | `theta = sum k_i . dr_i - M c^2 dtau` in the clock of `Z`: Hamilton's equations, split velocities, `d theta` closed for any `V`; common translation in the kernel | Classical Bakamjian-Thomas (point form); avoids SO4 |
+| [Prop MD2](mass_centre_dynamics.md#4-oziewiczs-balance-at-every-instant) | 4 | (2.1.4) holds at every instant with `G = -V Z`, `E_ZG = -V`; (2.1.5) as printed; (2.1.6) lacks `(E_G/c^2)^2`; the zero of `V` is physical | Lean (local build) |
+| [Prop MD3](mass_centre_dynamics.md#5-forces) | 5 | `D g(p,p) = 2 g(p, Dp)`; third law in the rest space of `Z`; `sum f_i = -(dV/dtau) Z/c^2` | Lean (local build) |
+| [Prop MD4](mass_centre_dynamics.md#6-two-bodies-with-a-harmonic-interaction) | 6 | Harmonic binary: `omega^2 = kappa/mu_dyn`; `mu_12` of (2.2.9) is not `mu_dyn`; (2.2.10) with `sum eps_i` for `E_ZZ`; precession `2 pi lambda mu^2 omega ell` per period | Item 5: averaging, numerical support only |
+| [Prop MD5](mass_centre_dynamics.md#7-where-is-the-interaction-energy) | 7 | The bodies' energy centroid drifts; conservation places the interaction energy only up to `C/V`; energy-weighted places make velocity and momentum non-parallel | — |
+
 ## Open items
 
 | ID | Says | Status |
 |---|---|---|
 | [MC-SP1](mass_centre.md#10-open-items) | Which integral curve of `Z` is the mass centre? | answered by CS3: the centre of the clock of `Z` |
-| [MC-SP2](mass_centre.md#10-open-items) | No law is given for the radiation `G`; the non-null interaction field is unchecked | open |
+| [MC-SP2](mass_centre.md#10-open-items) | No law is given for the radiation `G`; the non-null interaction field is unchecked | answered in part by MD2: read at every instant, `G = -V Z` (time-like); radiation open as MD-SP5 |
 | [MC-SP3](mass_centre.md#10-open-items) | Relate spin in `dP` (Oziewicz 2018-2019) to the spin that sets Møller's disk | answered in part by CS5, CS6; continued as MF-SP1 |
 | [MC-SP4](mass_centre.md#10-open-items) | Dynamics from binary accelerations relative to the mass centre | open |
 | [MC-SP5](mass_centre.md#10-open-items) | Radiation terms of (2.2.8) and Clarification 2.2.3 | open |
@@ -167,3 +179,8 @@ defined in the [glossary](../GLOSSARY.md).
 | [HH-SP5](heat_and_helicity.md#9-open-items) | The meaning of `a = f dPhi` with `f != 1` beyond Killing flows | open |
 | [HH-SP6](heat_and_helicity.md#9-open-items) | Is the Bianchi identity `[Phi, R] = 0` of `Phi = X ⊗ alpha` (KMS 8.14) equivalent to HH2? | open |
 | [HH-SP7](heat_and_helicity.md#9-open-items) | An algebraic proof of HH9 (automorphisms of `F` commuting with `X`; jets as `F/m^(k+1)`) | open |
+| [MD-SP1](mass_centre_dynamics.md#10-open-items) | Which picture of MD5 a real third body requires; a condition fixing `C` | open |
+| [MD-SP2](mass_centre_dynamics.md#10-open-items) | Three or more bodies: cluster separability fails; is it TV-SP3? | open |
+| [MD-SP3](mass_centre_dynamics.md#10-open-items) | Quantization with `M` as operator and the clock of `Z` as time; relation to Horwitz-Piron | open |
+| [MD-SP4](mass_centre_dynamics.md#10-open-items) | MD1 without a metric, with MF7's unit surface and SO5's Legendre map | open |
+| [MD-SP5](mass_centre_dynamics.md#10-open-items) | Radiation: a law taking `V` to null `G`, and the decrease of `M` | open |
