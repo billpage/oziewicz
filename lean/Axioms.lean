@@ -31,3 +31,5 @@ import Oziewicz
 #print axioms DeGroot.momentum_of_moving_clock
 #print axioms DeGroot.det_congr
 #print axioms DeGroot.det_congr_neg
+#print axioms DeGroot.noether_identity
+#print axioms DeGroot.conserved_of_symmetry

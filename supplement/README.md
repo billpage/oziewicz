@@ -145,6 +145,9 @@ not listed in `analysis/INDEX.md`.
   and gives $`p = m u - c^{-2} a \cdot s`$ and free helices whose radii fill Møller's disk
   (DS3); with fields (122)-(124) (DS4); $`L_u P = 0`$ is $`\iota_u dP = 0`$, not $`dP = 0`$
   (DS5); $`u \wedge p`$ is a torque, not a spin (DS6); the sign of $`\det g`$ is invariant,
-  its value is units (DS7); the split of $`dP`$ is MG1 (DS8). 25 exact checks and four Lean
-  theorems; the book is not committed. Companion script `src/verify_degroot.py`, Lean
+  its value is units (DS7); the split of $`dP`$ is MG1 (DS8); the book's conservation laws
+  come from the balance law (158) of a tensor, those of an action form $`\theta`$ from
+  $`X(\theta Z) = (L_Z \theta)(X) + d\theta(X, Z)`$, which covers (112) and the
+  non-relativistic Hamiltonian but not interacting relativistic particles (DS9). 41 exact
+  checks and six Lean theorems; the book is not committed. Companion script `src/verify_degroot.py`, Lean
   `lean/Oziewicz/DeGroot.lean`.
