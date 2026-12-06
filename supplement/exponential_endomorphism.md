@@ -58,7 +58,7 @@ The record in Bill Page's mail:
 
 | Date | Event |
 |---|---|
-| Sep 2014 | The formulas up to degree four are computed with Bill Page's FriCAS (Axiom) program, page `SandBoxExpOfEnd` on the FriCAS wiki (cited as ref. Page 2014). Discussion of whether a degree-4 polynomial with roots $`r, ir, -r, -ir`$ has distinct roots (it has), of isoclinic rotations, and of Lounesto's remark on the limit of coinciding roots (§9). |
+| 11–24 Sep 2014 | The formulas are computed with Bill Page's FriCAS program on the wiki page [`SandBoxExpOfEnd`](https://wiki.fricas.org/SandBoxExpOfEnd) (cited as ref. Page 2014 at its old address; 18 revisions, §9a). Discussion of whether a degree-4 polynomial with roots $`r, ir, -r, -ir`$ has distinct roots (it has), of isoclinic rotations, and of Lounesto's remark on the limit of coinciding roots (§9). |
 | 24 Sep – 5 Oct 2014 | Oziewicz answers an invitation from the *Journal of Generalized Lie Theory and Applications* (OMICS) and submits; a manuscript number is assigned. |
 | 28 Jun – 2 Jul 2016 | Revision R2. Oziewicz asks why the general cubic (then (3.1)) has no quadratic relation like that of Example (then) 3.1, and why the inverse of $`\exp X`$ seems not to be $`\exp(-X)`$; after Cisło recalls that it must be, he finds the slip himself on 2 July: the $`g_i`$ for $`-X`$ are other functions because $`-X`$ has the roots $`-r_j`$. His wish for the quadratic relation of every group polynomial stays open (§6). |
 | 3–5 Jul 2016 | J. Kocik asks whether every endomorphism has Bourbaki's companion matrix (then (2.4)); Oziewicz adds an explanation from Bourbaki (§3, EE2). |
@@ -106,7 +106,7 @@ Expanding $`\prod_{m \ne j}(x - r_m) = \sum_i (-1)^{n-1-i} e_{n-1-i}(r_m : m \ne
 each root to its multiplicity, so $`e^x - p(x) = m_X(x)\, q(x)`$ with $`q`$ entire, and
 $`m_X(X) = 0`$ (checks A1, for $`n`$ from 2 to 6, with $`E_j`$ free symbols). Every multiple-root
 formula of the paper is this Hermite polynomial (Part E), so they can all be written down for any
-degree; the paper's sentence that its FriCAS program can go beyond degree four is right, and
+degree; the paper's sentence that its FriCAS program can go beyond degree four is right (the page reached degree 6, §9a), and
 needs no program. The paper's second route, the system (14)–(15) with
 $`g(t) = \exp(tU)\,c`$, is also right (A3–A6), as is Corollary 2.2, $`m_X(d/dt)\, g_i = 0`$ (A5).
 Oziewicz's later remark that the formulas are in Yamaleev (2005) was not checked here; the
@@ -185,7 +185,9 @@ commutative ring.
 -g_0 = \frac{r_2^3\, e^{r_1}}{(r_1 - r_2)^3} - \Big(1 - r_2 + \tfrac12 r_2^2 - R\, r_2^3\Big)\, e^{r_2} ,
 ```
 
-with $`- R\, r_2^3`$ where the print has $`+`$ (E6.0 fails as printed, E6.0c holds).
+with $`- R\, r_2^3`$ where the print has $`+`$ (E6.0 fails as printed, E6.0c holds). The 2014
+FriCAS page agrees with the corrected sign (§9a): the error entered when its result was rewritten
+in terms of $`R`$.
 
 ## 5. Hanson's decomposition, the rescaled endomorphism, Problems 6.2 and 6.3 (EE6)
 
@@ -348,6 +350,32 @@ degree 2; the limit polynomial still gives $`\exp X`$ but is not the only polyno
 (H2, H3). For a non-semisimple $`X`$ with $`m_X = (x^2 - r^2)^2`$ the limit polynomial is the only
 one (H4). In Lorentz signature the case does not arise ($`a^2 \ne -\beta^2`$).
 
+## 9a. The FriCAS page of 2014
+
+The page [`SandBoxExpOfEnd`](https://wiki.fricas.org/SandBoxExpOfEnd) on the FriCAS wiki (Bill
+Page, 18 revisions, 11–24 September 2014; the paper cites its former address
+`fricas-wiki.math.uni.wroc.pl`, which no longer answers) was read through a summariser on
+6 December 2026, not verbatim. Reading:
+
+- It implements the Main Result as stated: a function `choose(a, n)` for the $`n`$-element
+  sublists of a list, `f(i, j)` as the sum of products over `choose` of the roots other than
+  $`r_j`$, taken $`n - i - 1`$ at a time (the elementary symmetric $`e_{n-i-1}`$ of EE1), and a
+  coefficient function built from it. It treats degrees 1 to 4 and goes on to degree 6, where a
+  check against an earlier result returns true. So the computation did go beyond degree four.
+- It gets every multiple-root case by `limit` of the distinct-root formulas (degree 3 with
+  $`r_3 = r_2`$; degree 4 with $`r_4 = r_3`$, with $`r_3 = r_1, r_4 = r_2`$ by nested limits, and with
+  $`r_3 = r_4 = r_2`$), which is Oziewicz's method of September 2014 and EE12's confluent limit.
+- Its triple-root $`g_0`$ (its eq. 89, for $`(x - r_1)(x - r_2)^3`$) has, over the denominator
+  $`2(r_2 - r_1)^3`$, the term $`2 r_2^3 e^{r_1}`$ and in the coefficient of $`e^{r_2}`$ the term
+  $`(2 r_1^2 + 4 r_1) r_2^3`$. Both agree with the Hermite polynomial (E6.0c), not with the printed
+  (79). The page's attempt to sum the collected terms after eq. 89 stops with a FriCAS type error,
+  so the form with $`R`$ in (78)–(79) was presumably assembled by hand; that is where the sign was
+  lost (EE5). Only these two terms were compared, through the summary.
+- The parabolic cases $`(x - r)^n`$, $`n = 2, 3, 4`$, agree with (82)–(84).
+
+The page also has the 2014 numbering of the problems (Exercises 7.3, 7.4, 8.1–8.3) and a
+"Corollary 6.1" and "Definition 6.2" that became Problem 6.1 and Definition 6.1.
+
 ## 10. Open items
 
 - **EE-SP1.** Problem 9.1: re-derive Lounesto's exponential of an isoclinic generator
@@ -360,8 +388,8 @@ one (H4). In Lorentz signature the case does not arise ($`a^2 \ne -\beta^2`$).
 - **EE-SP4.** EE8 defines the group of the relations without $`\exp`$, over any commutative ring:
   $`\{p(X) : p(-X)p(X) = 1\}`$. Is this the manifold-free "group polynomial" the paper's §10 asks
   for, and is its dimension $`\lfloor n/2 \rfloor`$ over any field?
-- **EE-SP5.** The FriCAS wiki page `SandBoxExpOfEnd` (2014) was not read; a recorded FriCAS 1.4.0
-  run of EE1 for $`n > 4`$ would replace it.
+- **EE-SP5.** The FriCAS page (§9a) was read only through a summariser. A recorded FriCAS 1.4.0
+  run of EE1 and of the triple-root case, from a script in `src/`, would make §9a a check.
 
 ## 11. Checks
 
@@ -405,5 +433,8 @@ as printed.
   by the paper; not read.
 - P. Lounesto, *Clifford Algebras and Spinors*, 2nd ed., Cambridge University Press 2001, §6.5 and
   §9.6. As cited by the paper; not read for this note.
+- W. S. Page, [`SandBoxExpOfEnd`](https://wiki.fricas.org/SandBoxExpOfEnd), FriCAS wiki,
+  September 2014 (formerly at `fricas-wiki.math.uni.wroc.pl`). Read through a summariser,
+  6 December 2026.
 - O. S. Ivanitskaja, *Lorentz basis and gravitational effects in Einstein's theory of gravity*,
   Minsk 1979, Chapter VI. As cited by the paper; not available.
