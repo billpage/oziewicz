@@ -368,7 +368,7 @@ one (H4). In Lorentz signature the case does not arise ($`a^2 \ne -\beta^2`$).
 | What | Tool | Result |
 |---|---|---|
 | §§3–9 (Parts A–H) | SymPy 1.14.0, Python 3.13 | run of 6 December 2026: `CHECKS 109`, `FAILURES []` |
-| EE3, EE6, EE7, EE8, (87) | Lean 4.36.0 with Mathlib v4.36.0 | `lake build` of the whole library in Claude's workspace with the repository's pins, 6 December 2026: ok; axioms `propext`, `Quot.sound` (polynomial identities) and `propext`, `Classical.choice`, `Quot.sound` (matrix statements). **Not yet recorded**: a `lean_build` on the owner's server of the pushed commit is still needed. |
+| EE3, EE6, EE7, EE8, (87) | Lean 4.36.0 with Mathlib v4.36.0 | `lean_build` of commit `9f05071` on the owner's server, 6 December 2026 (build log `20261206-154325-build-oziewicz`): ok; axioms (`20261206-154349-axioms-exponential-endomorphism`) `propext`, `Quot.sound` for the polynomial identities and `propext`, `Classical.choice`, `Quot.sound` for the matrix statements |
 
 The SymPy script has eight parts, keyed to the paper's sections. Coefficients are compared with
 the Hermite polynomial, with $`e^{r_j}`$ (and $`e^{-r_j}`$) as independent symbols, so each identity
