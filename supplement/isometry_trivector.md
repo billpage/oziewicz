@@ -1,6 +1,6 @@
 # Oziewicz and Page, *Isometry from Trivector* (draft, 2009–2010)
 
-> A summary of an unpublished joint draft by Zbigniew Oziewicz and Bill Page (13 pages, last version 7 January 2010), with its correspondence of August 2009 to February 2010. The draft writes an isometry as $`L = \mathrm{id} - \sum_i X_i \otimes \alpha^i`$ and solves for the covectors: with $`G`$ the Gram matrix of the $`n`$ vectors and $`c`$ any skew matrix, $`\alpha = 2 (G + c)^{-1} g X`$. That this is an isometry is proved here in Lean for any module over any commutative ring (IT1); on the span $`W`$ of the vectors $`L`$ is minus the Cayley transform of $`c`$ and on $`W^\perp`$ it is the identity (IT2, IT3). The draft's equations for one, two and three vectors check exactly, with four misprints in and around its determinant formulas and one sign convention to fix (IT7, IT8). The questions it left open have answers: the isometry from a trivector $`t = P \wedge Q \wedge R`$ is the reflection in the vector $`v`$ of (57) composed with the isometry (41) of the bivector $`i_{gv} t`$ with constant $`c = v^2`$; its minimal polynomial is $`(L - 1)(L + 1)(L^2 - 2\gamma_t L + 1)`$ with $`\gamma_t = (v^2 + t^2)/(v^2 - t^2)`$, and it is always improper (IT9, IT10). The product of reflections in $`X_1, \dots, X_n`$ is the isometry from $`X_1 \wedge \dots \wedge X_n`$ with $`c_{ij} = X_i \cdot X_j`$ for $`i < j`$, which makes the draft's Challenge 17 exact (IT12). The construction is Wall's parametrization of the orthogonal group in coordinates: the multivector fixes only the moved space $`W`$, and $`c`$ is the skew part of the Wall form (IT6).
+> A summary of an unpublished joint draft by Zbigniew Oziewicz and Bill Page (13 pages, last version 7 January 2010), with its correspondence of August 2009 to February 2010. The draft writes an isometry as $`L = \mathrm{id} - \sum_i X_i \otimes \alpha^i`$ and solves for the covectors: with $`G`$ the Gram matrix of the $`n`$ vectors and $`c`$ any skew matrix, $`\alpha = 2 (G + c)^{-1} g X`$. That this is an isometry is proved here in Lean for any module over any commutative ring (IT1); on the span $`W`$ of the vectors $`L`$ is minus the Cayley transform of $`c`$ and on $`W^\perp`$ it is the identity (IT2, IT3). The draft's equations for one, two and three vectors check exactly, with four misprints in and around its determinant formulas and one sign convention to fix (IT7, IT8). The questions it left open have answers: the isometry from a trivector $`t = P \wedge Q \wedge R`$ is the reflection in the vector $`v`$ of (57) composed with the isometry (41) of the bivector $`i_{gv} t`$ with constant $`c = v^2`$; its minimal polynomial is $`(L - 1)(L + 1)(L^2 - 2\gamma_t L + 1)`$ with $`\gamma_t = (v^2 + t^2)/(v^2 - t^2)`$, and it is always improper (IT9, IT10). The product of reflections in $`X_1, \dots, X_n`$ is the isometry from $`X_1 \wedge \dots \wedge X_n`$ with $`c_{ij} = X_i \cdot X_j`$ for $`i < j`$, which makes the draft's Challenge 17 exact (IT12). The construction is Wall's parametrization of the orthogonal group (1963, §1.1) in coordinates: the multivector fixes only the moved space $`W`$, and $`c`$ is the skew part of the Wall form (IT6).
 
 **Status.** Supplement (summary of an unpublished draft, not a ladder step). Labels use the
 prefix **IT**. Companion files: Lean
@@ -129,28 +129,52 @@ multivector $`X_1 \wedge \dots \wedge X_n`$ only through the subspace $`W`$, not
 magnitude, and on $`c`$ as a skew bilinear form on $`W`$. "Isometry from a trivector" is an isometry
 from a 3-plane together with a skew form on it.
 
-**IT6 (Wall's parametrization; cited, with one derivation here).** McCammond and Paolini (2021,
-Theorem 1.6, after Wall) state that over a field (here of characteristic not 2) an isometry $`f`$ is determined by its moved space
-$`\mathrm{Mov}(f) = \mathrm{im}(\mathrm{id} - f)`$ and its Wall form $`\chi_f(u, w) = \beta(y, w)`$
-for $`u = y - f(y)`$, and that every pair of a subspace with a non-degenerate bilinear form
-$`\chi`$ with $`\chi(u, u) = Q(u)`$ occurs. For (IT0) with independent $`X_i`$ and invertible
-$`M`$, $`\mathrm{Mov}(L) = W`$, and a direct computation from (IT0) gives, with
-$`\beta(X, Y) = X \cdot Y = 2Q(X)`$,
+**IT6 (Wall's parametrization; read in Wall 1963, §1).** Wall writes an isometry as
+$`X = I - T`$, calls $`V_X = \mathrm{im}\, T`$ its space (the moved space) and defines its form on
+$`V_X`$ by $`(xT, v) = x \cdot v`$ for $`v \in V_X`$ (his (1.1.2)). For a symmetric form, the orthogonal
+case in characteristic not 2, his (1.1.3) reads $`(u, v) + (v, u) = u \cdot v`$. His Lemma 1.1.2 says
+that $`X`$ is determined by its space and its form; his Theorems 1.1.1 and 1.1.2 say that every
+non-degenerate form on a finite-dimensional subspace $`W`$ satisfying (1.1.3) is the form of exactly
+one isometry, which in a basis $`e_i`$ of $`W`$ is
 
 ```math
-\chi_L(X_i, X_j) = \tfrac12 M_{ji} = \tfrac12 \big(X_i \cdot X_j - c_{ij}\big) .
+x \mapsto x - \sum_{i,j} (x \cdot e_i)\, \Theta_{ij}\, e_j , \qquad \Theta = \Omega^{-1}, \quad
+\Omega_{ij} = (e_i, e_j), \qquad \Omega + \Omega^{T} = (e_i \cdot e_j) . \quad (1.1.5), (1.1.6)
 ```
 
-(On $`W`$, $`(\mathrm{id} - L)\,w = u`$ for $`w = \tfrac12 G^{-1} M u`$ in coordinates, and then
-$`\chi_L(u, a) = w \cdot a = \tfrac12 u^{T} M^{T} a`$; the first step is checked for $`n = 3, 4`$ with
-general Gram entries.) So $`c`$ is minus twice the skew part of the Wall form, and the draft's ansatz with $`n`$
-independent vectors gives every isometry whose moved space is $`W`$, once for each choice of
-basis. Their Lemma 1.7(5), "$`\chi_f`$ is symmetric if and only if $`f`$ is an involution", is IT5
-with its converse. The first step of Oziewicz's programme of 13 September 2009, "find all
-isometries", is therefore Wall's theorem. Note that $`W`$ may be degenerate: a null plane
-($`b^2 = 0`$) with $`c \neq 0`$ gives $`\det M = -c^2 \neq 0`$ in (43), and by (47)–(48) then
-$`\gamma = 1`$ and $`(L - 1)^3 = 0`$, the null rotations of Minkowski space (this special case
-was not checked separately).
+With $`e_i = X_i`$, (IT0) gives the coefficient of $`X_k`$ in $`LY`$ as $`\sum_j (Y \cdot X_j)\, 2 N_{kj}`$, so
+$`\Theta = 2 N^{T}`$ and (by hand)
+
+```math
+\Omega_{ij} = \chi_L(X_i, X_j) = \tfrac12 M_{ji} = \tfrac12 \big(X_i \cdot X_j - c_{ij}\big) ,
+```
+
+and Wall's (1.1.6) is the draft's $`M + M^{T} = 2G`$, that is (28). So $`c`$ is minus twice the skew
+part of Wall's form, $`\Omega`$ is invertible exactly when $`M`$ is, and the draft's ansatz with $`n`$
+independent vectors gives every isometry whose space is $`W`$, once for each choice of basis. The
+first step of Oziewicz's programme of 13 September 2009, "find all isometries", is Wall's
+Theorem 1.1.1. (The step $`(\mathrm{id} - L)\, w = u`$ for $`w = \tfrac12 G^{-1} M u`$ on $`W`$ is also
+checked in Sage for $`n = 3, 4`$ with general Gram entries.)
+
+Wall's §1 contains four more points used in this supplement. The example after his
+Theorem 1.1.2 notes that for $`W = V`$ Euclidean the parametrization is the Cayley parametrization
+$`X = (S - I)(S + I)^{-1}`$, $`S`$ skew; IT3 is this, with signs. The corollary of his Lemma 1.1.1 says
+that the fixed space of $`X`$ is $`V_X^\perp`$ (IT2). Corollary 2 of his Lemma 1.3.1 says that two
+isometries whose spaces are perpendicular commute, which is why $`R_v`$ and $`L_\Pi`$ commute in IT10
+($`v \perp \Pi`$). His Theorem 1.3.1 adds that two isometries are conjugate if and only if their forms
+are equivalent (under a side condition that is empty in characteristic not 2), so the
+conjugacy class of an isometry from a multivector is the equivalence class of
+$`\tfrac12 (G - c)`$ on $`W`$.
+
+Scope. Wall takes a non-degenerate Hermitian or skew-Hermitian form on a vector space of any
+dimension over a division ring with involution; the orthogonal groups in characteristic 2 are
+treated separately in his §1.5. IT1 (Lean) needs neither a field nor a non-degenerate form on
+$`E`$; Wall's converse needs both. McCammond and Paolini (2021, Theorem 1.6) restate the
+parametrization, and their Lemma 1.7(5), the form is symmetric if and only if the isometry is an
+involution, is IT5 with its converse (read through a summariser). Note that $`W`$ itself may be
+degenerate; only the form must not be. A null plane ($`b^2 = 0`$) with $`c \neq 0`$ gives
+$`\det M = -c^2 \neq 0`$ in (43), and by (47)–(48) then $`\gamma = 1`$ and $`(L - 1)^3 = 0`$, the null
+rotations of Minkowski space (this special case was not checked separately).
 
 ## 4. The determinant of (28) and Table 1 (IT7)
 
@@ -334,6 +358,9 @@ Everything else that was checked holds as printed.
   [arXiv:2103.02507](https://arxiv.org/abs/2103.02507) (2021): Theorem 1.6 and Lemma 1.7, read
   through a summariser, 6 December 2026.
 - G. E. Wall, "On the conjugacy classes in the unitary, symplectic and orthogonal groups",
-  *J. Austral. Math. Soc.* 3 (1963) 1–63, [DOI](https://doi.org/10.1017/S1446788700027622) (not read).
+  *J. Austral. Math. Soc.* 3 (1963) 1–63, [DOI](https://doi.org/10.1017/S1446788700027622):
+  §§1.1–1.3 read in a copy supplied by Bill Page, 6 December 2026. Wall cites for the
+  parametrization his "The structure of a unitary factor group", *Publ. Math. IHÉS* 1 (1959)
+  (not read).
 - H. K. Urbantke, "Lorentz transformations from reflections: some applications",
   [arXiv:math-ph/0212038](https://arxiv.org/abs/math-ph/0212038) (cited by the draft; not read for this note).
