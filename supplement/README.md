@@ -192,3 +192,23 @@ not listed in `analysis/INDEX.md`.
   binary boost times a reflection of the rest space (IT13). 397 exact checks (SageMath, two scripts)
   and nine Lean theorems. Companion files `src/verify_isometry_trivector.sage`,
   `src/verify_isometry_link.sage`, `lean/Oziewicz/IsometryMultivector.lean`.
+- **[`exponential_endomorphism.md`](exponential_endomorphism.md)** (prefix EE). Cisło, Oziewicz and
+  Page, "Exponential of endomorphism with minimal polynomial" (begun 2014, published 2023 as
+  Chapter 5 of the Oziewicz memorial volume, [doi:10.1142/9789811271151_0005](https://doi.org/10.1142/9789811271151_0005)),
+  read from its last LaTeX source with its history from the correspondence. The Main Result is
+  Lagrange interpolation of $`e^x`$ at the roots and the multiple-root formulas its Hermite case
+  (EE1). The formulas check, with three sign misprints, in (28), in $`g_0`$ of (79), and in
+  (94)–(95) and (97), where $`(b \wedge b)^2 = +4 \det(b \circ g)`$ (EE3, EE5, EE9); Corollary 2.1
+  needs $`\deg m_X = \mathrm{rank}\, E`$ and Observation 2.1 fails for roots that differ by
+  $`2\pi i k`$, for example a rotation by $`\pi`$ (EE2, EE4). Extensions: the rescaled
+  endomorphisms are $`\sinh X`$, which answers Problems 6.2 and 6.3 (EE6); quadratic relations
+  exist exactly when the roots are symmetric, as they are for every isometry generator, and they
+  are the equations of the $`\lfloor n/2 \rfloor`$-dimensional group of isometries that are
+  polynomials in $`X`$, not of $`\exp(tX)`$ (EE7, EE8: Oziewicz's question of June 2016); the four
+  minimal polynomials of Lorentz generators in dimension 4 (EE10); the second Lorentz factor of
+  (98) is right for the bivector of $`\sinh X`$ (EE11); Oziewicz and Lounesto on confluent limits
+  were both right (EE12). The 2014 FriCAS script behind the paper is rerun (§9a): its limits give
+  the corrected (79). 109 exact checks (SymPy), 24 FriCAS-against-SymPy comparisons, 18 recorded
+  FriCAS tests and twelve Lean theorems. Companion files `src/verify_exponential_endomorphism.py`,
+  `src/verify_exponential_endomorphism.input`, `src/sandbox_exp_of_end.input`,
+  `src/compare_fricas_exponential.py`, `lean/Oziewicz/ExponentialEndomorphism.lean`.

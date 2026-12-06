@@ -1,0 +1,243 @@
+-- Bill Page, "SandBoxExpOfEnd", FriCAS wiki, 11-24 September 2014 (18 revisions):
+--   https://wiki.fricas.org/SandBoxExpOfEnd   (source: https://wiki.fricas.org/SandBoxExpOfEnd/src,
+--   fetched 6 December 2026, sha256 2b497803c31b351050c5d9ca248f6f3b1fa45fcaf78b4e34a92e5880cbd6cdec)
+-- The paper Cislo, Oziewicz and Page (2023) cites it at its former address
+-- fricas-wiki.math.uni.wroc.pl/SandBoxExpOfEnd ("Page 2014").
+-- Below: the page's \begin{axiom} ... \end{axiom} blocks, verbatim, in order, each preceded by
+-- up to three lines of the page's prose as comments. Section and exercise numbers are those of
+-- the paper's version of 12 September 2014 (supplement/exponential_endomorphism.md §9a maps them).
+-- Run with FriCAS 1.4.0 (run_fricas, 6 December 2026, run 20261206-161310-sandbox-exp-of-end):
+-- everything reproduces up to Exercise 7.4, where summing the collected terms of g0 stops with
+-- the library error "failed" of mode Union(...) cannot be coerced, as on the wiki page in 2014.
+-- The rest (7.4 g1-g3 and section 8) was run separately (20261206-161334-sandbox-exp-of-end-rest).
+-- Kept as a historical record; the recorded checks are src/verify_exponential_endomorphism.input.
+-- Copyright (C) 2014, 2026 Bill Page. AGPL-3.0-or-later.
+
+-- Exponential of endomorphism with minimal polynomial
+-- First define some needed operations
+-- **Sum and product**
+sum(x)==reduce(+,x)
+product(x)==reduce(*,x,1)
+
+-- **Collect terms in x with given factor k.**
+QF==>PolynomialCategoryQuotientFunctions(IndexedExponents Kernel Expression Integer,_
+                                         Kernel Expression Integer,_
+                                         Integer,_
+                                         SparseMultivariatePolynomial(Integer,Kernel Expression Integer),_
+                                         Expression Integer)
+--collect(x:Expression Integer,k:Kernel Expression Integer):Expression Integer ==
+collect(x,k) ==
+  n1:=univariate(x::Expression Integer,k::Kernel Expression Integer)$QF
+  n2:=(leadingMonomial numer n1)/(denom n1)
+  n3:=multivariate(n2,k::Kernel Expression Integer)$QF
+  n4:=factor(numer n3)/factor(denom n3)
+--
+collector(x:Expression Integer,k:Expression Integer):List Expression Integer ==
+  s1:=solve(%k=k,variables(k)(1))
+  x2:=eval(collect(eval(x,s1),%k::Expression Integer::Kernel Expression Integer)::Expression Integer,%k=k)
+  x2=0 => []
+  concat(x2,collector(x-x2,k))
+--
+collector((r2-r1+1)^3,(r2-r1)::Expression Integer)
+test(sum % = (r2-r1+1)^3)
+
+-- **Choose n items from a list. Returns list of size binomial(#a,n) of lists.**
+choose(a,n) ==
+  j:=[i for i in 1..n]
+  r:=[[a(j(i)) for i in 1..n]]
+  k:=n
+  while k>0 and j(k)+n-k<#a repeat
+    j(k):=j(k)+1
+    for i in k..n-1 repeat j(i+1):=j(i)+1
+    r:=concat(r,[a(j(i)) for i in 1..n])
+    k:=n; while j(k)+n-k>=#a and k>1 repeat k:=k-1
+  if binomial(#a,n)~=#r then error "error in choose"
+  return r
+
+-- 2 Minimal polynomial
+-- The Main Result 2.3
+-- The explicit expression for the group-polynomial coefficient functions $g_i(r_1,r_2, ...)$
+groupPolyCoeff(i) == (-1)^(i+n+1)*sum([exp(r[j])/product([r[j]-r[m] for m in 1..n | j~=m])*f(i,j) for j in 1..n])
+f(i,j) == sum [ product x for x in choose([r[q]::Expression Integer for q in 1..n|q~=j],n-i-1)]
+
+-- Example (polynomial of degree 1)
+n:=1
+groupPolyCoeff(0)
+
+-- 3 Polynomial of degree 2
+n:=2
+eq2_1:= m[X]=(x-r[1])*(x-r[2])
+eq2_2:= exp(X)=g[0]+g[1]*X
+eq2_3a:= g[0]=groupPolyCoeff(0)
+eq2_3b:= g[1]=groupPolyCoeff(1)
+
+-- Example 3.1 (Tri-gonometry)
+eval(eq2_1,[r[2]=-r[1]])
+eq2_4:= eval(eval(eq2_2,[eq2_3a,eq2_3b]),r[2]=-r[1])
+htrigs rhs %
+
+-- 4 Polynomial of degree 3
+n:=3
+eq3_1:= m[X]=(x-r[1])*(x-r[2])*(x-r[3])
+eq3_2:= exp(X)=g[0]+g[1]*X+g[2]*X^2
+eq3_3a:= g[0]=groupPolyCoeff(0)
+eq3_3b:= g[1]=groupPolyCoeff(1)
+eq3_3c:= g[2]=groupPolyCoeff(2)
+
+-- Example 4.1
+eval(eq3_1,[r[2]=-r[1],r[3]=0])
+eq3_4:= eval(eval(eq3_2,[eq3_3a,eq3_3b,eq3_3c]),[r[2]=-r[1],r[3]=0])
+htrigs rhs eq3_4
+
+-- Comment 4.2 (Rescaled enomorphism)
+eq3_6:= X' = sinh(r[1])/r[1]*X
+eq3_7:= γ = cosh(r[1])
+eq3_8:= exp(X) = 1+X'+X'^2/(1+γ)
+test(normalize(rhs eval(eq3_8,[eq3_6,eq3_7]) - rhs eq3_4)=0)
+
+-- Exercise 4.3
+eval(eq3_1,[r[3]=r[2]])
+eq3_9a:=lhs eq3_3a = limit(rhs eq3_3a,r[3]=r[2])
+(numer rhs eq3_9a)/factor(denom rhs eq3_9a)
+eq3_9b:=lhs eq3_3b = limit(rhs eq3_3b,r[3]=r[2])
+(numer rhs eq3_9b)/factor(denom rhs eq3_9b)
+eq3_9c:=lhs eq3_3c = limit(rhs eq3_3c,r[3]=r[2])
+(numer rhs eq3_9c)/factor(denom rhs eq3_9c)
+
+-- 5 Polynomial of degree 4
+n:=4
+eq4_1:= m[X]=(x-r[1])*(x-r[2])*(x-r[3])*(x-r[4])
+eq4_2:= g[0]=groupPolyCoeff(0)
+eq4_3:= g[1]=groupPolyCoeff(1)
+eq4_4:= g[2]=groupPolyCoeff(2)
+eq4_5:= g[3]=groupPolyCoeff(3)
+
+-- 6 $m_X(x) \equiv (x^2-r_1^2)\ (x^2-r_2^2)$
+eq5_1:=eval(eq4_1,[r[3]=-r[1],r[4]=-r[2]])
+
+-- Corollary 6.1
+eq5_2:= exp(X)=g[0]+g[1]*X+g[2]*X^2+g[3]*X^3
+eq5_3a:= eval(eq4_2,[r[3]=-r[1],r[4]=-r[2]])
+htrigs rhs %
+eq5_3b:= eval(eq4_3,[r[3]=-r[1],r[4]=-r[2]])
+htrigs rhs %
+eq5_3c:= eval(eq4_4,[r[3]=-r[1],r[4]=-r[2]])
+htrigs rhs %
+eq5_3d:= eval(eq4_5,[r[3]=-r[1],r[4]=-r[2]])
+htrigs rhs %
+eq5_4:= eval(eval(eq5_2,[eq4_2,eq4_3,eq4_4,eq4_5]),[r[3]=-r[1],r[4]=-r[2]])
+htrigs rhs %
+
+-- Definition 6.2
+eq5_5a:= Y[1] = 1/(2*r[1]^2-r[1]^2-r[2]^2)*(X^3-(r[1]^2+r[2]^2-r[1]^2)*X)
+eq5_5b:= Y[2] = 1/(2*r[2]^2-r[1]^2-r[2]^2)*(X^3-(r[1]^2+r[2]^2-r[2]^2)*X)
+
+-- Exercise 6.3
+eq5_6a:= X = Y[1]+Y[2]
+test(eval(eq5_6a,[eq5_5a,eq5_5b]))
+eq5_6b:= eval(Y[1]*Y[2]=0,[eq5_5a,eq5_5b])
+eq5_6c:= X^4 = X^4-eval(rhs eq5_1,x=X)
+eq5_6d:= X^2*(lhs %)=X^2*(rhs %)
+test(_rule(lhs eq5_6d,rhs eq5_6d)(lhs eq5_6b)=rhs eq5_6b)
+
+-- Comment 6.5 (Rescaling)
+eq5_7:= sinh(r[1])/r[1]*Y[1]+sinh(r[2])/r[2]*Y[2]
+eq5_8a:= [ Y'[1]=sinh(r[1])/r[1]*Y[1], Y'[2]=sinh(r[2])/r[2]*Y[2] ]
+eq5_8b:= [ γ[1] = cosh(r[1]), γ[2] = cosh(r[2]) ]
+eq5_9a:= exp(X) = exp(Y[1])*exp(Y[2])
+eval(eq5_9a,[eq5_5a,eq5_5b])
+test(lhs % = simplify expand rhs %)
+eq5_9b:= exp(X) = 1 + Y'[1] +Y'[2] + Y'[1]^2/(1+γ[1]) + Y'[2]^2/(1+γ[2])
+normalize eval(eval(rhs eq5_9b,concat [eq5_8a,eq5_8b]),[eq5_5a,eq5_5b])
+_rule(lhs eq5_6d,rhs eq5_6d)(%)
+_rule(lhs eq5_6c,rhs eq5_6c)(%)
+test(normalize(% - rhs eq5_4) = 0)
+
+-- 7 Multiple roots for polynomial of degree four
+-- Exercise 7.1
+eval(eq4_1,r[4]=r[3])
+eq6_1a:=lhs eq4_2 = limit(rhs eq4_2,r[4]=r[3])
+collect(rhs(eq6_1a), exp(r[1]))::OutputForm+collect(rhs(eq6_1a), exp(r[2]))::OutputForm+ _
+  sum _
+    [((factor numer x)/(factor denom x))::OutputForm _
+       for x in collector(collect(rhs(eq6_1a), exp(r[3])),(r[3]-r[1])::Expression Integer)]
+eq6_1b:=lhs eq4_3 = limit(rhs eq4_3,r[4]=r[3])
+collect(rhs(eq6_1b), exp(r[1]))::OutputForm+collect(rhs(eq6_1b), exp(r[2]))::OutputForm+ _
+  sum _
+    [((factor numer x)/(factor denom x))::OutputForm _
+       for x in collector(collect(rhs(eq6_1b), exp(r[3])),(r[3]-r[1])::Expression Integer)]
+eq6_1c:=lhs eq4_4 = limit(rhs eq4_4,r[4]=r[3])
+collect(rhs(eq6_1c), exp(r[1]))::OutputForm+collect(rhs(eq6_1c), exp(r[2]))::OutputForm+ _
+  sum _
+    [((factor numer x)/(factor denom x))::OutputForm _
+       for x in collector(collect(rhs(eq6_1c), exp(r[3])),(r[3]-r[1])::Expression Integer)]
+eq6_1d:=lhs eq4_5 = limit(rhs eq4_5,r[4]=r[3])
+collect(rhs(eq6_1d), exp(r[1]))::OutputForm+collect(rhs(eq6_1d), exp(r[2]))::OutputForm+ _
+  sum _
+    [((factor numer x)/(factor denom x))::OutputForm _
+       for x in collector(collect(rhs(eq6_1d), exp(r[3])),(r[3]-r[1])::Expression Integer)]
+
+-- Exercise 7.3  (Double root)
+eval(eq4_1,[r[3]=r[1],r[4]=r[2]])
+eq6_3a:=lhs eq4_2 = limit(limit(rhs eq4_2,r[3]=r[1]),r[4]=r[2])
+sum concat( _
+  [((factor numer x)/(factor denom x))::OutputForm _
+     for x in collector(collect(rhs(eq6_3a), exp(r[1])),(r[2]-r[1])::Expression Integer)] , _
+  [((factor numer x)/(factor denom x))::OutputForm _
+     for x in collector(collect(rhs(eq6_3a), exp(r[2])),(r[2]-r[1])::Expression Integer)] )
+eq6_3b:=lhs eq4_3 = limit(limit(rhs eq4_3,r[3]=r[1]),r[4]=r[2])
+sum concat( _
+  [((factor numer x)/(factor denom x))::OutputForm _
+     for x in collector(collect(rhs(eq6_3b), exp(r[1])),(r[2]-r[1])::Expression Integer)] , _
+  [((factor numer x)/(factor denom x))::OutputForm _
+     for x in collector(collect(rhs(eq6_3b), exp(r[2])),(r[2]-r[1])::Expression Integer)] )
+eq6_3c:=lhs eq4_4 = limit(limit(rhs eq4_4,r[3]=r[1]),r[4]=r[2])
+sum concat( _
+  [((factor numer x)/(factor denom x))::OutputForm _
+     for x in collector(collect(rhs(eq6_3c), exp(r[1])),(r[2]-r[1])::Expression Integer)] , _
+  [((factor numer x)/(factor denom x))::OutputForm _
+     for x in collector(collect(rhs(eq6_3c), exp(r[2])),(r[2]-r[1])::Expression Integer)] )
+eq6_3d:=lhs eq4_5 = limit(limit(rhs eq4_5,r[3]=r[1]),r[4]=r[2])
+sum concat( _
+  [((factor numer x)/(factor denom x))::OutputForm _
+     for x in collector(collect(rhs(eq6_3d), exp(r[1])),(r[2]-r[1])::Expression Integer)] , _
+  [((factor numer x)/(factor denom x))::OutputForm _
+     for x in collector(collect(rhs(eq6_3d), exp(r[2])),(r[2]-r[1])::Expression Integer)] )
+
+-- Exercise 7.4  (Triple root)
+eval(eq4_1,[r[3]=r[2],r[4]=r[2]])
+eq6_4a:=lhs eq4_2 = limit(limit(rhs eq4_2,r[3]=r[2]),r[4]=r[2])
+sum concat(collect(rhs(eq6_4a), exp(r[1]))::OutputForm, _
+  [((factor numer x)/(factor denom x))::OutputForm _
+     for x in collector(collect(rhs(eq6_4a), exp(r[2])),(r[2]-r[1])::Expression Integer)] )
+eq6_4b:=lhs eq4_3 = limit(limit(rhs eq4_3,r[3]=r[2]),r[4]=r[2])
+sum concat(collect(rhs(eq6_4b), exp(r[1]))::OutputForm, _
+  [((factor numer x)/(factor denom x))::OutputForm _
+     for x in collector(collect(rhs(eq6_4b), exp(r[2])),(r[2]-r[1])::Expression Integer)] )
+eq6_4c:=lhs eq4_4 = limit(limit(rhs eq4_4,r[3]=r[2]),r[4]=r[2])
+sum concat(collect(rhs(eq6_4c), exp(r[1]))::OutputForm, _
+  [((factor numer x)/(factor denom x))::OutputForm _
+     for x in collector(collect(rhs(eq6_4c), exp(r[2])),(r[2]-r[1])::Expression Integer)] )
+eq6_4d:=lhs eq4_5 = limit(limit(rhs eq4_5,r[3]=r[2]),r[4]=r[2])
+sum concat(collect(rhs(eq6_4d), exp(r[1]))::OutputForm, _
+  [((factor numer x)/(factor denom x))::OutputForm _
+     for x in collector(collect(rhs(eq6_4d), exp(r[2])),(r[2]-r[1])::Expression Integer)] )
+
+-- 8 Parabolic isometries: single many-fold root
+-- Exercise 8.1 (Degree two)
+eval(eq2_2,[r[2]=r[1]])
+lhs eq2_3a = limit(rhs eq2_3a,r[2]=r[1])
+lhs eq2_3b = limit(rhs eq2_3b,r[2]=r[1])
+
+-- Exercise 8.2 (Triple root)
+eval(eq3_1,[r[2]=r[1],r[3]=r[1]])
+lhs eq3_3a = limit(limit(rhs eq3_3a,r[2]=r[1]),r[3]=r[1])
+lhs eq3_3b = limit(limit(rhs eq3_3b,r[2]=r[1]),r[3]=r[1])
+lhs eq3_3c = limit(limit(rhs eq3_3c,r[2]=r[1]),r[3]=r[1])
+
+-- Exercise 8.3 (Fourfold root)
+eval(eq4_1,[r[2]=r[1],r[3]=r[1],r[4]=r[1]])
+lhs eq4_2 = limit(limit(limit(rhs eq4_2,r[2]=r[1]),r[3]=r[1]),r[4]=r[1])
+lhs eq4_3 = limit(limit(limit(rhs eq4_3,r[2]=r[1]),r[3]=r[1]),r[4]=r[1])
+lhs eq4_4 = limit(limit(limit(rhs eq4_4,r[2]=r[1]),r[3]=r[1]),r[4]=r[1])
+lhs eq4_5 = limit(limit(limit(rhs eq4_5,r[2]=r[1]),r[3]=r[1]),r[4]=r[1])
