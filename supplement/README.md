@@ -175,3 +175,16 @@ not listed in `analysis/INDEX.md`.
   which MF7's unit surface supplies without a metric; a clock not tied to its process gives no
   dynamics (SO5, SO-SP4). 14 exact checks (`src/verify_souriau.py`) and four Lean theorems
   (`lean/Oziewicz/Souriau.lean`).
+- **[`isometry_trivector.md`](isometry_trivector.md)** (prefix IT). A summary of the unpublished
+  draft *Isometry from Trivector* by Oziewicz and Bill Page (last version 7 January 2010, not
+  committed) and its correspondence of 2009–2010. The ansatz $`L = \mathrm{id} - \sum_i X_i \otimes \alpha^i`$
+  with $`\alpha = 2(G + c)^{-1} gX`$ is an isometry for any module over any commutative ring (IT1,
+  Lean); on the span it is minus the Cayley transform of the skew matrix $`c`$ (IT3), and it is
+  Wall's parametrization in coordinates, with $`c`$ the skew part of the Wall form (IT6). The
+  draft's formulas check, with four misprints in its determinants (IT7) and one sign convention in
+  (41) (IT8). Its open jobs are answered: the trivector isometry is a reflection in $`v`$ times the
+  bivector isometry of $`i_{gv} t`$ with $`c = v^2`$, minimal polynomial
+  $`(L - 1)(L + 1)(L^2 - 2\gamma_t L + 1)`$, always improper (IT9, IT10); and a product of
+  reflections in $`X_1, \dots, X_n`$ is the isometry from $`X_1 \wedge \dots \wedge X_n`$ with
+  $`c_{ij} = X_i \cdot X_j`$ for $`i < j`$ (IT12). 289 exact checks (SageMath) and six Lean theorems.
+  Companion files `src/verify_isometry_trivector.sage`, `lean/Oziewicz/IsometryMultivector.lean`.

@@ -113,6 +113,11 @@ chk("A3 (L+1)(L^2 - 2 gamma_t L + 1) = 0 on W",
     lambda: (K3 + D3*I3)*(K3*K3 - 2*(v2 + t2)*K3 + D3^2*I3) == 0)
 chk("A3 must fail: (L^2 - 2 gamma_t L + 1) = 0 on W",
     lambda: K3*K3 - 2*(v2 + t2)*K3 + D3^2*I3 == 0, False)
+# IT6: (1 - L) w = u for w = G^-1 M u / 2 on W, so the Wall form chi(u, a) = w.a is M^T / 2
+chk("A3 IT6: (1 - L)(G^-1 M / 2) = id on W, Wall form = M^T/2",
+    lambda: (D3*I3 - K3)*G3.adjugate()*M3 == 2*D3*G3.det()*I3)
+chk("A3 IT6 must fail with M^T in place of M",
+    lambda: (D3*I3 - K3)*G3.adjugate()*M3.transpose() == 2*D3*G3.det()*I3, False)
 K0 = K3.subs({a: 0, b: 0, c: 0})
 chk("A3 v = 0: L|W = -id (K = -adj(G) G = -det(G) id)", lambda: K0 == -G3.det()*I3)
 
@@ -140,6 +145,10 @@ M4 = matrix(R4, [[G4[0, 0], G4[1, 0] - a4, G4[2, 0] - b4, G4[3, 0] - c4],
                  [G4[0, 3] + c4, G4[1, 3] + l4, G4[2, 3] + m4, G4[3, 3]]])  # (71)
 C4 = M4 - G4
 chk("A4 (71): M + M^T = 2 Gram", lambda: M4 + M4.transpose() == 2*G4)
+K4 = -M4.adjugate()*M4.transpose()
+D4 = M4.det()
+chk("A4 IT6: (1 - L)(G^-1 M / 2) = id on W, Wall form = M^T/2",
+    lambda: (D4*identity_matrix(R4, 4) - K4)*G4.adjugate()*M4 == 2*D4*G4.det()*identity_matrix(R4, 4))
 chk("A4 (72): am - bl + ck is the Pfaffian of c (not the permanent)",
     lambda: pf4(C4) == a4*m4 - b4*l4 + c4*k4)
 chk("A4 (74): det c = (am - bl + ck)^2", lambda: C4.det() == (a4*m4 - b4*l4 + c4*k4)^2)
