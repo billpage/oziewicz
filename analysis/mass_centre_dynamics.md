@@ -245,8 +245,10 @@ ellipse with semi-axes $`a`$, $`b = a/2`$; $`\beta_1`$ is the largest $`|k|/(m_1
 | 0.60 | 0.5196 | 2.7e-12 | 7.333755e-02 | 8.246681e-02 | 0.8893 |
 
 The ratio tends to 1 as $`\beta_1 \to 0`$, with a deviation close to $`0.45\, \beta_1^2`$. The
-figure on the `output` branch, `figures/mass_centre_orbit.png`, shows 12 periods of the relative
-orbit at $`a = 0.6`$.
+figure shows 12 periods of the relative orbit $`r = r_1 - r_2`$ at $`a = 0.6`$, where
+$`\beta_1`$ reaches 0.52; the Newtonian orbit would be one closed ellipse centred on the origin.
+
+![Relative orbit of the harmonic binary in the clock of the mass centre: an ellipse precessing in the sense of its angular momentum (numerical)](https://raw.githubusercontent.com/billpage/oziewicz/output/figures/mass_centre_orbit.png)
 
 Item 2 continues step 1, §6 and §9: $`\mu_{12}`$ is a definition that makes (2.2.10) true, and in
 a dynamics the inertia of the relative motion is $`\mu_{\mathrm{dyn}}`$. Both depend on the
