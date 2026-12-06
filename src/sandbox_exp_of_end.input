@@ -6,11 +6,21 @@
 -- Below: the page's \begin{axiom} ... \end{axiom} blocks, verbatim, in order, each preceded by
 -- up to three lines of the page's prose as comments. Section and exercise numbers are those of
 -- the paper's version of 12 September 2014 (supplement/exponential_endomorphism.md §9a maps them).
--- Run with FriCAS 1.4.0 (run_fricas, 6 December 2026, run 20261206-161310-sandbox-exp-of-end):
--- everything reproduces up to Exercise 7.4, where summing the collected terms of g0 stops with
--- the library error "failed" of mode Union(...) cannot be coerced, as on the wiki page in 2014.
--- The rest (7.4 g1-g3 and section 8) was run separately (20261206-161334-sandbox-exp-of-end-rest).
--- Kept as a historical record; the recorded checks are src/verify_exponential_endomorphism.input.
+-- Run of the 2014 text with FriCAS 1.4.0 (run_fricas, 6 December 2026, run
+-- 20261206-161310-sandbox-exp-of-end): everything reproduces up to Exercise 7.4, where summing the
+-- collected terms of g0 stops with the library error "failed" of mode Union(...) cannot be
+-- coerced, as on the wiki page in 2014.
+-- FIX (6 December 2026). The error is not in collector. collect returned a
+-- Fraction(Factored(SMP)), and the interpreter's coercion of such a value to Expression Integer
+-- fails whenever the fraction has a non-integral rational constant (here the 2 in 2*(r2-r1)^3):
+-- it rewrites the type as Fraction(Polynomial(Factored(Integer))) and retracts each coefficient to
+-- Integer without checking. Minimal case, also in the trunk build of 2025-12-23:
+--     (factor(x::Polynomial Integer)/factor(2::Polynomial Integer))::Expression Integer
+-- The only changes to the 2014 code: collect returns the Expression n3 (no factoring), and the
+-- display uses fmt, which factors numerator and denominator for OutputForm only. The 2014 lines
+-- are kept as comments. The fixed script runs to the end with no error (FriCAS 1.4.0, run
+-- 20261206-162517-sandbox-exp-of-end-fixed); Exercise 7.4 then prints g0..g3 in the paper's R-form.
+-- The recorded checks are src/verify_exponential_endomorphism.input.
 -- Copyright (C) 2014, 2026 Bill Page. AGPL-3.0-or-later.
 
 -- Exponential of endomorphism with minimal polynomial
@@ -29,8 +39,10 @@ QF==>PolynomialCategoryQuotientFunctions(IndexedExponents Kernel Expression Inte
 collect(x,k) ==
   n1:=univariate(x::Expression Integer,k::Kernel Expression Integer)$QF
   n2:=(leadingMonomial numer n1)/(denom n1)
-  n3:=multivariate(n2,k::Kernel Expression Integer)$QF
-  n4:=factor(numer n3)/factor(denom n3)
+  multivariate(n2,k::Kernel Expression Integer)$QF
+-- 2014:  n3:=multivariate(n2,k::Kernel Expression Integer)$QF
+-- 2014:  n4:=factor(numer n3)/factor(denom n3)
+fmt(x:Expression Integer):OutputForm == ((factor numer x)/(factor denom x))::OutputForm
 --
 collector(x:Expression Integer,k:Expression Integer):List Expression Integer ==
   s1:=solve(%k=k,variables(k)(1))
@@ -157,22 +169,22 @@ test(normalize(% - rhs eq5_4) = 0)
 -- Exercise 7.1
 eval(eq4_1,r[4]=r[3])
 eq6_1a:=lhs eq4_2 = limit(rhs eq4_2,r[4]=r[3])
-collect(rhs(eq6_1a), exp(r[1]))::OutputForm+collect(rhs(eq6_1a), exp(r[2]))::OutputForm+ _
+fmt collect(rhs(eq6_1a), exp(r[1]))+fmt collect(rhs(eq6_1a), exp(r[2]))+ _
   sum _
     [((factor numer x)/(factor denom x))::OutputForm _
        for x in collector(collect(rhs(eq6_1a), exp(r[3])),(r[3]-r[1])::Expression Integer)]
 eq6_1b:=lhs eq4_3 = limit(rhs eq4_3,r[4]=r[3])
-collect(rhs(eq6_1b), exp(r[1]))::OutputForm+collect(rhs(eq6_1b), exp(r[2]))::OutputForm+ _
+fmt collect(rhs(eq6_1b), exp(r[1]))+fmt collect(rhs(eq6_1b), exp(r[2]))+ _
   sum _
     [((factor numer x)/(factor denom x))::OutputForm _
        for x in collector(collect(rhs(eq6_1b), exp(r[3])),(r[3]-r[1])::Expression Integer)]
 eq6_1c:=lhs eq4_4 = limit(rhs eq4_4,r[4]=r[3])
-collect(rhs(eq6_1c), exp(r[1]))::OutputForm+collect(rhs(eq6_1c), exp(r[2]))::OutputForm+ _
+fmt collect(rhs(eq6_1c), exp(r[1]))+fmt collect(rhs(eq6_1c), exp(r[2]))+ _
   sum _
     [((factor numer x)/(factor denom x))::OutputForm _
        for x in collector(collect(rhs(eq6_1c), exp(r[3])),(r[3]-r[1])::Expression Integer)]
 eq6_1d:=lhs eq4_5 = limit(rhs eq4_5,r[4]=r[3])
-collect(rhs(eq6_1d), exp(r[1]))::OutputForm+collect(rhs(eq6_1d), exp(r[2]))::OutputForm+ _
+fmt collect(rhs(eq6_1d), exp(r[1]))+fmt collect(rhs(eq6_1d), exp(r[2]))+ _
   sum _
     [((factor numer x)/(factor denom x))::OutputForm _
        for x in collector(collect(rhs(eq6_1d), exp(r[3])),(r[3]-r[1])::Expression Integer)]
@@ -207,19 +219,19 @@ sum concat( _
 -- Exercise 7.4  (Triple root)
 eval(eq4_1,[r[3]=r[2],r[4]=r[2]])
 eq6_4a:=lhs eq4_2 = limit(limit(rhs eq4_2,r[3]=r[2]),r[4]=r[2])
-sum concat(collect(rhs(eq6_4a), exp(r[1]))::OutputForm, _
+sum concat(fmt collect(rhs(eq6_4a), exp(r[1])), _
   [((factor numer x)/(factor denom x))::OutputForm _
      for x in collector(collect(rhs(eq6_4a), exp(r[2])),(r[2]-r[1])::Expression Integer)] )
 eq6_4b:=lhs eq4_3 = limit(limit(rhs eq4_3,r[3]=r[2]),r[4]=r[2])
-sum concat(collect(rhs(eq6_4b), exp(r[1]))::OutputForm, _
+sum concat(fmt collect(rhs(eq6_4b), exp(r[1])), _
   [((factor numer x)/(factor denom x))::OutputForm _
      for x in collector(collect(rhs(eq6_4b), exp(r[2])),(r[2]-r[1])::Expression Integer)] )
 eq6_4c:=lhs eq4_4 = limit(limit(rhs eq4_4,r[3]=r[2]),r[4]=r[2])
-sum concat(collect(rhs(eq6_4c), exp(r[1]))::OutputForm, _
+sum concat(fmt collect(rhs(eq6_4c), exp(r[1])), _
   [((factor numer x)/(factor denom x))::OutputForm _
      for x in collector(collect(rhs(eq6_4c), exp(r[2])),(r[2]-r[1])::Expression Integer)] )
 eq6_4d:=lhs eq4_5 = limit(limit(rhs eq4_5,r[3]=r[2]),r[4]=r[2])
-sum concat(collect(rhs(eq6_4d), exp(r[1]))::OutputForm, _
+sum concat(fmt collect(rhs(eq6_4d), exp(r[1])), _
   [((factor numer x)/(factor denom x))::OutputForm _
      for x in collector(collect(rhs(eq6_4d), exp(r[2])),(r[2]-r[1])::Expression Integer)] )
 
