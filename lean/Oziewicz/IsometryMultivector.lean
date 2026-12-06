@@ -23,6 +23,14 @@
   * `L_involutive`: if `c = 0` (`M = G`) then `L ∘ L = id`, the "reflection from a
     multivector" (the draft's (33) for a bivector, the case `v = 0` for a trivector).
 
+  The link problem `L V = W'` (supplement IT13):
+  * `L_link`: if `M a = 2 (X_i · V)_i` then `L V = V - Σ a_i X_i`; in Wall's terms, the
+    moved vector `u = Σ a_i X_i` satisfies `χ(u, X_j) = V · X_j` for every `j`;
+  * `L_link_iff`: the converse, when the `X_i` are linearly independent;
+  * `L_link_first`: if `X_{i₀} = V - W'` and the column `c_{j i₀} = (V + W') · X_j` for every
+    `j`, then `L V = W'`; the other entries of `c` are free. (Skewness of `c` is not needed
+    here; it is needed for `L` to be an isometry, and then forces `V · V = W' · W'`.)
+
   Copyright (C) 2026 Bill Page. AGPL-3.0-or-later.
 -/
 import Mathlib
@@ -130,5 +138,41 @@ theorem L_involutive [DecidableEq ι] (B : LinearMap.BilinForm R E) (X : ι → 
     abel
   conv_lhs => rw [L, hT, Matrix.mulVec_neg, map_neg, smul_neg, sub_neg_eq_add]
   simp [L]
+
+/-- **Link criterion.** If `M a = 2 T V` then `L V = V - S a`. -/
+theorem L_link [DecidableEq ι] (B : LinearMap.BilinForm R E) (X : ι → E) (M N : Matrix ι ι R)
+    (hNM : N * M = 1) (V : E) (a : ι → R) (ha : M *ᵥ a = (2 : R) • T B X V) :
+    L B X N V = V - S X a := by
+  have h : (2 : R) • (N *ᵥ T B X V) = a := by
+    rw [← mulVec_smul, ← ha, mulVec_mulVec, hNM, one_mulVec]
+  simp only [L, ← map_smul, h]
+
+/-- The converse of `L_link` for a linearly independent family. -/
+theorem L_link_iff [DecidableEq ι] (B : LinearMap.BilinForm R E) (X : ι → E) (M N : Matrix ι ι R)
+    (hNM : N * M = 1) (hMN : M * N = 1) (hX : Function.Injective (S (R := R) X)) (V : E)
+    (a : ι → R) :
+    L B X N V = V - S X a ↔ M *ᵥ a = (2 : R) • T B X V := by
+  refine ⟨fun h => ?_, L_link B X M N hNM V a⟩
+  have h1 : (2 : R) • S X (N *ᵥ T B X V) = S X a := sub_right_injective h
+  rw [← map_smul] at h1
+  rw [← hX h1, mulVec_smul, mulVec_mulVec, hMN, one_mulVec]
+
+/-- **Link recipe.** With `X_{i₀} = V - W'` and `c_{j i₀} = (V + W') · X_j`, `L V = W'`. -/
+theorem L_link_first [DecidableEq ι] (B : LinearMap.BilinForm R E) (hB : ∀ x y, B x y = B y x)
+    (X : ι → E) (c N : Matrix ι ι R) (hNM : N * (gram B X + c) = 1) (i₀ : ι) (V W' : E)
+    (hX : X i₀ = V - W') (hc : ∀ j, c j i₀ = B (V + W') (X j)) :
+    L B X N V = W' := by
+  have ha : (gram B X + c) *ᵥ Pi.single i₀ 1 = (2 : R) • T B X V := by
+    funext j
+    have e : ((gram B X + c) *ᵥ Pi.single i₀ 1) j = (gram B X + c) j i₀ := by
+      simp [mulVec, dotProduct, Pi.single_apply]
+    rw [e, Matrix.add_apply, hc]
+    simp only [gram, of_apply, hX, T, Pi.smul_apply, smul_eq_mul, map_sub, map_add,
+      LinearMap.add_apply]
+    have h1 := hB V (X j)
+    have h2 := hB W' (X j)
+    linear_combination h1 + h2
+  rw [L_link B X _ N hNM V _ ha]
+  simp [S, Fintype.linearCombination_apply, Pi.single_apply, hX]
 
 end IsometryMultivector
