@@ -44,7 +44,8 @@ Oziewicz 1986 ([`grassmann_to_clifford.md`](grassmann_to_clifford.md)). The bive
 
 The draft grew out of Oziewicz's published paper *Isometry from reflections versus isometry from
 bivector* (*Adv. Appl. Clifford Alg.* 19 (2009) 793–817), which constructs two isometries from a
-simple bivector and closes with isometry from a trivector as a challenge that Oziewicz called a joke.
+simple bivector. To its proof version of 31 August 2009 Oziewicz had added, in his words as a joke,
+isometry from a trivector as a challenge; whether the printed version keeps it was not checked.
 The record in Bill Page's mail:
 
 | Date | Event |
