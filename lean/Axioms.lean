@@ -63,3 +63,15 @@ import Oziewicz
 #print axioms IsometryMultivector.L_link
 #print axioms IsometryMultivector.L_link_iff
 #print axioms IsometryMultivector.L_link_first
+#print axioms ExponentialEndomorphism.inverse_deg2
+#print axioms ExponentialEndomorphism.quad_rel_deg3
+#print axioms ExponentialEndomorphism.quad_rel_deg4
+#print axioms ExponentialEndomorphism.inverse_of_rel_deg4
+#print axioms ExponentialEndomorphism.hanson_sum
+#print axioms ExponentialEndomorphism.hanson_orth
+#print axioms ExponentialEndomorphism.hanson_cube
+#print axioms ExponentialEndomorphism.transpose_pow_mul
+#print axioms ExponentialEndomorphism.transpose_aeval_mul
+#print axioms ExponentialEndomorphism.isometry_iff
+#print axioms ExponentialEndomorphism.two_mul_trace_odd
+#print axioms ExponentialEndomorphism.trace_odd

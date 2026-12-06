@@ -12,6 +12,7 @@ describe.
 | `Oziewicz/RankOne.lean` | rank-one maps `x ⊗ ξ` as `cr_x ev_ξ`: commutators are those of `gl(M)`, products carry a two-body term (review response §4) |
 | `Oziewicz/Acceleration.lean` | Oziewicz's relative acceleration $`L_X v_{XY}`$ as a bracket of derivations of any commutative algebra: (1.8.9), mutual and "strange" accelerations, Newtonian composition (two and three steps), the time-like part, Lie against material acceleration, the 2003 projector acceleration (supplement LA) |
 | `Oziewicz/DeGroot.lean` | the algebra of de Groot and Suttorp's (118)-(119) and of the Mathisson–Pirani momentum for any covector over any module; $`\det(J^{\mathsf T} g J) = (\det J)^2 \det g`$ and the invariance of its sign (supplement DS) |
+| `Oziewicz/ExponentialEndomorphism.lean` | the algebra of Cisło, Oziewicz and Page, *Exponential of endomorphism*: the corrected degree-2 inverse, the quadratic relations (35)–(36) and (56) as reductions modulo the minimal polynomial, Hanson's decomposition, $`p(X)^{\mathsf T} g = g\, p(-X)`$, the isometry criterion $`p(-X)p(X) = 1`$, and odd traces (supplement EE) |
 | `Axioms.lean` | `#print axioms` of the cited theorems (not part of the library) |
 
 **Build.** On the owner's server: `lean_build("oziewicz", ref)` on a pushed branch (skill
