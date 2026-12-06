@@ -15,7 +15,8 @@
 #         symbolic, with det(M) L as a polynomial matrix (exact at those points).
 # Part B: n = 2 against the boost-link of Oziewicz's "Concepts" (bodies_first.md,
 #         RV3), and the coplanar link as the binary boost R_{W'} R_s.
-# Part C: n = 3 in 1+3 dimensions, W = span(V, W', z), the one-parameter family.
+# Part C: n = 3 in 1+3 dimensions, W = span(V, W', z), the one-parameter family, at
+#         gamma = 5/3; Part D the same with the rapidity symbolic (k = e^rho).
 
 import time
 from sage.version import version
@@ -199,6 +200,39 @@ L2 = L.apply_map(lambda f: f.numerator()(-3)/f.denominator()(-3))
 Rr = L1.inverse()*L2
 chk("C: two links differ by a rotation fixing V", lambda: Rr*V == V and Rr.det() == 1)
 print("Part C done, %.1f s" % (time.time() - T0))
+
+# ---------------------------------------------------------------------------
+# Part D. Part C with the rapidity symbolic: W' = (cosh rho, sinh rho, 0, 0), k = e^rho.
+# ---------------------------------------------------------------------------
+
+Rk.<k, tau> = PolynomialRing(QQ)
+K = FractionField(Rk)
+g = diagonal_matrix(K, [-1, 1, 1, 1])
+I4 = identity_matrix(K, 4)
+V = vector(K, [1, 0, 0, 0])
+Wp = vector(K, [(k + 1/k)/2, (k - 1/k)/2, 0, 0])
+z = vector(K, [0, 0, 1, 0])
+u, s = V - Wp, V + Wp
+gam = -dot(g, V, Wp)
+X = matrix(K, [u, s, z]).transpose()
+c = matrix(K, [[0, -dot(g, s, s), 0], [dot(g, s, s), 0, -tau], [0, tau, 0]])
+L = Lop(g, X, c)
+chk("D: L V = W'", lambda: L*V == Wp)
+chk("D: det L = -1", lambda: L.det() == -1)
+B = refl(g, Wp)*refl(g, s)
+Q = B.inverse()*L
+chk("D: B^-1 L fixes V and is a reflection", lambda: Q*V == V and Q*Q == I4 and (I4 - Q).rank() == 1)
+n = vector(K, [0, tau*(k - 1), 2*(k + 1), 0])
+chk("D: B^-1 L = R_n, n = tau (k-1) e1 + 2 (k+1) e2", lambda: Q == refl(g, n))
+chk("D: n with k+1 -> k-1 fails", lambda: Q == refl(g, vector(K, [0, tau*(k - 1), 2*(k - 1), 0])), False)
+gt = L.trace()/2                                # tr L = dim E - 4 + 2 gamma_t, dim E = 4
+cos2 = dot(g, n, z)^2/(dot(g, n, n)*dot(g, z, z))
+chk("D: gamma_t - 1 = (gamma - 1) cos^2 theta", lambda: gt - 1 == (gam - 1)*cos2)
+chk("D: gamma_t - 1 = (gamma - 1) sin^2 theta fails", lambda: gt - 1 == (gam - 1)*(1 - cos2), False)
+v = dot(g, s, s)*z + tau*u
+t2 = -(X.transpose()*g*X).det()
+chk("D: gamma_t = (v^2 + t^2)/(v^2 - t^2)", lambda: gt == (dot(g, v, v) + t2)/(dot(g, v, v) - t2))
+print("Part D done, %.1f s" % (time.time() - T0))
 
 print("CHECKS %d" % NCHECKS)
 print("FAILURES %s" % FAILS)
