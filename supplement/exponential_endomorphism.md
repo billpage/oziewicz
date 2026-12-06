@@ -394,6 +394,32 @@ which is the corrected (79) and not the printed one (EE5). So the computation of
 The form with $`R`$ in (78)–(79) was assembled after the script's own summation failed, and the
 sign was lost there.
 
+**The library error, diagnosed and fixed** (6 December 2026). The error is not in the script's
+`collector`. Its helper `collect` returned a `Fraction(Factored(SMP))`, and the interpreter's
+coercion of such a value to `Expression Integer` is faulty: it rewrites the type as
+`Fraction(Polynomial(Factored(Integer)))` (seen with `)set message bottomup on`) and then
+retracts every coefficient to `Integer` without checking, so it fails whenever the fraction has a
+non-integral rational constant. The triple root is the only case whose collected terms keep such
+a constant, the 2 of $`2(r_2 - r_1)^3`$. A minimal case, without exponentials, fails in FriCAS 1.4.0
+and in the trunk build of 23 December 2025:
+
+```
+(factor(x::Polynomial Integer)/factor(2::Polynomial Integer))::Expression Integer
+```
+
+while `::Fraction Polynomial Integer` works. The fix in `src/sandbox_exp_of_end.input`: `collect`
+returns the `Expression` it computes, and a function `fmt` factors numerator and denominator for
+display only (the 2014 lines are kept as comments). The whole script then runs without error
+(run `20261206-162517-sandbox-exp-of-end-fixed`), and the triple-root $`g_0`$ prints as
+
+```math
+g_0 = \frac{r_2^3 e^{r_1}}{(r_2 - r_1)^3} + e^{r_2}\Big(\frac{r_2^2 - 2r_2 + 2}{2} - \frac{r_2^3}{2(r_2 - r_1)} + \frac{r_2^3}{(r_2 - r_1)^2} - \frac{r_2^3}{(r_2 - r_1)^3}\Big),
+```
+
+whose bracket is $`1 - r_2 + \tfrac12 r_2^2 - R\, r_2^3`$ with $`R`$ of (78): the R-form of the paper,
+with the corrected sign (EE5). Had the summation not failed in 2014, the script would have printed
+this line.
+
 **Recorded check.** [`src/verify_exponential_endomorphism.input`](../src/verify_exponential_endomorphism.input)
 uses FriCAS's unit-test package and the 2014 definitions. It tests that the Main Result
 interpolates $`e^x`$ at four and at five distinct roots (EE1, so beyond degree four), the
