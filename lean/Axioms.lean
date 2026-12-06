@@ -60,3 +60,6 @@ import Oziewicz
 #print axioms IsometryMultivector.L_span
 #print axioms IsometryMultivector.L_neg
 #print axioms IsometryMultivector.L_involutive
+#print axioms IsometryMultivector.L_link
+#print axioms IsometryMultivector.L_link_iff
+#print axioms IsometryMultivector.L_link_first

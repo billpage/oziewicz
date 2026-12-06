@@ -186,5 +186,9 @@ not listed in `analysis/INDEX.md`.
   bivector isometry of $`i_{gv} t`$ with $`c = v^2`$, minimal polynomial
   $`(L - 1)(L + 1)(L^2 - 2\gamma_t L + 1)`$, always improper (IT9, IT10); and a product of
   reflections in $`X_1, \dots, X_n`$ is the isometry from $`X_1 \wedge \dots \wedge X_n`$ with
-  $`c_{ij} = X_i \cdot X_j`$ for $`i < j`$ (IT12). 289 exact checks (SageMath) and six Lean theorems.
-  Companion files `src/verify_isometry_trivector.sage`, `lean/Oziewicz/IsometryMultivector.lean`.
+  $`c_{ij} = X_i \cdot X_j`$ for $`i < j`$ (IT12). The link problem $`LV = W'`$ fixes one column of
+  $`c`$ and leaves $`(n - 1)(n - 2)/2`$ entries free: one link per plane through $`V - W'`$ for a
+  bivector (Oziewicz's boost-links), a one-parameter family of improper links for a trivector, the
+  binary boost times a reflection of the rest space (IT13). 397 exact checks (SageMath, two scripts)
+  and nine Lean theorems. Companion files `src/verify_isometry_trivector.sage`,
+  `src/verify_isometry_link.sage`, `lean/Oziewicz/IsometryMultivector.lean`.

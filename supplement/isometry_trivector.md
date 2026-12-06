@@ -1,11 +1,12 @@
 # Oziewicz and Page, *Isometry from Trivector* (draft, 2009–2010)
 
-> A summary of an unpublished joint draft by Zbigniew Oziewicz and Bill Page (13 pages, last version 7 January 2010), with its correspondence of August 2009 to February 2010. The draft writes an isometry as $`L = \mathrm{id} - \sum_i X_i \otimes \alpha^i`$ and solves for the covectors: with $`G`$ the Gram matrix of the $`n`$ vectors and $`c`$ any skew matrix, $`\alpha = 2 (G + c)^{-1} g X`$. That this is an isometry is proved here in Lean for any module over any commutative ring (IT1); on the span $`W`$ of the vectors $`L`$ is minus the Cayley transform of $`c`$ and on $`W^\perp`$ it is the identity (IT2, IT3). The draft's equations for one, two and three vectors check exactly, with four misprints in and around its determinant formulas and one sign convention to fix (IT7, IT8). The questions it left open have answers: the isometry from a trivector $`t = P \wedge Q \wedge R`$ is the reflection in the vector $`v`$ of (57) composed with the isometry (41) of the bivector $`i_{gv} t`$ with constant $`c = v^2`$; its minimal polynomial is $`(L - 1)(L + 1)(L^2 - 2\gamma_t L + 1)`$ with $`\gamma_t = (v^2 + t^2)/(v^2 - t^2)`$, and it is always improper (IT9, IT10). The product of reflections in $`X_1, \dots, X_n`$ is the isometry from $`X_1 \wedge \dots \wedge X_n`$ with $`c_{ij} = X_i \cdot X_j`$ for $`i < j`$, which makes the draft's Challenge 17 exact (IT12). The construction is Wall's parametrization of the orthogonal group (1963, §1.1) in coordinates: the multivector fixes only the moved space $`W`$, and $`c`$ is the skew part of the Wall form (IT6).
+> A summary of an unpublished joint draft by Zbigniew Oziewicz and Bill Page (13 pages, last version 7 January 2010), with its correspondence of August 2009 to February 2010. The draft writes an isometry as $`L = \mathrm{id} - \sum_i X_i \otimes \alpha^i`$ and solves for the covectors: with $`G`$ the Gram matrix of the $`n`$ vectors and $`c`$ any skew matrix, $`\alpha = 2 (G + c)^{-1} g X`$. That this is an isometry is proved here in Lean for any module over any commutative ring (IT1); on the span $`W`$ of the vectors $`L`$ is minus the Cayley transform of $`c`$ and on $`W^\perp`$ it is the identity (IT2, IT3). The draft's equations for one, two and three vectors check exactly, with four misprints in and around its determinant formulas and one sign convention to fix (IT7, IT8). The questions it left open have answers: the isometry from a trivector $`t = P \wedge Q \wedge R`$ is the reflection in the vector $`v`$ of (57) composed with the isometry (41) of the bivector $`i_{gv} t`$ with constant $`c = v^2`$; its minimal polynomial is $`(L - 1)(L + 1)(L^2 - 2\gamma_t L + 1)`$ with $`\gamma_t = (v^2 + t^2)/(v^2 - t^2)`$, and it is always improper (IT9, IT10). The product of reflections in $`X_1, \dots, X_n`$ is the isometry from $`X_1 \wedge \dots \wedge X_n`$ with $`c_{ij} = X_i \cdot X_j`$ for $`i < j`$, which makes the draft's Challenge 17 exact (IT12). The construction is Wall's parametrization of the orthogonal group (1963, §1.1) in coordinates: the multivector fixes only the moved space $`W`$, and $`c`$ is the skew part of the Wall form (IT6). The link problem $`LV = W'`$ is linear in $`c`$: with $`X_1 = V - W'`$ it fixes the first column, $`c_{j1} = (V + W') \cdot X_j`$, and leaves the rest free (IT13, Lean). A bivector gives one link for each plane through $`V - W'`$, which is Oziewicz's eagle-dependent boost-link; a trivector gives a one-parameter family of improper links, the binary boost followed by a reflection of one direction of the rest space, so the extra parameter is an orientation, not a velocity.
 
 **Status.** Supplement (summary of an unpublished draft, not a ladder step). Labels use the
 prefix **IT**. Companion files: Lean
 [`lean/Oziewicz/IsometryMultivector.lean`](../lean/Oziewicz/IsometryMultivector.lean) and
-Sage [`src/verify_isometry_trivector.sage`](../src/verify_isometry_trivector.sage). Requested
+Sage [`src/verify_isometry_trivector.sage`](../src/verify_isometry_trivector.sage) and
+[`src/verify_isometry_link.sage`](../src/verify_isometry_link.sage) (IT13). Requested
 by Bill Page, 6 December 2026. The draft is `oziewiczpage2.pdf`, "Isometry from Trivector",
 Zbigniew Oziewicz and William S. Page, typeset in the *Advances in Applied Clifford Algebras*
 style, 13 pages, compiled 7 January 2010, with the note "Received: Beginning October 2, 2009.
@@ -34,7 +35,8 @@ so for example $`(P \wedge Q)^2 = (P \cdot Q)^2 - P^2 Q^2`$.
 Oziewicz 1986 ([`grassmann_to_clifford.md`](grassmann_to_clifford.md)). The bivector isometry of
 §5 is the one behind the boost-link and the ternary velocity of step 2
 ([`ternary_mass_centre.md`](../analysis/ternary_mass_centre.md)) and of
-[`bodies_first.md`](bodies_first.md).
+[`bodies_first.md`](bodies_first.md); IT13 uses the boost-link of `bodies_first.md` §3 (RV3) as a
+check and compares with TV5.
 
 **Retracts.** Nothing.
 
@@ -313,21 +315,119 @@ vectors; the multivector needs only the subspace and a skew form on it. This als
 question of 21 January 2010, whether all isometries come from reflections "avoiding our complicated
 algebra": they do, and each such product is one of the draft's isometries.
 
-## 8. Open items
+## 8. The link problem (IT13)
 
-- **IT-SP1.** The link problem for a trivector, the second step of the 2009 programme: for given
-  vectors $`V`$ and $`W'`$, find $`t`$ (and $`v`$) with $`L_{v,t} V = W'`$. By IT10 it reduces to a
-  reflection and a bivector link problem, but the reduction has not been written out.
+The second step of Oziewicz's programme of September 2009 (§1) is the link problem: given $`V`$
+and $`W'`$ with $`V^2 = W'^2`$, find the isometries with $`LV = W'`$. Oziewicz posed it for boosts
+in *The Lorentz boost-link is not unique* (2006), where a third, privileged vector picks the
+solution (read from the abstract). Write
+
+```math
+u = V - W' , \qquad s = V + W' , \qquad u \cdot s = V^2 - W'^2 = 0 .
+```
+
+**IT13 (link criterion; Lean `L_link`, `L_link_iff`, `L_link_first`).** For the isometry (IT0)
+with $`M = G + c`$ invertible, $`L V = V - \sum_i a_i X_i`$ whenever $`M a = 2\,(X_j \cdot V)_j`$, and
+conversely when the $`X_i`$ are linearly independent. In Wall's terms (IT6) $`L V = W'`$ holds exactly
+when $`u \in W`$ and $`\chi_L(u, w) = V \cdot w`$ for every $`w \in W`$. Take $`u`$ as the first vector,
+$`X_1 = u`$. Then the condition fixes the first column of $`c`$ and nothing else:
+
+```math
+c_{j1} = s \cdot X_j \qquad (j = 1, \dots, n) ,
+```
+
+and the entries $`c_{ij}`$ with $`2 \le i < j \le n`$ are free, subject to $`\det M \neq 0`$. The
+equation for $`j = 1`$ reads $`0 = s \cdot u`$, that is $`V^2 = W'^2`$. The Lean statements hold for any
+module over any commutative ring; `L_link_first` does not even need $`c`$ to be skew (skewness is
+what makes $`L`$ an isometry, IT1).
+
+Every link is of this form. The moved space of a link contains $`u = V - LV`$, and by Wall's
+Lemma 1.1.2 an isometry is fixed by its moved space and its form, so a link with moved space $`W`$
+is the one of IT13 for some admissible $`c`$ (over a field of characteristic not 2, with a
+non-degenerate metric, as in IT6). For a given $`W`$ the links form a family with $`(n - 1)(n - 2)/2`$ parameters:
+$`0, 0, 1, 3`$ for $`n = 1, 2, 3, 4`$. That is the dimension of the rotation group of
+$`W \cap V^\perp`$, as it must be, since two links in $`W`$ differ by an isometry of $`W`$ that
+fixes $`V`$. The sign of $`\det L = (-1)^n`$ (IT3) does not depend on $`c`$.
+
+| $`n`$ | links with moved space $`W`$ | $`\det L`$ | example in $`1 + 3`$ dimensions |
+|---|---|---|---|
+| 1 | one, $`W = \mathrm{span}(u)`$ | $`-1`$ | the reflection $`R_u`$ |
+| 2 | one for each plane through $`u`$ | $`+1`$ | the binary boost; Oziewicz's boost-links |
+| 3 | one-parameter family for each 3-space through $`u`$ | $`-1`$ | the binary boost times a reflection |
+| 4 | three-parameter family | $`+1`$ | the binary boost times a rotation of the rest space |
+
+**Bivector.** In the plane $`\mathrm{span}(V, W')`$ ($`X_2 = s`$, $`c_{21} = s^2`$) the link is the
+binary boost $`B = R_{W'} \circ R_s`$. In the plane $`\mathrm{span}(u, E)`$ of an eagle $`E`$ it is
+Oziewicz's boost-link $`L_{E \wedge w}`$ of *Concepts*
+([`bodies_first.md`](bodies_first.md) §3). Checked at the example of RV3 there (Sage, exact
+rationals in $`1 + 2`$ dimensions): the IT13 link in $`\mathrm{span}(u, E)`$ equals $`L_{E \wedge w}`$,
+and it differs from the binary boost by the rotation of the street's rest space with
+$`\cos t = 1081/1369`$ recorded in RV3. So Oziewicz's "boost-link is not unique" is the choice of a
+plane through $`u`$, and the eagle is a way of choosing it.
+
+**Trivector.** Let $`V, W'`$ be unit future timelike in signature $`(-,+,+,+)`$ with
+$`\gamma = -V \cdot W'`$, and $`z`$ a unit spacelike vector orthogonal to both. Take
+$`W = \mathrm{span}(V, W', z)`$ with the basis $`X = (u, s, z)`$, which is orthogonal. IT13 gives
+$`c_{21} = s^2`$, $`c_{31} = 0`$, and $`c_{32} = \tau`$ free. Checked in Sage, for all $`\tau`$ (a
+rational function field), at $`\gamma = 5/3`$ and again with the rapidity symbolic:
+
+- $`L V = W'`$, $`\det L = -1`$, and $`L = B \circ R_n`$ with $`n`$ a spacelike vector in the rest space
+  of $`V`$ inside $`W`$. In the rest frame of $`V`$ with the boost along $`e_1`$ and $`z = e_2`$,
+  $`n \propto \tau (k - 1)\, e_1 + 2 (k + 1)\, e_2`$, where $`k = e^{\rho}`$ and $`\rho`$ is the rapidity.
+  At $`\tau = 0`$, $`n = z`$ and $`L = B \circ R_z = R_z \circ B`$. As $`\tau \to \infty`$, $`n`$ turns
+  to the boost direction and $`L`$ tends to $`R_u`$ (by hand from the formula for $`n`$).
+- The vector (57) is $`v = s^2 z + \tau u`$, with $`L v = -v`$. The bivector factor $`L_\Pi`$ of IT10
+  has, with $`\theta`$ the angle between $`n`$ and $`z`$ in the rest space of $`V`$,
+
+```math
+\gamma_t - 1 = (\gamma - 1) \cos^2 \theta .
+```
+
+- Two members of the family differ by a rotation of the rest space of $`V`$ in the plane
+  $`W \cap V^\perp`$.
+
+**What the extra parameter means (an interpretation).** All links in a given $`W`$ carry $`V`$ to
+$`W'`$; they differ only by isometries that fix $`V`$, so the free parameters are orientations of
+the rest space of $`V`$, not velocities. For a bivector that freedom sits in the choice of plane
+(Oziewicz's eagle, the Thomas–Wigner rotation of RV3); for a trivector it is the choice of a 3-space
+together with the angle $`\theta`$. Three things follow.
+
+1. The trivector adds no velocity. Every trivector link is the binary boost followed by the
+   reflection $`R_n`$ of one direction of the rest space of $`V`$; $`\theta`$ says which direction.
+   This sharpens the remark after IT10.
+2. Every trivector link is improper, though orthochronous ($`B`$ and $`R_n`$ with $`n`$ spacelike keep
+   the time orientation). As a change of observer it turns a left shoe into a right one, which is
+   Bill Page's handedness question of December 2009 in another form.
+3. A velocity read off the trivector link through its bivector factor (IT10) is slower than the
+   binary one, $`\gamma_t \le \gamma`$, with equality only at $`\theta = 0`$. The eagle links do the
+   same, $`\gamma_{AB} - 1 = \cosh^2 r\,(\gamma_{\text{ternary}} - 1)`$ (TV5 of
+   [`ternary_mass_centre.md`](../analysis/ternary_mass_centre.md)). In both cases a link that is not
+   the binary boost carries a smaller boost parameter. Whether the two formulas are one is not
+   checked.
+
+The draft hoped for a "4-ary relative velocity". IT13 suggests what that could mean: a trivector
+link is fixed by $`V`$, $`W'`$, a third vector that chooses $`W`$, and the angle $`\theta`$, which a
+fourth vector could fix (for example $`n`$ along the projection of a fourth observer into the rest
+space of $`V`$). This is a question, not a reading of the draft (IT-SP4).
+
+## 9. Open items
+
+- **IT-SP1.** The link problem for a trivector. Answered by IT13 (§8).
 - **IT-SP2.** IT12 for all $`n`$, and IT10, proved in Lean (both are exact checks in Sage only).
 - **IT-SP3.** The draft's LaTeX source. Not found; Oziewicz's files, or J. Cruz Guzmán, who
   received the draft of 17 September 2009, may have it.
+- **IT-SP4.** Is $`\gamma_t - 1 = (\gamma - 1)\cos^2\theta`$ of IT13 the same formula as TV5 for the
+  eagle links? And does a fourth observer fix the angle $`\theta`$ of a trivector link in a natural
+  way, giving the "4-ary" velocity the draft hoped for?
 
-## 9. Checks
+## 10. Checks
 
 | What | Tool | Result |
 |---|---|---|
 | IT1–IT5 | Lean 4.36.0 with Mathlib v4.36.0 | build of commit `3598c90`, 6 December 2026: ok; axioms `propext`, `Classical.choice`, `Quot.sound` only |
 | §§2–7 | SageMath 10.10 | run of 6 December 2026: `CHECKS 289`, `FAILURES []` |
+| IT13 (`L_link`, `L_link_iff`, `L_link_first`) | Lean 4.36.0 with Mathlib v4.36.0 | build of commit `3bf304b`, 6 December 2026: ok; axioms `propext`, `Classical.choice`, `Quot.sound` only |
+| §8 | SageMath 10.10 | run of 6 December 2026: `CHECKS 108`, `FAILURES []` |
 
 The Lean file is `lean/Oziewicz/IsometryMultivector.lean`, with the theorems `isometry`,
 `hN_of_inverse`, `L_of_orthogonal`, `L_span`, `L_neg` and `L_involutive`, built with `lean_build`
@@ -341,6 +441,14 @@ the operators on $`\mathbb{Q}^5`$ at fixed rational vectors (three seeds) in two
 $`\mathrm{diag}(-1, 1, 1, 1, 1)`$ and a random symmetric one, with $`a, b, c`$ symbolic: exact at those
 points, a spot check in the vectors. Misprints and conventions are recorded as checks that must
 fail as printed and hold when corrected. CI cannot run Sage or build Lean.
+
+The three link theorems of IT13 were built on the branch `claude/isometry-link` (build log
+`20261206-131406-build-oziewicz`). The Sage script for §8 is `src/verify_isometry_link.sage`, saved
+run `20261206-131629-verify_isometry_link`, identical to the committed file. Its Part A checks the
+recipe on $`\mathbb{Q}^5`$ for $`n = 2, 3, 4`$ (two metrics, two seeds, free entries of $`c`$
+symbolic, with must-fail variants: the wrong sign of the fixed column, and $`u \notin W`$); Part B
+the bivector case against RV3; Parts C and D the trivector family in $`1 + 3`$ dimensions, at
+$`\gamma = 5/3`$ and with the rapidity symbolic.
 
 What the checks found in the draft: (10) one sign; (41) the sign of $`c`$ relative to the reading
 of $`\widetilde g b`$; Table 1, (77) and (78) the sign of $`b^2`$ for $`n = 4`$ and of $`t^2`$ for
