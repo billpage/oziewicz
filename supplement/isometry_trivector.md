@@ -318,8 +318,9 @@ algebra": they do, and each such product is one of the draft's isometries.
 ## 8. The link problem (IT13)
 
 The second step of Oziewicz's programme of September 2009 (§1) is the link problem: given $`V`$
-and $`W'`$ with $`V^2 = W'^2`$, find the isometries with $`LV = W'`$. Oziewicz set it out for
-bivectors in *The Lorentz boost-link is not unique* (2006). Write
+and $`W'`$ with $`V^2 = W'^2`$, find the isometries with $`LV = W'`$. Oziewicz posed it for boosts
+in *The Lorentz boost-link is not unique* (2006), where a third, privileged vector picks the
+solution (read from the abstract). Write
 
 ```math
 u = V - W' , \qquad s = V + W' , \qquad u \cdot s = V^2 - W'^2 = 0 .
@@ -431,12 +432,7 @@ space of $`V`$). This is a question, not a reading of the draft (IT-SP4).
 The Lean file is `lean/Oziewicz/IsometryMultivector.lean`, with the theorems `isometry`,
 `hN_of_inverse`, `L_of_orthogonal`, `L_span`, `L_neg` and `L_involutive`, built with `lean_build`
 on the branch `claude/isometry-trivector`. The Sage script is `src/verify_isometry_trivector.sage`,
-saved run `20261206-110746-verify_isometry_trivector`. The three link theorems were built on the
-branch `claude/isometry-link` (build log `20261206-131406-build-oziewicz`). The Sage script for §8 is
-`src/verify_isometry_link.sage`, saved run `20261206-131629-verify_isometry_link`, identical to the
-committed file. Its Part A checks the recipe on $`\mathbb{Q}^5`$ for $`n = 2, 3, 4`$ (two metrics, two
-seeds, free entries of $`c`$ symbolic); Part B the bivector case against RV3; Parts C and D the
-trivector family in $`1 + 3`$ dimensions, at $`\gamma = 5/3`$ and with the rapidity symbolic.
+saved run `20261206-110746-verify_isometry_trivector`.
 
 The Sage script has three parts. Part A works with the Gram entries and the constants as
 independent symbols, so its identities hold for all vectors and metrics: (5), (7), (9), (10),
@@ -445,6 +441,14 @@ the operators on $`\mathbb{Q}^5`$ at fixed rational vectors (three seeds) in two
 $`\mathrm{diag}(-1, 1, 1, 1, 1)`$ and a random symmetric one, with $`a, b, c`$ symbolic: exact at those
 points, a spot check in the vectors. Misprints and conventions are recorded as checks that must
 fail as printed and hold when corrected. CI cannot run Sage or build Lean.
+
+The three link theorems of IT13 were built on the branch `claude/isometry-link` (build log
+`20261206-131406-build-oziewicz`). The Sage script for §8 is `src/verify_isometry_link.sage`, saved
+run `20261206-131629-verify_isometry_link`, identical to the committed file. Its Part A checks the
+recipe on $`\mathbb{Q}^5`$ for $`n = 2, 3, 4`$ (two metrics, two seeds, free entries of $`c`$
+symbolic, with must-fail variants: the wrong sign of the fixed column, and $`u \notin W`$); Part B
+the bivector case against RV3; Parts C and D the trivector family in $`1 + 3`$ dimensions, at
+$`\gamma = 5/3`$ and with the rapidity symbolic.
 
 What the checks found in the draft: (10) one sign; (41) the sign of $`c`$ relative to the reading
 of $`\widetilde g b`$; Table 1, (77) and (78) the sign of $`b^2`$ for $`n = 4`$ and of $`t^2`$ for
