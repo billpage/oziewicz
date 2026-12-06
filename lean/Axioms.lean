@@ -54,3 +54,9 @@ import Oziewicz
 #print axioms MassCentreDynamics.forces_sum_zero
 #print axioms MassCentreDynamics.balance_energy
 #print axioms MassCentreDynamics.mass_of_bodies
+#print axioms IsometryMultivector.isometry
+#print axioms IsometryMultivector.hN_of_inverse
+#print axioms IsometryMultivector.L_of_orthogonal
+#print axioms IsometryMultivector.L_span
+#print axioms IsometryMultivector.L_neg
+#print axioms IsometryMultivector.L_involutive

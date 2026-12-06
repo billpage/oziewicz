@@ -5,3 +5,4 @@ import Oziewicz.DeGroot
 import Oziewicz.CartanMechanics
 import Oziewicz.Souriau
 import Oziewicz.MassCentreDynamics
+import Oziewicz.IsometryMultivector
