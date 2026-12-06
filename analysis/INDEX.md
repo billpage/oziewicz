@@ -131,8 +131,8 @@ defined in the [glossary](../GLOSSARY.md).
 |---|---|---|---|
 | [Def MD0](mass_centre_dynamics.md#2-the-bodies-and-their-mass-centre) | 2 | Bodies `p_i = m_i X_i` with interaction energy `V`: `(M c^2 - V) Z = sum m_i c^2 X_i`, `M = M_0 + V/c^2` | — |
 | [Prop MD1](mass_centre_dynamics.md#3-the-equation-of-motion-in-the-clock-of-the-mass-centre) | 3 | `theta = sum k_i . dr_i - M c^2 dtau` in the clock of `Z`: Hamilton's equations, split velocities, `d theta` closed for any `V`; common translation in the kernel | Classical Bakamjian-Thomas (point form); avoids SO4 |
-| [Prop MD2](mass_centre_dynamics.md#4-oziewiczs-balance-at-every-instant) | 4 | (2.1.4) holds at every instant with `G = -V Z`, `E_ZG = -V`; (2.1.5) as printed; (2.1.6) lacks `(E_G/c^2)^2`; the zero of `V` is physical | Lean (local build) |
-| [Prop MD3](mass_centre_dynamics.md#5-forces) | 5 | `D g(p,p) = 2 g(p, Dp)`; third law in the rest space of `Z`; `sum f_i = -(dV/dtau) Z/c^2` | Lean (local build) |
+| [Prop MD2](mass_centre_dynamics.md#4-oziewiczs-balance-at-every-instant) | 4 | (2.1.4) holds at every instant with `G = -V Z`, `E_ZG = -V`; (2.1.5) as printed; (2.1.6) lacks `(E_G/c^2)^2`; the zero of `V` is physical | Lean (`bc3620f`) |
+| [Prop MD3](mass_centre_dynamics.md#5-forces) | 5 | `D g(p,p) = 2 g(p, Dp)`; third law in the rest space of `Z`; `sum f_i = -(dV/dtau) Z/c^2` | Lean (`bc3620f`) |
 | [Prop MD4](mass_centre_dynamics.md#6-two-bodies-with-a-harmonic-interaction) | 6 | Harmonic binary: `omega^2 = kappa/mu_dyn`; `mu_12` of (2.2.9) is not `mu_dyn`; (2.2.10) with `sum eps_i` for `E_ZZ`; precession `2 pi lambda mu^2 omega ell` per period | Item 5: averaging, numerical support only |
 | [Prop MD5](mass_centre_dynamics.md#7-where-is-the-interaction-energy) | 7 | The bodies' energy centroid drifts; conservation places the interaction energy only up to `C/V`; energy-weighted places make velocity and momentum non-parallel | — |
 

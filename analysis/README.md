@@ -52,8 +52,7 @@ title, and `check_abstracts` keeps the two copies equal.
   centroid moves; conservation then places the interaction energy only up to a
   constant vector; and placing the bodies by energy instead makes a body's
   velocity differ in direction from its momentum, the pair $`(u, P)`$ that
-  Oziewicz started from. Checked exactly with SymPy; MD2 and MD3 proved in Lean
-  (built locally); the orbits are numerical. No new prediction: this is standard
+  Oziewicz started from. Checked exactly with SymPy; MD2 and MD3 proved in Lean; the orbits are numerical. No new prediction: this is standard
   relativistic Hamiltonian dynamics written in Oziewicz's terms.
 - **7.** **[`heat_and_helicity.md`](heat_and_helicity.md)** \
   Step 6 left four open items on the grammar of a body (GB-SP1, GB-SP3 to
