@@ -1,0 +1,101 @@
+-- Recorded FriCAS checks for supplement/exponential_endomorphism.md (prefix EE).
+-- FriCAS 1.4.0, FriCAS's own unit-test package. Run: fricas -nosman < this file
+-- (on the owner's server through run_fricas). CI cannot run FriCAS.
+-- Judge the run by statistics(): no unexpected failures and no unexpected passes.
+-- The Main Result is the 2014 code of src/sandbox_exp_of_end.input (choose, f, groupPolyCoeff).
+)expose UnittestCount UnittestAux Unittest
+testsuite "exponential_endomorphism"
+
+testcase "EE1: the Main Result (10)-(11) interpolates exp at four roots"
+sum(x)==reduce(+,x)
+product(x)==reduce(*,x,1)
+choose(a,n) ==
+  j:=[i for i in 1..n]
+  r:=[[a(j(i)) for i in 1..n]]
+  k:=n
+  while k>0 and j(k)+n-k<#a repeat
+    j(k):=j(k)+1
+    for i in k..n-1 repeat j(i+1):=j(i)+1
+    r:=concat(r,[a(j(i)) for i in 1..n])
+    k:=n; while j(k)+n-k>=#a and k>1 repeat k:=k-1
+  if binomial(#a,n)~=#r then error "error in choose"
+  return r
+groupPolyCoeff(i) == (-1)^(i+n+1)*sum([exp(r[j])/product([r[j]-r[m] for m in 1..n | j~=m])*f(i,j) for j in 1..n])
+f(i,j) == sum [ product x for x in choose([r[q]::Expression Integer for q in 1..n|q~=j],n-i-1)]
+n:=4
+p4 := sum [groupPolyCoeff(i)*z^i for i in 0..n-1]
+testTrue("zero?(normalize(eval(p4, z=r[1]) - exp(r[1])))")
+testTrue("zero?(normalize(eval(p4, z=r[2]) - exp(r[2])))")
+testTrue("zero?(normalize(eval(p4, z=r[3]) - exp(r[3])))")
+testTrue("zero?(normalize(eval(p4, z=r[4]) - exp(r[4])))")
+xftestTrue("zero?(normalize(eval(p4, z=r[1]) - exp(r[2])))")
+
+testcase "EE1: the Main Result (10)-(11) interpolates exp at five roots"
+sum(x)==reduce(+,x)
+product(x)==reduce(*,x,1)
+choose(a,n) ==
+  j:=[i for i in 1..n]
+  r:=[[a(j(i)) for i in 1..n]]
+  k:=n
+  while k>0 and j(k)+n-k<#a repeat
+    j(k):=j(k)+1
+    for i in k..n-1 repeat j(i+1):=j(i)+1
+    r:=concat(r,[a(j(i)) for i in 1..n])
+    k:=n; while j(k)+n-k>=#a and k>1 repeat k:=k-1
+  if binomial(#a,n)~=#r then error "error in choose"
+  return r
+groupPolyCoeff(i) == (-1)^(i+n+1)*sum([exp(r[j])/product([r[j]-r[m] for m in 1..n | j~=m])*f(i,j) for j in 1..n])
+f(i,j) == sum [ product x for x in choose([r[q]::Expression Integer for q in 1..n|q~=j],n-i-1)]
+n:=5
+p5 := sum [groupPolyCoeff(i)*z^i for i in 0..n-1]
+testTrue("zero?(normalize(eval(p5, z=r[1]) - exp(r[1])))")
+testTrue("zero?(normalize(eval(p5, z=r[3]) - exp(r[3])))")
+testTrue("zero?(normalize(eval(p5, z=r[5]) - exp(r[5])))")
+
+testcase "EE3: (28), exp(tX) exp(-tX) = id for m = (x - r1)(x - r2)"
+g0(t) == -(r2*exp(t*r1) - r1*exp(t*r2))/(r1 - r2)
+g1(t) == (exp(t*r1) - exp(t*r2))/(t*(r1 - r2))
+testTrue("zero?(normalize(g0(t)*g0(-t) + t^2*r1*r2*g1(t)*g1(-t) - 1))")
+xftestTrue("zero?(normalize(g0(t)*g0(-t) - t^2*r1*r2*g1(t)*g1(-t) - 1))")
+testTrue("zero?(normalize(g0(-t)*g1(t) - g0(t)*g1(-t) - t*(r1 + r2)*g1(t)*g1(-t)))")
+
+testcase "EE5: (78)-(79), triple root (x - r1)(x - r2)^3, Hermite conditions"
+R := 1/(2*(r2 - r1)) - 1/(r2 - r1)^2 + 1/(r2 - r1)^3
+g0c := -(r2^3*exp(r1)/(r1 - r2)^3 - (1 - r2 + r2^2/2 - R*r2^3)*exp(r2))
+g0p := -(r2^3*exp(r1)/(r1 - r2)^3 - (1 - r2 + r2^2/2 + R*r2^3)*exp(r2))
+g1 := 3*r2^2*exp(r1)/(r1 - r2)^3 + (1 - r2 + R*3*r2^2)*exp(r2)
+g2 := -(3*r2*exp(r1)/(r1 - r2)^3 - (1/2 - R*3*r2)*exp(r2))
+g3 := exp(r1)/(r1 - r2)^3 + R*exp(r2)
+pc := g0c + g1*z + g2*z^2 + g3*z^3
+pp := g0p + g1*z + g2*z^2 + g3*z^3
+testTrue("zero?(normalize(eval(pc, z=r1) - exp(r1)))")
+testTrue("zero?(normalize(eval(pc, z=r2) - exp(r2)))")
+testTrue("zero?(normalize(eval(D(pc, z), z=r2) - exp(r2)))")
+testTrue("zero?(normalize(eval(D(pc, z, 2), z=r2) - exp(r2)))")
+xftestTrue("zero?(normalize(eval(pp, z=r1) - exp(r1)))")
+
+testcase "EE5: the 2014 limit of the distinct-root g0 is the corrected (79)"
+sum(x)==reduce(+,x)
+product(x)==reduce(*,x,1)
+choose(a,n) ==
+  j:=[i for i in 1..n]
+  r:=[[a(j(i)) for i in 1..n]]
+  k:=n
+  while k>0 and j(k)+n-k<#a repeat
+    j(k):=j(k)+1
+    for i in k..n-1 repeat j(i+1):=j(i)+1
+    r:=concat(r,[a(j(i)) for i in 1..n])
+    k:=n; while j(k)+n-k>=#a and k>1 repeat k:=k-1
+  if binomial(#a,n)~=#r then error "error in choose"
+  return r
+groupPolyCoeff(i) == (-1)^(i+n+1)*sum([exp(r[j])/product([r[j]-r[m] for m in 1..n | j~=m])*f(i,j) for j in 1..n])
+f(i,j) == sum [ product x for x in choose([r[q]::Expression Integer for q in 1..n|q~=j],n-i-1)]
+n:=4
+lim0 := limit(limit(groupPolyCoeff(0), r[3]=r[2]), r[4]=r[2])
+R := 1/(2*(r[2] - r[1])) - 1/(r[2] - r[1])^2 + 1/(r[2] - r[1])^3
+g0c := -(r[2]^3*exp(r[1])/(r[1] - r[2])^3 - (1 - r[2] + r[2]^2/2 - R*r[2]^3)*exp(r[2]))
+g0p := -(r[2]^3*exp(r[1])/(r[1] - r[2])^3 - (1 - r[2] + r[2]^2/2 + R*r[2]^3)*exp(r[2]))
+testTrue("zero?(normalize(retract(lim0)@Expression(Integer) - g0c))")
+xftestTrue("zero?(normalize(retract(lim0)@Expression(Integer) - g0p))")
+
+statistics()

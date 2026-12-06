@@ -207,5 +207,8 @@ not listed in `analysis/INDEX.md`.
   polynomials in $`X`$, not of $`\exp(tX)`$ (EE7, EE8: Oziewicz's question of June 2016); the four
   minimal polynomials of Lorentz generators in dimension 4 (EE10); the second Lorentz factor of
   (98) is right for the bivector of $`\sinh X`$ (EE11); Oziewicz and Lounesto on confluent limits
-  were both right (EE12). 109 exact checks (SymPy) and twelve Lean theorems. Companion files
-  `src/verify_exponential_endomorphism.py`, `lean/Oziewicz/ExponentialEndomorphism.lean`.
+  were both right (EE12). The 2014 FriCAS script behind the paper is rerun (§9a): its limits give
+  the corrected (79). 109 exact checks (SymPy), 24 FriCAS-against-SymPy comparisons, 18 recorded
+  FriCAS tests and twelve Lean theorems. Companion files `src/verify_exponential_endomorphism.py`,
+  `src/verify_exponential_endomorphism.input`, `src/sandbox_exp_of_end.input`,
+  `src/compare_fricas_exponential.py`, `lean/Oziewicz/ExponentialEndomorphism.lean`.

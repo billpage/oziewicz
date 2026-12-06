@@ -4,8 +4,11 @@
 
 **Status.** Supplement (summary, verification and extension of a published paper; not a ladder
 step). Labels use the prefix **EE**. Companion files: SymPy
-[`src/verify_exponential_endomorphism.py`](../src/verify_exponential_endomorphism.py) and Lean
-[`lean/Oziewicz/ExponentialEndomorphism.lean`](../lean/Oziewicz/ExponentialEndomorphism.lean).
+[`src/verify_exponential_endomorphism.py`](../src/verify_exponential_endomorphism.py), Lean
+[`lean/Oziewicz/ExponentialEndomorphism.lean`](../lean/Oziewicz/ExponentialEndomorphism.lean),
+FriCAS [`src/verify_exponential_endomorphism.input`](../src/verify_exponential_endomorphism.input),
+the 2014 FriCAS script [`src/sandbox_exp_of_end.input`](../src/sandbox_exp_of_end.input) and
+[`src/compare_fricas_exponential.py`](../src/compare_fricas_exponential.py) (§9a).
 Requested by Bill Page, 6 December 2026. **Bill Page is a co-author of the paper.** The text read
 is the LaTeX source `CisloOziewiczPage2022R3.tex` that Bill Page sent to J. Cruz Guzmán on 14 July
 2022, the last revision before acceptance, found as an attachment in Bill Page's mail. Bill Page's
@@ -106,7 +109,7 @@ Expanding $`\prod_{m \ne j}(x - r_m) = \sum_i (-1)^{n-1-i} e_{n-1-i}(r_m : m \ne
 each root to its multiplicity, so $`e^x - p(x) = m_X(x)\, q(x)`$ with $`q`$ entire, and
 $`m_X(X) = 0`$ (checks A1, for $`n`$ from 2 to 6, with $`E_j`$ free symbols). Every multiple-root
 formula of the paper is this Hermite polynomial (Part E), so they can all be written down for any
-degree; the paper's sentence that its FriCAS program can go beyond degree four is right (the page reached degree 6, §9a), and
+degree; the paper's sentence that its FriCAS program can go beyond degree four is right (the recorded FriCAS check goes to five roots, §9a), and
 needs no program. The paper's second route, the system (14)–(15) with
 $`g(t) = \exp(tU)\,c`$, is also right (A3–A6), as is Corollary 2.2, $`m_X(d/dt)\, g_i = 0`$ (A5).
 Oziewicz's later remark that the formulas are in Yamaleev (2005) was not checked here; the
@@ -186,8 +189,8 @@ commutative ring.
 ```
 
 with $`- R\, r_2^3`$ where the print has $`+`$ (E6.0 fails as printed, E6.0c holds). The 2014
-FriCAS page agrees with the corrected sign (§9a): the error entered when its result was rewritten
-in terms of $`R`$.
+FriCAS script computes the corrected $`g_0`$ by limits, and so does its rerun with FriCAS 1.4.0
+(§9a): the error entered when the result was rewritten in terms of $`R`$.
 
 ## 5. Hanson's decomposition, the rescaled endomorphism, Problems 6.2 and 6.3 (EE6)
 
@@ -353,28 +356,51 @@ one (H4). In Lorentz signature the case does not arise ($`a^2 \ne -\beta^2`$).
 ## 9a. The FriCAS page of 2014
 
 The page [`SandBoxExpOfEnd`](https://wiki.fricas.org/SandBoxExpOfEnd) on the FriCAS wiki (Bill
-Page, 18 revisions, 11–24 September 2014; the paper cites its former address
-`fricas-wiki.math.uni.wroc.pl`, which no longer answers) was read through a summariser on
-6 December 2026, not verbatim. Reading:
+Page, 18 revisions, 11–24 September 2014) is cited by the paper at its former address
+`fricas-wiki.math.uni.wroc.pl`, which no longer answers. Its source
+([`/src`](https://wiki.fricas.org/SandBoxExpOfEnd/src), fetched 6 December 2026) was read in full,
+and its FriCAS blocks are kept verbatim, in order, as
+[`src/sandbox_exp_of_end.input`](../src/sandbox_exp_of_end.input). It checks the paper's version of
+12 September 2014, whose numbering differs (its Exercises 4.3, 6.3, 7.1, 7.3, 7.4, 8.1–8.3 are the
+printed Problems 4.1, 6.1, 7.1, 7.2, 7.3, 8.1–8.3; its "Main Result 2.3" is (10)–(11)). What it does:
 
-- It implements the Main Result as stated: a function `choose(a, n)` for the $`n`$-element
-  sublists of a list, `f(i, j)` as the sum of products over `choose` of the roots other than
-  $`r_j`$, taken $`n - i - 1`$ at a time (the elementary symmetric $`e_{n-i-1}`$ of EE1), and a
-  coefficient function built from it. It treats degrees 1 to 4 and goes on to degree 6, where a
-  check against an earlier result returns true. So the computation did go beyond degree four.
-- It gets every multiple-root case by `limit` of the distinct-root formulas (degree 3 with
-  $`r_3 = r_2`$; degree 4 with $`r_4 = r_3`$, with $`r_3 = r_1, r_4 = r_2`$ by nested limits, and with
-  $`r_3 = r_4 = r_2`$), which is Oziewicz's method of September 2014 and EE12's confluent limit.
-- Its triple-root $`g_0`$ (its eq. 89, for $`(x - r_1)(x - r_2)^3`$) has, over the denominator
-  $`2(r_2 - r_1)^3`$, the term $`2 r_2^3 e^{r_1}`$ and in the coefficient of $`e^{r_2}`$ the term
-  $`(2 r_1^2 + 4 r_1) r_2^3`$. Both agree with the Hermite polynomial (E6.0c), not with the printed
-  (79). The page's attempt to sum the collected terms after eq. 89 stops with a FriCAS type error,
-  so the form with $`R`$ in (78)–(79) was presumably assembled by hand; that is where the sign was
-  lost (EE5). Only these two terms were compared, through the summary.
-- The parabolic cases $`(x - r)^n`$, $`n = 2, 3, 4`$, agree with (82)–(84).
+- It implements the Main Result as stated: `choose(a, n)` lists the $`n`$-element sublists,
+  `f(i, j)` sums their products over the roots other than $`r_j`$ taken $`n - i - 1`$ at a time
+  (the $`e_{n-i-1}`$ of EE1), and `groupPolyCoeff(i)` is (10). It covers degrees 1 to 4 only. (An
+  earlier reading of the page through a summariser, in this note's first version, said degree 6;
+  that was wrong.)
+- It checks Example 4.1 and Observation 4.1, the four $`g_i`$ of (57) with `htrigs`, Problem 6.1
+  and (61)–(62), each with a test that returns `true`.
+- It gets every multiple-root case by `limit` of the distinct-root formula: degree 3 with
+  $`r_3 = r_2`$, degree 4 with $`r_4 = r_3`$, with $`r_3 = r_1, r_4 = r_2`$ (nested limits) and with
+  $`r_3 = r_4 = r_2`$, and the parabolic cases. This is Oziewicz's method of September 2014 and
+  EE12's confluent limit.
 
-The page also has the 2014 numbering of the problems (Exercises 7.3, 7.4, 8.1–8.3) and a
-"Corollary 6.1" and "Definition 6.2" that became Problem 6.1 and Definition 6.1.
+**Run of 6 December 2026** (FriCAS 1.4.0, `run_fricas`, release build). The script reproduces
+to the triple-root case, where summing the collected terms of $`g_0`$ stops with the library error
+`"failed" of mode Union(...) cannot be coerced`, as on the page in 2014 (run
+`20261206-161310-sandbox-exp-of-end`). The rest, $`g_1, g_2, g_3`$ of the triple root and §8, ran
+separately (`20261206-161334-sandbox-exp-of-end-rest`). All 24 coefficients that FriCAS obtains by
+limits (degree 3 with a double root, the three degree-4 multiple-root cases, and $`(x - r)^n`$ for
+$`n = 2, 3, 4`$) equal the Hermite polynomial that SymPy computes from its conditions
+([`src/compare_fricas_exponential.py`](../src/compare_fricas_exponential.py): `CHECKS 24`,
+`FAILURES []`). The two routes share no code. In particular FriCAS's triple-root $`g_0`$ is
+
+```math
+g_0 = \frac{\big(-r_1 r_2^4 + (2r_1^2 + 4r_1) r_2^3 - (r_1^3 + 6r_1^2 + 6r_1) r_2^2 + (2r_1^3 + 6r_1^2) r_2 - 2r_1^3\big)\, e^{r_2} + 2 r_2^3\, e^{r_1}}{2 (r_2 - r_1)^3} ,
+```
+
+which is the corrected (79) and not the printed one (EE5). So the computation of 2014 was right.
+The form with $`R`$ in (78)–(79) was assembled after the script's own summation failed, and the
+sign was lost there.
+
+**Recorded check.** [`src/verify_exponential_endomorphism.input`](../src/verify_exponential_endomorphism.input)
+uses FriCAS's unit-test package and the 2014 definitions. It tests that the Main Result
+interpolates $`e^x`$ at four and at five distinct roots (EE1, so beyond degree four), the
+corrected (28) (EE3), the Hermite conditions for the corrected (79) and the limit of 2014 against
+it (EE5). Must-fail variants: a wrong root, the printed (28), and the printed (79) twice. Run
+`20261206-161534-verify_exponential_endomorphism`, FriCAS 1.4.0, 6 December 2026: 18 tests,
+`unexpected failures: 0`, `expected failures: 4`, `unexpected passes: 0`.
 
 ## 10. Open items
 
@@ -388,14 +414,16 @@ The page also has the 2014 numbering of the problems (Exercises 7.3, 7.4, 8.1–
 - **EE-SP4.** EE8 defines the group of the relations without $`\exp`$, over any commutative ring:
   $`\{p(X) : p(-X)p(X) = 1\}`$. Is this the manifold-free "group polynomial" the paper's §10 asks
   for, and is its dimension $`\lfloor n/2 \rfloor`$ over any field?
-- **EE-SP5.** The FriCAS page (§9a) was read only through a summariser. A recorded FriCAS 1.4.0
-  run of EE1 and of the triple-root case, from a script in `src/`, would make §9a a check.
+- **EE-SP5.** Done (§9a): the 2014 FriCAS script is in `src/` and was rerun, and a recorded
+  FriCAS check covers EE1, EE3 and EE5.
 
 ## 11. Checks
 
 | What | Tool | Result |
 |---|---|---|
 | §§3–9 (Parts A–H) | SymPy 1.14.0, Python 3.13 | run of 6 December 2026: `CHECKS 109`, `FAILURES []` |
+| §9a, the 2014 script | FriCAS 1.4.0 (release) and SymPy 1.14.0 | runs `20261206-161310-sandbox-exp-of-end` and `20261206-161334-sandbox-exp-of-end-rest`, 6 December 2026; comparison `CHECKS 24`, `FAILURES []` |
+| EE1, EE3, EE5 | FriCAS 1.4.0 (release), unit-test package | run `20261206-161534-verify_exponential_endomorphism`, 6 December 2026: 18 tests, unexpected failures 0, expected failures 4, unexpected passes 0 |
 | EE3, EE6, EE7, EE8, (87) | Lean 4.36.0 with Mathlib v4.36.0 | `lean_build` of commit `9f05071` on the owner's server, 6 December 2026 (build log `20261206-154325-build-oziewicz`): ok; axioms (`20261206-154349-axioms-exponential-endomorphism`) `propext`, `Quot.sound` for the polynomial identities and `propext`, `Classical.choice`, `Quot.sound` for the matrix statements |
 
 The SymPy script has eight parts, keyed to the paper's sections. Coefficients are compared with
@@ -434,7 +462,7 @@ as printed.
 - P. Lounesto, *Clifford Algebras and Spinors*, 2nd ed., Cambridge University Press 2001, §6.5 and
   §9.6. As cited by the paper; not read for this note.
 - W. S. Page, [`SandBoxExpOfEnd`](https://wiki.fricas.org/SandBoxExpOfEnd), FriCAS wiki,
-  September 2014 (formerly at `fricas-wiki.math.uni.wroc.pl`). Read through a summariser,
-  6 December 2026.
+  September 2014 (formerly at `fricas-wiki.math.uni.wroc.pl`). Source read in full and rerun,
+  6 December 2026 (§9a).
 - O. S. Ivanitskaja, *Lorentz basis and gravitational effects in Einstein's theory of gravity*,
   Minsk 1979, Chapter VI. As cited by the paper; not available.
