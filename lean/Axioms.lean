@@ -49,3 +49,8 @@ import Oziewicz
 #print axioms Souriau.kernel_bracket
 #print axioms Souriau.char_foliation_one
 #print axioms Souriau.motion_unique
+#print axioms MassCentreDynamics.deriv_pair_self
+#print axioms MassCentreDynamics.mass_const_iff
+#print axioms MassCentreDynamics.forces_sum_zero
+#print axioms MassCentreDynamics.balance_energy
+#print axioms MassCentreDynamics.mass_of_bodies

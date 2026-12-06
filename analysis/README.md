@@ -14,6 +14,47 @@ Newest first: the most recent step is at the top, and the list runs back to
 step 1 at the bottom. Each entry is repeated word for word under the note's own
 title, and `check_abstracts` keeps the two copies equal.
 
+- **8.** **[`mass_centre_dynamics.md`](mass_centre_dynamics.md)** \
+  Step 1 found that Oziewicz's mass centre $`Z`$ comes with a balance law but no
+  force law (MC-SP2), and Souriau showed that bodies which each keep their own
+  time cannot interact through a closed Lagrange form (SO4). This note takes
+  Oziewicz's remark that two bodies always define a third, the mass centre, and
+  lets the clock of $`Z`$ be the one time that all bodies share. **Definition
+  MD0**: with an interaction energy $`V`$ of the bodies' relative positions and
+  momenta, $`(Mc^2 - V)\, Z = \sum_i m_i c^2 X_i`$, so $`Z`$ is the 4-velocity
+  of the bodies' total momentum and $`M = M_0 + V/c^2`$, where $`M_0`$ is their
+  invariant mass. **Proposition MD1**: on the evolution space of the time
+  $`\tau`$ of $`Z`$, the positions $`r_i`$ and the reduced momenta $`k_i`$
+  ($`\sum_i k_i = 0`$) in its rest space, the Cartan form $`\theta = \sum_i k_i
+  \cdot dr_i - Mc^2\, d\tau`$ gives Hamilton's equations, and $`dr_i/d\tau = c^2
+  k_i/\varepsilon_i`$ is Oziewicz's split velocity of body $`i`$ relative to
+  $`Z`$; $`d\theta`$ is closed for every $`V`$, so the obstruction of SO4 does
+  not arise; and $`\theta`$ depends on relative positions only, so the common
+  translation of the bodies lies in the kernel of $`d\theta`$ and the dynamics
+  leaves the place of the centre open. This is the classical form of the
+  Bakamjian–Thomas construction in the point form, $`P = MZ`$. **Proposition
+  MD2**: Oziewicz's balance (2.1.4) then holds at every instant, with $`G =
+  -VZ`$, which is time-like, not null; (2.1.5) holds as printed, (2.1.6) lacks
+  the term $`(E_G/c^2)^2`$, and the zero of $`V`$ is physical: it is the rest
+  energy of the third body. **Proposition MD3**: a body keeps its mass exactly
+  when $`g(p_i, f_i) = 0`$ for its force $`f_i = dp_i/d\tau`$; translation
+  invariance of $`V`$ gives Newton's third law in the rest space of $`Z`$, and
+  the time parts of the forces sum to $`-(dV/d\tau)\, Z/c^2`$. **Proposition
+  MD4**: for two bodies with $`V = \kappa r^2/2`$, circular orbits have
+  $`\omega^2 = \kappa/\mu_{\mathrm{dyn}}`$ with $`\mu_{\mathrm{dyn}} =
+  \varepsilon_1 \varepsilon_2/(c^2(\varepsilon_1 + \varepsilon_2))`$; Oziewicz's
+  $`\gamma`$-dependent reduced mass (2.2.9) is not this inertia (for equal
+  masses it is $`(1 + 2\beta^2)/(1 + \beta^2)`$ times it, $`\beta = |k|/mc`$),
+  and his (2.2.10) holds with $`\sum_i \varepsilon_i`$ in place of $`E_{ZZ}`$;
+  the orbits are ellipses that precess by $`2\pi \lambda \mu^2 \omega \ell`$ per
+  period to first order, $`\lambda = (m_1^{-3} + m_2^{-3})/8c^2`$, which a
+  numerical integration confirms. **Proposition MD5**: the bodies' own energy
+  centroid moves; conservation then places the interaction energy only up to a
+  constant vector; and placing the bodies by energy instead makes a body's
+  velocity differ in direction from its momentum, the pair $`(u, P)`$ that
+  Oziewicz started from. Checked exactly with SymPy; MD2 and MD3 proved in Lean
+  (built locally); the orbits are numerical. No new prediction: this is standard
+  relativistic Hamiltonian dynamics written in Oziewicz's terms.
 - **7.** **[`heat_and_helicity.md`](heat_and_helicity.md)** \
   Step 6 left four open items on the grammar of a body (GB-SP1, GB-SP3 to
   GB-SP5); this note takes them up. **Lemma HH1**: in a representation by a
