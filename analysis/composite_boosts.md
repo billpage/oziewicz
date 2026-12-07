@@ -343,7 +343,11 @@ ring. Run in scratch on the owner's server, 7 December 2026 (runs `boost-polynom
 
 ### 11.1 Build record
 
-To be filled in from `lean_build` of the pushed branch.
+`lean_build` of commit `474ea57` (branch `claude/boost-polynomial-step9`) on the owner's server,
+7 December 2026, Lean 4.36.0 with Mathlib v4.36.0 (build log `20261207-104414-build-oziewicz`):
+ok, `Oziewicz.BoostPolynomial` built in 21 s. Axioms (run `20261207-104455-axioms-boost-polynomial`,
+project `oziewicz`): `propext` for `rotor_product`; `propext`, `Quot.sound` for `gen_self` and
+`par_mid_swap`; `propext`, `Classical.choice`, `Quot.sound` for the other ten.
 
 ---
 
