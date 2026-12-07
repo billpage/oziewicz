@@ -149,6 +149,8 @@ defined in the [glossary](../GLOSSARY.md).
 | [Prop CB3](composite_boosts.md#5-the-invariants-of-the-composite) | 5 | `cosh a = S^2/(2(1+g_XY)(1+g_YZ)) - 1`; charpoly `(x-1)^2(x^2 - 2x cosh a + 1)`; generator `∝ X∧Y + Y∧Z + X∧Z`; `cosh(a/2) = cosh(r_XZ/2) cos(theta/2)`, `a <= r_XZ` | SymPy exact; numerical |
 | [Prop CB4](composite_boosts.md#6-what-an-observer-sees) | 6 | `C = L_{CW,U} L_{UW}`, `U = P_m W`; `cosh(a/2) = cosh(r_W/2) cos(theta_W/2)`; `cosh r_W = cosh a + abs(w_perp)^2 (cosh a - 1)`; `theta_W` from 0 on the axis towards `pi` | SymPy exact; numerical |
 | [Prop CB5](composite_boosts.md#7-in-the-spacetime-algebra) | 7 | `(1 + ZY)(1 + YX) = (Y + Z)(X + Y)` when `Y^2 = 1`; the rotor of `C` is a product of two vectors with scalar part `S` | Lean (`rotor_product`) |
+| [Prop CB6](composite_boosts.md#8-three-boosts-and-more) | 8 | Three boosts: rotor `(X3+X4) X3 (X2+X3)(X1+X2)`, scalar part `S4`, grade 4 `X4^X3^X2^X1`; a screw iff the bodies are independent, `cosh(a/2)cos(b/2) = abs(S4)/sqrt(8P)`, `sinh(a/2)sin(b/2) = sqrt(-det G4)/sqrt(8P)`; every observer sees at least `b`; four boosts: the midpoints | Lean (rotor identities); SymPy exact; observer inequalities numerical |
+| [Prop CB7](composite_boosts.md#9-unequal-masses) | 9 | Unequal masses: no Lorentz map exchanges `p_X`, `p_Y`; `P_Z k_X = k_Y`, `P_Z p_X = p_Y + (eps_X - eps_Y) Z`; `L_YX = L_YZ L_ZX = P_(Y+Z) P_(Z+X)`; `m_X sinh r_XZ = m_Y sinh r_ZY` | SymPy exact |
 
 ## Open items
 
@@ -198,6 +200,7 @@ defined in the [glossary](../GLOSSARY.md).
 | [MD-SP3](mass_centre_dynamics.md#10-open-items) | Quantization with `M` as operator and the clock of `Z` as time; relation to Horwitz-Piron | open |
 | [MD-SP4](mass_centre_dynamics.md#10-open-items) | MD1 without a metric, with MF7's unit surface and SO5's Legendre map | open |
 | [MD-SP5](mass_centre_dynamics.md#10-open-items) | Radiation: a law taking `V` to null `G`, and the decrease of `M` | open |
-| [CB-SP1](composite_boosts.md#10-open-items) | Three or more boosts: four half-turns, loxodromic in general; when a pure boost, and its invariant angle | open |
-| [CB-SP2](composite_boosts.md#10-open-items) | Unequal masses: a factorization through the mass centre of MC3 | open |
-| [CB-SP3](composite_boosts.md#10-open-items) | Literature: Ungar's gyromidpoints, van Wyk 1984, Ben-Menahem 1985, O'Donnell-Visser 2011, arXiv:1307.2567 not read; textbook reference for the half-turn and midline statements | open |
+| [CB-SP1](composite_boosts.md#12-open-items) | Three boosts: when a pure boost, and the invariant angle | answered by CB6: pure iff the four bodies are dependent; screw invariants from `S4`, `det G4`, `P` |
+| [CB-SP2](composite_boosts.md#12-open-items) | Unequal masses: a factorization through the mass centre of MC3 | answered by CB7: factors through the centre; masses do not enter the boosts; nothing new for step 8 |
+| [CB-SP3](composite_boosts.md#12-open-items) | Literature | answered in part: Tuynman 2013, O'Donnell-Visser 2011 read (via summary); van Wyk 1984/1991/1999, Ben-Menahem 1985, Baylis-Jones 1988 paywalled, not read; Ungar not read; textbook reference wanted |
+| [CB-SP4](composite_boosts.md#12-open-items) | Five or more boosts: a criterion in the bodies for no rotation of its own | open |

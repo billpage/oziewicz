@@ -43,12 +43,23 @@ title, and `check_abstracts` keeps the two copies equal.
   with an observer, not to the composite. On step 2's example $`\cosh a =
   5227/3848`$ against $`\gamma_{SC} = 37/24`$. **Proposition CB5**: in the
   spacetime algebra $`(1 + ZY)(1 + YX) = (Y + Z)(X + Y)`$, so the rotor of $`C`$
-  is a product of two vectors, with scalar part $`S`$. CB1, CB2, the exchange
-  and CB5's identity are proved in Lean over any commutative ring; the rest is
-  checked exactly with SymPy and numerically. The mathematics is classical
-  hyperbolic geometry (two half-turns make a translation); the physical
-  statement that two boosts always compose to a pure boost for the observers on
-  one axis was not found in a short search. No new prediction.
+  is a product of two vectors, with scalar part $`S`$. **Proposition CB6**:
+  three boosts $`X_1 \to X_2 \to X_3 \to X_4`$ have the rotor $`(X_3 + X_4) X_3
+  (X_2 + X_3)(X_1 + X_2)`$, whose grade-4 part is $`X_4 \wedge X_3 \wedge X_2
+  \wedge X_1`$; so the composite is a screw, a boost with a rotation $`\beta`$
+  of its own, exactly when the four bodies are linearly independent, with
+  $`\cosh(a/2)\cos(\beta/2)`$ and $`\sinh(a/2)\sin(\beta/2)`$ given by the Gram
+  determinant and the gamma factors, and every observer sees a Wigner rotation
+  of at least $`\beta`$; four coplanar bodies can even give a pure rotation.
+  **Proposition CB7**: masses do not enter the boosts; for unequal masses the
+  boost still factors through the mass centre, $`L_{YX} = L_{YZ} L_{ZX}`$, and
+  the centre's space inversion exchanges the reduced momenta, not the momenta,
+  which no Lorentz transformation can exchange. CB1, CB2, the exchange and the
+  rotor identities of CB5 and CB6 are proved in Lean; the rest is checked
+  exactly with SymPy and numerically. The mathematics is classical hyperbolic
+  geometry (two half-turns make a translation); Tuynman (2013) writes the area
+  through the midpoints, and the observer dependence and CB6 (3) were not found
+  stated in the papers read. No new prediction.
 - **8.** **[`mass_centre_dynamics.md`](mass_centre_dynamics.md)** \
   Step 1 found that Oziewicz's mass centre $`Z`$ comes with a balance law but no
   force law (MC-SP2), and Souriau showed that bodies which each keep their own

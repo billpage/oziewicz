@@ -21,6 +21,11 @@ Parts
      and the displacement cosh r_W = cosh a + |w_perp|^2 (cosh a - 1), exact for rational
      observers, and no rotation on the axis
   F  numerical (NumPy): 2000 random triples, speeds up to 0.95; 2000 random observers
+  G  CB6, exact: three boosts X1 -> X2 -> X3 -> X4; trace and second coefficient of the
+     characteristic polynomial from S4, det G4 and the gammas of the path; four cases
+  H  CB6, numerical: 2000 random paths with a random observer each: eigenvalues, the observer's
+     pair (r_W, th_W) and the axis term |n.k|, r_W >= a, th_W >= beta
+  I  CB7, exact: unequal masses
 
 Run:  PYTHONPATH=src python3 -u src/verify_composite_boosts.py      (about a minute)
 """
@@ -162,6 +167,10 @@ for name, (A_, B_, C_) in triangles.items():
     H = boost(C_, A_) * Cmp
     check(f"D8 {name}: C = L_CA H_A with H_A the Wigner rotation of OI3, cos th from tr H",
           H * A_ == A_ and sp.simplify((H.trace() - 2) / 2 - costh) == 0)
+    mids = [mu, mu2, (C_ + A_) / sp.sqrt(-ip(C_ + A_, C_ + A_))]
+    Gmid = sp.Matrix(3, 3, lambda i, j: -ip(mids[i], mids[j]))
+    check(f"D11 {name}: sin^2(th/2) = det of the unit midpoints' gamma matrix (Tuynman 2013, eq. (0))",
+          sp.simplify(Gmid.det() - (1 - costh) / 2) == 0)
     if name == "TV7 S,B,C":
         print(f"        TV7: cosh a = {cosha} = {float(cosha):.9f}, gamma_SC = {gCA}, cos th = {costh}")
         check("D9 TV7: cos th = 25109/29341 (OI3, TV7)", costh == R(25109, 29341))
@@ -239,6 +248,107 @@ print(f"        worst errors: eigenvalues {worst[0]:.1e}, trade-off {worst[1]:.1
 check("F1 2000 random triples: eigenvalues 1, 1, e^a, e^-a (real, no rotation), cosh a >= 1", worst[0] < 1e-6 and nonneg)
 check("F2 2000 random observers: (1+cosh a) = (1+cosh r_W)(1+cos th_W)/2 and cosh r_W >= cosh a",
       worst[1] < 1e-9 and worst[2] < 1e-12 and worst[3] < 1e-9)
+
+# ------------------------------------------------------------------------------------------ G
+print("G. CB6: three boosts")
+
+
+def cb6_invariants(Xs):
+    Gm = sp.Matrix(4, 4, lambda i, j: -ip(Xs[i], Xs[j]))
+    S4 = (1 + sum(Gm[i, j] for i in range(4) for j in range(i + 1, 4))
+          + Gm[0, 1] * Gm[2, 3] - Gm[0, 2] * Gm[1, 3] + Gm[0, 3] * Gm[1, 2])
+    Pp = (1 + Gm[0, 1]) * (1 + Gm[1, 2]) * (1 + Gm[2, 3])
+    return S4, Gm.det(), Pp
+
+
+paths = {
+    "general 3+1": [body(R(3, 5), 0), body(0, R(4, 5)), body(R(-3, 13), R(-4, 13)), body(R(2, 7), R(-2, 7), R(4, 7))],
+    "general 3+1 (2)": [body(0, 0), body(R(4, 7), R(4, 7), R(1, 7)), body(R(-2, 5), R(2, 5), R(1, 5)), body(0, 0, R(3, 5))],
+    "coplanar": [body(R(3, 5), 0), body(0, R(4, 5)), body(R(-3, 13), R(-4, 13)), body(R(5, 13), 0)],
+    "closed (OI3)": [body(R(3, 5), 0), body(0, R(4, 5)), body(R(-3, 13), R(-4, 13)), body(R(3, 5), 0)],
+}
+for name, Xs in paths.items():
+    T = boost(Xs[2], Xs[3]) * boost(Xs[1], Xs[2]) * boost(Xs[0], Xs[1])
+    S4v, dG, Pp = cb6_invariants(Xs)
+    cp = sp.Poly(T.charpoly(x).as_expr(), x).all_coeffs()
+    check(f"G1 {name}: tr T = (S4^2 - det G4)/(2P) and e2 = (S4^2 + det G4)/P - 2, det G4 = {dG}",
+          sp.simplify(T.trace() - (S4v**2 - dG) / (2 * Pp)) == 0 and sp.simplify(cp[2] - ((S4v**2 + dG) / Pp - 2)) == 0
+          and cp[1] == cp[3] and cp[0] == cp[4] == 1)
+    if dG == 0:
+        c = sp.simplify(S4v**2 / (4 * Pp) - 1)
+        check(f"G2 {name}: dependent bodies: chi_T = (x - 1)^2 (x^2 - 2cx + 1), c = S4^2/(4P) - 1 = {c}"
+              f" ({'pure rotation' if c < 1 else 'pure boost'})",
+              sp.expand(T.charpoly(x).as_expr() - (x - 1)**2 * (x**2 - 2 * c * x + 1)) == 0)
+        if c < 1:
+            ns = (T - sp.eye(4)).nullspace()
+            W0 = [w for w in ns if ip(w, w) != 0 and ip(w, w) < 0] or [ns[0] + ns[1], ns[0] - ns[1]]
+            tl = [w for w in W0 if ip(w, w) < 0]
+            check(f"G3 {name}: a pure rotation: T fixes a time-like vector (an observer who sees no boost)",
+                  len(tl) > 0 and S(T * tl[0] - tl[0]) == sp.zeros(4, 1))
+    else:
+        disc = sp.Poly(T.charpoly(x).as_expr(), x)
+        check(f"G2 {name}: independent bodies: no eigenvalue 1 (no fixed observer, no fixed plane)",
+              disc.eval(1) != 0)
+
+# ------------------------------------------------------------------------------------------ H
+print("H. CB6 numerical: three boosts and an observer")
+worst = [0.0] * 5
+for _ in range(2000):
+    Xs = [nbody(rv()) for _ in range(4)]
+    T = nboost(Xs[2], Xs[3]) @ nboost(Xs[1], Xs[2]) @ nboost(Xs[0], Xs[1])
+    Gm = np.array([[-p @ G @ q for q in Xs] for p in Xs])
+    S4v = (1 + sum(Gm[i, j] for i in range(4) for j in range(i + 1, 4))
+           + Gm[0, 1] * Gm[2, 3] - Gm[0, 2] * Gm[1, 3] + Gm[0, 3] * Gm[1, 2])
+    Pp = (1 + Gm[0, 1]) * (1 + Gm[1, 2]) * (1 + Gm[2, 3])
+    c0, c4 = abs(S4v) / np.sqrt(8 * Pp), np.sqrt(max(0.0, -np.linalg.det(Gm))) / np.sqrt(8 * Pp)
+    psi = 2 * np.arccosh(complex(c0, c4))
+    a, beta = abs(psi.real), abs(psi.imag)
+    ev = np.linalg.eigvals(T)
+    expect = np.sort(np.concatenate([[np.exp(a), np.exp(-a)], [np.exp(1j * beta), np.exp(-1j * beta)]]))
+    worst[0] = max(worst[0], np.max(np.abs(np.sort(ev) - expect)) / np.exp(a))
+    W = nbody(rv())
+    TW = T @ W
+    HW = nboost(TW, W) @ T
+    rW = np.arccosh(max(-W @ G @ TW, 1.0))
+    thW = np.arccos(np.clip((np.trace(HW) - 2) / 2, -1, 1))
+    Lw = nboost(W, np.array([1.0, 0, 0, 0]))
+    Hr = (Lw @ HW @ np.linalg.inv(Lw))[1:, 1:]
+    k = np.array([Hr[2, 1] - Hr[1, 2], Hr[0, 2] - Hr[2, 0], Hr[1, 0] - Hr[0, 1]])
+    k = k / np.linalg.norm(k)
+    n = (Lw @ TW)[1:]
+    n = n / np.linalg.norm(n)
+    worst[1] = max(worst[1], abs(np.cosh(rW / 2) * np.cos(thW / 2) - c0))
+    worst[2] = max(worst[2], abs(np.sinh(rW / 2) * np.sin(thW / 2) * abs(n @ k) - c4))
+    worst[3] = max(worst[3], a - rW)
+    worst[4] = max(worst[4], beta - thW)
+print(f"        worst: eigenvalues {worst[0]:.1e}, scalar part {worst[1]:.1e}, pseudoscalar part {worst[2]:.1e}, "
+      f"a - r_W {worst[3]:.1e}, beta - th_W {worst[4]:.1e}")
+check("H1 2000 random paths: eigenvalues e^(+-a), e^(+-i beta) from cosh(psi/2) = (|S4| + i sqrt(-det G4))/sqrt(8P)",
+      worst[0] < 1e-8)
+check("H2 every observer: cosh(r_W/2) cos(th_W/2) = |c0|, sinh(r_W/2) sin(th_W/2) |n.k| = c4",
+      worst[1] < 1e-9 and worst[2] < 1e-9)
+check("H3 every observer: r_W >= a and th_W >= beta", worst[3] < 1e-9 and worst[4] < 1e-9)
+
+# ------------------------------------------------------------------------------------------ I
+print("I. CB7: unequal masses")
+for (mX, mY), (X, Y) in [((R(2), R(7)), (body(R(3, 5), 0), body(0, R(4, 5)))),
+                         ((R(1), R(3)), (body(R(4, 7), R(4, 7), R(1, 7)), body(R(2, 7), R(-2, 7), R(-4, 7))))]:
+    P = mX * X + mY * Y
+    Zc = P / sp.sqrt(-ip(P, P))
+    gXZ, gYZ, gXY = -ip(X, Zc), -ip(Y, Zc), -ip(X, Y)
+    kX, kY = mX * (X - gXZ * Zc), mY * (Y - gYZ * Zc)
+    eX, eY = mX * gXZ, mY * gYZ
+    tag = f"masses {mX}, {mY}"
+    check(f"I1 {tag}: P_Z exchanges the reduced momenta, P_Z k_X = k_Y", S(par(Zc) * kX - kY) == sp.zeros(4, 1))
+    check(f"I2 {tag}: P_Z p_X = p_Y + (eps_X - eps_Y) Z, and no Lorentz map exchanges p_X, p_Y "
+          f"(g(p_X,p_X) = {ip(mX * X, mX * X)} != {ip(mY * Y, mY * Y)})",
+          S(par(Zc) * (mX * X) - mY * Y - (eX - eY) * Zc) == sp.zeros(4, 1) and ip(mX * X, mX * X) != ip(mY * Y, mY * Y))
+    check(f"I3 {tag}: L_YX = L_YZ L_ZX = P_(Z+Y) P_(X+Z)",
+          S(boost(X, Y) - boost(Zc, Y) * boost(X, Zc)) == Z0 and S(boost(X, Y) - par(Zc + Y) * par(X + Zc)) == Z0)
+    rr = sp.sqrt(gXY**2 - 1)
+    check(f"I4 {tag}: m_X sinh r_XZ = m_Y sinh r_ZY and tanh r_XZ = m_Y sinh r/(m_X + m_Y cosh r)",
+          sp.simplify(mX * sp.sqrt(gXZ**2 - 1) - mY * sp.sqrt(gYZ**2 - 1)) == 0
+          and sp.simplify(sp.sqrt(gXZ**2 - 1) / gXZ - mY * rr / (mX + mY * gXY)) == 0)
 
 print("sympy", sp.__version__, "numpy", np.__version__)
 print("CHECKS", COUNT)

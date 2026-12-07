@@ -87,3 +87,5 @@ import Oziewicz
 #print axioms BoostPolynomial.boost_eq_mid_par
 #print axioms BoostPolynomial.composite_eq_par_par
 #print axioms BoostPolynomial.rotor_product
+#print axioms BoostPolynomial.rotor_product3
+#print axioms BoostPolynomial.rotor_product4

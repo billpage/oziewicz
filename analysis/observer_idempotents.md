@@ -189,7 +189,7 @@ $`c^2(\gamma^2 - 1) + 2c - 1 = 0`$, which $`c = 1/(1 + \gamma)`$ satisfies. ∎ 
 commutative ring with a symmetric bilinear form, $`X, Y`$ with $`g(X, X) = g(Y, Y) = -1`$ and any
 scalar $`c`$ with $`c(1 + \gamma) = 1`$ in place of $`1/(1 + \gamma)`$; and with SymPy for symbolic
 bodies in 3+1 ([`src/verify_composite_boosts.py`](../src/verify_composite_boosts.py), Part A).
-The Lean build is recorded in [`composite_boosts.md`](composite_boosts.md) §11.1 (commit `474ea57`,
+The Lean build is recorded in [`composite_boosts.md`](composite_boosts.md) §13.1 (commit `474ea57`,
 7 December 2026).
 
 ---

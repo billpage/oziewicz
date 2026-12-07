@@ -476,7 +476,7 @@ Added 7 December 2026. The paper's Observation 4.1 and EE6 apply to the boosts o
 | §§3–9 (Parts A–H) | SymPy 1.14.0, Python 3.13 | run of 6 December 2026: `CHECKS 109`, `FAILURES []` |
 | §9a, the 2014 script | FriCAS 1.4.0 (release) and SymPy 1.14.0 | runs `20261206-161310-sandbox-exp-of-end` and `20261206-161334-sandbox-exp-of-end-rest`, 6 December 2026; comparison `CHECKS 24`, `FAILURES []` |
 | EE1, EE3, EE5 | FriCAS 1.4.0 (release), unit-test package | run `20261206-161534-verify_exponential_endomorphism`, 6 December 2026: 18 tests, unexpected failures 0, expected failures 4, unexpected passes 0 |
-| §9b (OI6, CB1, CB2, CB5) | Lean 4.36.0 with Mathlib v4.36.0 | `lean_build` of commit `474ea57`, 7 December 2026 (`20261207-104414-build-oziewicz`): ok; axioms at most `propext`, `Classical.choice`, `Quot.sound` (`20261207-104455-axioms-boost-polynomial`); see [`composite_boosts.md`](../analysis/composite_boosts.md) §11.1 |
+| §9b (OI6, CB1, CB2, CB5) | Lean 4.36.0 with Mathlib v4.36.0 | `lean_build` of commit `474ea57`, 7 December 2026 (`20261207-104414-build-oziewicz`): ok; axioms at most `propext`, `Classical.choice`, `Quot.sound` (`20261207-104455-axioms-boost-polynomial`); see [`composite_boosts.md`](../analysis/composite_boosts.md) §13.1 |
 | EE3, EE6, EE7, EE8, (87) | Lean 4.36.0 with Mathlib v4.36.0 | `lean_build` of commit `9f05071` on the owner's server, 6 December 2026 (build log `20261206-154325-build-oziewicz`): ok; axioms (`20261206-154349-axioms-exponential-endomorphism`) `propext`, `Quot.sound` for the polynomial identities and `propext`, `Classical.choice`, `Quot.sound` for the matrix statements |
 
 The SymPy script has eight parts, keyed to the paper's sections. Coefficients are compared with

@@ -264,6 +264,8 @@ Theorem TV6; as a product of observer idempotents,
 [`observer_idempotents.md`](analysis/observer_idempotents.md#5-three-bodies-the-loop-is-the-wigner-rotation)
 Theorem OI3. The angle depends on the observer: for the composite of two boosts it is
 zero for observers on the composite's axis and tends to `pi` far from it,
-[`composite_boosts.md`](analysis/composite_boosts.md#6-what-an-observer-sees) Proposition CB4.
+[`composite_boosts.md`](analysis/composite_boosts.md#6-what-an-observer-sees) Proposition CB4. Three boosts among four linearly independent bodies
+compose to a screw, and then every observer sees at least its angle `beta`,
+[`composite_boosts.md`](analysis/composite_boosts.md#8-three-boosts-and-more) Proposition CB6.
 **Not to confuse with** a failure of associativity of the groupoid, which
 is automatic and carries no orientation.

@@ -20,7 +20,8 @@
   * `composite_eq_par_par`: `L_ZY L_YX = P_{Y+Z} P_{X+Y}` (CB2).
   * `rotor_product`: in any ring, if `Y * Y = 1` then `(1 + ZY)(1 + YX) = (Y + Z)(X + Y)`; in the
     spacetime algebra `Cl(V, -g)` this makes the rotor of the composite a product of two
-    vectors (CB5).
+    vectors (CB5); `rotor_product3`, `rotor_product4`: three and four boosts, whose rotors are
+    `(X₃ + X₄) X₃ (X₂ + X₃)(X₁ + X₂)` and `(X₄ + X₅)(X₃ + X₄)(X₂ + X₃)(X₁ + X₂)` (CB6).
 
   Copyright (C) 2026 Bill Page. AGPL-3.0-or-later.
 -/
@@ -136,5 +137,26 @@ theorem rotor_product {A : Type*} [Ring A] (X Y Z : A) (hY : Y * Y = 1) :
   calc (1 + Z * Y) * (1 + Y * X) = 1 + Y * X + Z * Y + Z * Y * (Y * X) := by noncomm_ring
     _ = Y * X + Y * Y + Z * X + Z * Y := by rw [h, hY]; abel
     _ = (Y + Z) * (X + Y) := by noncomm_ring
+
+/-- **CB6.** Three boosts: if `X₂² = X₃² = 1` then
+`(1 + X₄X₃)(1 + X₃X₂)(1 + X₂X₁) = (X₃ + X₄) X₃ (X₂ + X₃)(X₁ + X₂)`, a product of four vectors. -/
+theorem rotor_product3 {A : Type*} [Ring A] (X₁ X₂ X₃ X₄ : A) (h₂ : X₂ * X₂ = 1)
+    (h₃ : X₃ * X₃ = 1) :
+    (1 + X₄ * X₃) * (1 + X₃ * X₂) * (1 + X₂ * X₁) = (X₃ + X₄) * X₃ * (X₂ + X₃) * (X₁ + X₂) := by
+  have e : 1 + X₄ * X₃ = (X₃ + X₄) * X₃ := by rw [add_mul, h₃]
+  rw [mul_assoc, rotor_product X₁ X₂ X₃ h₂, e]
+  simp only [mul_assoc]
+
+/-- **CB6.** Four boosts: if `X₂² = X₄² = 1` the rotor is the product of the four midpoints. -/
+theorem rotor_product4 {A : Type*} [Ring A] (X₁ X₂ X₃ X₄ X₅ : A) (h₂ : X₂ * X₂ = 1)
+    (h₄ : X₄ * X₄ = 1) :
+    (1 + X₅ * X₄) * (1 + X₄ * X₃) * (1 + X₃ * X₂) * (1 + X₂ * X₁) =
+      (X₄ + X₅) * (X₃ + X₄) * (X₂ + X₃) * (X₁ + X₂) := by
+  calc (1 + X₅ * X₄) * (1 + X₄ * X₃) * (1 + X₃ * X₂) * (1 + X₂ * X₁)
+        = ((1 + X₅ * X₄) * (1 + X₄ * X₃)) * ((1 + X₃ * X₂) * (1 + X₂ * X₁)) := by
+          simp only [mul_assoc]
+    _ = ((X₄ + X₅) * (X₃ + X₄)) * ((X₂ + X₃) * (X₁ + X₂)) := by
+          rw [rotor_product X₁ X₂ X₃ h₂, rotor_product X₃ X₄ X₅ h₄]
+    _ = (X₄ + X₅) * (X₃ + X₄) * (X₂ + X₃) * (X₁ + X₂) := by simp only [mul_assoc]
 
 end BoostPolynomial
