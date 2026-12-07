@@ -467,7 +467,9 @@ ok, `Oziewicz.BoostPolynomial` built in 21 s. Axioms (run `20261207-104455-axiom
 project `oziewicz`): `propext` for `rotor_product`; `propext`, `Quot.sound` for `gen_self` and
 `par_mid_swap`; `propext`, `Classical.choice`, `Quot.sound` for the other ten.
 
-BUILD2
+Second build, after CB6: `lean_build` of commit `53f8353`, 7 December 2026 (build log
+`20261207-111820-build-oziewicz`): ok. Axioms (run `20261207-111843-axioms-boost-polynomial-2`):
+`propext` for `rotor_product`, `rotor_product3`, `rotor_product4`; as above for the others.
 
 ---
 
