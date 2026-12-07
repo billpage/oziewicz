@@ -287,7 +287,7 @@ ring. The vector form is CB2.
 $`G_4 = [\gamma_{ij}]`$ with $`\gamma_{ii} = 1`$, $`P = (1 + \gamma_{12})(1 + \gamma_{23})(1 + \gamma_{34})`$ and
 
 ```math
-S_4=1+\sum_{i \lt j}\gamma_{ij}+\gamma_{12}\gamma_{34}-\gamma_{13}\gamma_{24}+\gamma_{14}\gamma_{23} .
+S_4=1+\sum_{i < j}\gamma_{ij}+\gamma_{12}\gamma_{34}-\gamma_{13}\gamma_{24}+\gamma_{14}\gamma_{23} .
 ```
 
 1. In $`\mathrm{Cl}(V, -g)`$ the rotor of $`T`$ is $`R = (1 + X_4X_3)(1 + X_3X_2)(1 + X_2X_1) = (X_3 + X_4)\, X_3\, (X_2 + X_3)(X_1 + X_2)`$, with $`R\tilde R = 8P`$, scalar part $`\langle R\rangle_0 = S_4`$ and grade-4 part $`\langle R\rangle_4 = X_4 \wedge X_3 \wedge X_2 \wedge X_1`$, whose square $`\langle R\rangle_4 \langle R\rangle_4^{\sim} = \det G_4 \le 0`$.
