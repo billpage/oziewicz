@@ -75,3 +75,15 @@ import Oziewicz
 #print axioms ExponentialEndomorphism.isometry_iff
 #print axioms ExponentialEndomorphism.two_mul_trace_odd
 #print axioms ExponentialEndomorphism.trace_odd
+#print axioms BoostPolynomial.gen_self
+#print axioms BoostPolynomial.gen_cube
+#print axioms BoostPolynomial.gen_antisymm
+#print axioms BoostPolynomial.boost_X
+#print axioms BoostPolynomial.boost_Y
+#print axioms BoostPolynomial.boost_isometry
+#print axioms BoostPolynomial.par_par
+#print axioms BoostPolynomial.par_mid_swap
+#print axioms BoostPolynomial.boost_eq_par_mid
+#print axioms BoostPolynomial.boost_eq_mid_par
+#print axioms BoostPolynomial.composite_eq_par_par
+#print axioms BoostPolynomial.rotor_product

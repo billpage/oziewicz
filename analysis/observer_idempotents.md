@@ -1,12 +1,13 @@
 # Observers as idempotents of the spacetime algebra: the orientation groupoid and the Wigner rotation
 
-> Oziewicz (2007, §4) makes every body an idempotent of an associative algebra, and step 1 realised it as the rank-one projector $`X \otimes \mathrm{clock}_X`$ (MC6). This note represents the same bodies in the spacetime algebra $`A = \mathrm{Cl}(V, -g) \cong M_2(\mathbb H)`$, where a body squares to 1, and asks what products of the idempotents $`e_X = (1 + X)/2`$ contain. **Lemma OI1**: $`e_X Y e_X = \gamma_{XY} e_X`$, and the corner $`e_X A e_X`$ is a quaternion algebra, the spin of the rest space of $`X`$. **Proposition OI2**: $`e_Y e_X = \cosh(r/2)\, L_{YX} e_X`$, with $`L_{YX}`$ the boost of MC1 and $`r`$ the rapidity. **Theorem OI3**: round a triangle, $`e_X e_Z e_Y e_X = \tfrac18 (1 + XZ)(1 + ZY)(1 + YX)\, e_X`$, which is the product of the three $`\cosh(r/2)`$ times $`H e_X`$, with $`H`$ the Thomas-Wigner rotation of the boost loop, and $`\tan(\theta/2) = \sqrt{\det G}/(1 + \gamma_{XY} + \gamma_{YZ} + \gamma_{ZX})`$ with $`\det G`$ the polynomial of TV8. On step 2's example it gives TV7's $`\cos\theta = 25109/29341`$ exactly. The product $`(1 + XZ)(1 + ZY)(1 + YX)`$, its scalar part and the angle formula are Urbantke's (1990; Chruściel and Urbantke 2025), the formula is Macfarlane's (1962) and the hyperbolic Heron formula, and the equality of angle and area is Aravind's (1997); what is new, as far as the search found, is that the loop product of observer idempotents assembles Urbantke's product without square roots, for triangles and, path-ordered, for any polygon. In the notation of Baylis and Sobczyk (2004), OI2 is the idempotent form of their $`L^2 = u_B u_A`$, and OI3 is their polar decomposition $`L = BR`$ relative to the observer, with the Wigner rotation as the unitary factor. **Proposition OI4**: the corners $`e_Y A e_X`$ are 4-dimensional, and their unit elements form the gauge groupoid with isotropy $`\mathrm{Spin}(3)`$, the orientation groupoid asked for in TV-SP1, which is answered in part. The boost is a covariant section that fails to compose by exactly $`H`$, as TV6 requires. **Proposition OI5**: rank-one projectors of $`\mathrm{End}(V)`$ have 1-dimensional corners, which is what Oziewicz's postulate (8) demands, and real loops, so the algebra of MC6 carries only the pair groupoid, and $`\mathrm{Cl}(V, g)`$ has no idempotent of this kind. The representation decides whether the algebra of observers sees the rotation. Checked exactly with SymPy; the triangle also numerically. No new prediction.
+> Oziewicz (2007, §4) makes every body an idempotent of an associative algebra, and step 1 realised it as the rank-one projector $`X \otimes \mathrm{clock}_X`$ (MC6). This note represents the same bodies in the spacetime algebra $`A = \mathrm{Cl}(V, -g) \cong M_2(\mathbb H)`$, where a body squares to 1, and asks what products of the idempotents $`e_X = (1 + X)/2`$ contain. **Lemma OI1**: $`e_X Y e_X = \gamma_{XY} e_X`$, and the corner $`e_X A e_X`$ is a quaternion algebra, the spin of the rest space of $`X`$. **Proposition OI2**: $`e_Y e_X = \cosh(r/2)\, L_{YX} e_X`$, with $`L_{YX}`$ the boost of MC1 and $`r`$ the rapidity. **Theorem OI3**: round a triangle, $`e_X e_Z e_Y e_X = \tfrac18 (1 + XZ)(1 + ZY)(1 + YX)\, e_X`$, which is the product of the three $`\cosh(r/2)`$ times $`H e_X`$, with $`H`$ the Thomas-Wigner rotation of the boost loop, and $`\tan(\theta/2) = \sqrt{\det G}/(1 + \gamma_{XY} + \gamma_{YZ} + \gamma_{ZX})`$ with $`\det G`$ the polynomial of TV8. On step 2's example it gives TV7's $`\cos\theta = 25109/29341`$ exactly. The product $`(1 + XZ)(1 + ZY)(1 + YX)`$, its scalar part and the angle formula are Urbantke's (1990; Chruściel and Urbantke 2025), the formula is Macfarlane's (1962) and the hyperbolic Heron formula, and the equality of angle and area is Aravind's (1997); what is new, as far as the search found, is that the loop product of observer idempotents assembles Urbantke's product without square roots, for triangles and, path-ordered, for any polygon. In the notation of Baylis and Sobczyk (2004), OI2 is the idempotent form of their $`L^2 = u_B u_A`$, and OI3 is their polar decomposition $`L = BR`$ relative to the observer, with the Wigner rotation as the unitary factor. **Proposition OI4**: the corners $`e_Y A e_X`$ are 4-dimensional, and their unit elements form the gauge groupoid with isotropy $`\mathrm{Spin}(3)`$, the orientation groupoid asked for in TV-SP1, which is answered in part. The boost is a covariant section that fails to compose by exactly $`H`$, as TV6 requires. **Proposition OI5**: rank-one projectors of $`\mathrm{End}(V)`$ have 1-dimensional corners, which is what Oziewicz's postulate (8) demands, and real loops, so the algebra of MC6 carries only the pair groupoid, and $`\mathrm{Cl}(V, g)`$ has no idempotent of this kind. The representation decides whether the algebra of observers sees the rotation. **Proposition OI6**: on vectors the boost $`L_{YX}`$ is the polynomial $`\mathrm{id} + \bar X + \bar X^2/(1 + \gamma_{XY})`$ in the bivector $`\bar X = X \wedge Y`$, with $`\bar X^3 = (\gamma_{XY}^2 - 1)\bar X`$, which is Observation 4.1 and (41) of Cisło, Oziewicz and Page, so it needs no square root; and step 8's reduced momenta are $`k_i = m_i \bar X_{Z X_i}(Z)`$. Checked exactly with SymPy; the triangle also numerically; OI6 proved in Lean. No new prediction.
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
 
 **Status.** Analysis note, step 5 of the ladder. Theorem prefix **OI**. Companion
 script: [`src/verify_observer_idempotents.py`](../src/verify_observer_idempotents.py)
-(Parts A to H; §11). Prompted by Bill Page, 20 November 2026: a correspondence on
+(Parts A to H; §11); OI6, added 7 December 2026, is checked in
+[`src/verify_composite_boosts.py`](../src/verify_composite_boosts.py), Part A, and in Lean. Prompted by Bill Page, 20 November 2026: a correspondence on
 null-vector models of observers asked whether observers as idempotents can compute a
 non-collinear composition and its Wigner rotation from products alone. Derivation and
 checks were drafted with Claude (Anthropic) and are subject to review, and no separate
@@ -24,7 +25,10 @@ and in which do they carry only a number?
 
 **Inherits.** From step 1: the gamma factor and binary velocity MC0, MC1, the pair
 groupoid MC2, the idempotent MC6. From step 2: the no-go theorem TV6, the rotation of
-TV7 and its example, the polynomial $`\det G`$ of TV8, and the open item TV-SP1.
+TV7 and its example, the polynomial $`\det G`$ of TV8, and the open item TV-SP1. For OI6 (added 7
+December 2026): Observation 4.1 and (41) of Cisło, Oziewicz and Page, read as in
+[`exponential_endomorphism.md`](../supplement/exponential_endomorphism.md) EE6, and step 8's
+reduced momenta (MD1).
 
 **Retracts or corrects.** Nothing. Two earlier statements are sharpened:
 
@@ -138,6 +142,53 @@ So the product of two observer idempotents is the boost between them, with weigh
 $`\cosh(r/2)`$. This is the analogue of Oziewicz (2007, eq. (9)),
 $`qp = \mathrm{tr}(qp)\{p + \varpi(p, q)\}`$: a scalar part and a part carrying the binary
 velocity.
+
+**Proposition OI6.** (Added 7 December 2026: the boost without square roots.) For bodies
+$`X, Y`$ let $`\bar X_{XY}`$ be the bivector $`X \wedge Y`$ acting on vectors,
+
+```math
+\bar X_{XY}(v)=X\,g(Y,v)-Y\,g(X,v)\qquad(v\in V).
+```
+
+Then:
+
+1. $`\bar X_{XY}`$ is $`g`$-antisymmetric, $`\bar X_{YX} = -\bar X_{XY}`$, $`\bar X_{XY}(X) = \gamma_{XY} v_{XY}`$ and $`\bar X_{XY}(Y) = \gamma_{XY} Y - X`$;
+2. $`\bar X_{XY}^3 = (\gamma_{XY}^2 - 1)\, \bar X_{XY} = \sinh^2 r_{XY}\; \bar X_{XY}`$;
+3. the boost of MC1, which $`L_{YX}`$ of OI0 induces on vectors by $`v \mapsto L_{YX} v \tilde L_{YX}`$, is the polynomial
+
+```math
+\mathrm{id}+\bar X_{XY}+\frac{\bar X_{XY}^2}{1+\gamma_{XY}} ,
+```
+
+   which carries $`X`$ to $`Y`$ and $`Y`$ to $`2\gamma_{XY} Y - X`$, preserves $`g`$, and is the identity on the orthogonal complement of $`\mathrm{span}(X, Y)`$;
+4. in step 8 (MD1), with $`c = 1`$, the reduced momentum of body $`i`$ relative to the centre $`Z`$ is $`k_i = m_i (X_i - \gamma_i Z) = m_i\, \bar X_{Z X_i}(Z)`$.
+
+Item 2 is the case $`m_X = x^3 - r^2 x`$ of Cisło, Oziewicz and Page, Observation 4.1, and
+$`\bar X_{XY}`$ is their rescaled endomorphism, which is $`\sinh`$ of the generator
+$`r \bar X_{XY}/\sinh r`$ (supplement EE6); item 3 is their (41). Unlike the rotor, the
+polynomial has no square root: a boost between bodies with rational components is a rational
+matrix, and identities among boosts can be checked exactly over $`\mathbb Q`$. Step 9
+([`composite_boosts.md`](composite_boosts.md)) uses this.
+
+*Proof.* Items 1 and 4 are direct, with $`g(X, X) = g(Y, Y) = -1`$. For item 2 write
+$`\bar X(v) = aX - bY`$ with $`a = g(Y, v)`$, $`b = g(X, v)`$. By item 1,
+
+```math
+\bar X^2(v)=(b-\gamma a)\,X+(a-\gamma b)\,Y,\qquad \bar X^3(v)=(\gamma^2-1)(aX-bY).
+```
+
+For item 3, item 1 gives $`\bar X^2(X) = (\gamma^2 - 1) X`$ and $`\bar X^2(Y) = (\gamma^2 - 1) Y`$, so
+the polynomial sends $`X`$ to $`X + (Y - \gamma X) + (\gamma - 1) X = Y`$ and $`Y`$ to
+$`Y + (\gamma Y - X) + (\gamma - 1) Y = 2\gamma Y - X`$; a vector orthogonal to $`X`$ and $`Y`$ is
+killed by $`\bar X`$. The isometry: for
+$`L = \mathrm{id} + \bar X + c\bar X^2`$ and antisymmetric $`\bar X`$,
+$`L^{\mathsf T_g} L = (\mathrm{id} - \bar X + c\bar X^2)(\mathrm{id} + \bar X + c\bar X^2) = \mathrm{id} + (2c - 1)\bar X^2 + c^2 \bar X^4`$,
+and $`\bar X^4 = (\gamma^2 - 1)\bar X^2`$ makes this $`\mathrm{id}`$ exactly when
+$`c^2(\gamma^2 - 1) + 2c - 1 = 0`$, which $`c = 1/(1 + \gamma)`$ satisfies. ∎ Proved in Lean (`lean/Oziewicz/BoostPolynomial.lean`: `gen_self`,
+`gen_cube`, `gen_antisymm`, `boost_X`, `boost_Y`, `boost_isometry`) for any module over any
+commutative ring with a symmetric bilinear form, $`X, Y`$ with $`g(X, X) = g(Y, Y) = -1`$ and any
+scalar $`c`$ with $`c(1 + \gamma) = 1`$ in place of $`1/(1 + \gamma)`$; and with SymPy for symbolic
+bodies in 3+1 ([`src/verify_composite_boosts.py`](../src/verify_composite_boosts.py), Part A).
 
 ---
 
@@ -449,6 +500,7 @@ ends with `ALL CHECKS PASSED`. Parts A to F and H are exact (SymPy); Part G is n
 | E | OI4: dimension, rank 1, inverses, failure to compose; OI3 (6) for a non-planar quadrilateral, its triangles, and their non-commuting rotations | exact rationals |
 | F | OI5 | exact rationals |
 | H | §6.3: $`L^2 = u_B u_A`$, the space-time split, $`e_X K e_X`$ for even $`K`$, the polar decomposition | symbolic on the hyperboloid; exact rationals |
+| `verify_composite_boosts.py` A | OI6 | symbolic bodies in 3+1 on the hyperboloid; step 8's $`k_i`$ for three rational bodies; Lean, `lean/Oziewicz/BoostPolynomial.lean` (§4) |
 | G | OI3, and angle = area; OI3 (6) for pentagons; the boost is parallel transport on rest spaces (§6.1) | 500 random triples and 200 random skew pentagons, speeds up to $`0.95`$, errors below $`10^{-12}`$; transport by projection, error falling as $`1/N`$ |
 
 ---
@@ -456,6 +508,10 @@ ends with `ALL CHECKS PASSED`. Parts A to F and H are exact (SymPy); Part G is n
 ## References
 
 - Z. Oziewicz, "Relativity groupoid, instead of relativity group", *Int. J. Geom. Methods Mod. Phys.* 4 (2007), [arXiv:math/0608770](https://arxiv.org/abs/math/0608770). §4, eqs. (4)-(9), and §7, eq. (21), read in v2.
+- J. Cisło, Z. Oziewicz and W. S. Page, "Exponential of Endomorphism with Minimal Polynomial", in
+  *Scientific Legacy of Professor Zbigniew Oziewicz*, World Scientific 2023, Chapter 5,
+  [DOI](https://doi.org/10.1142/9789811271151_0005). Observation 4.1 and (41), read as in
+  [`exponential_endomorphism.md`](../supplement/exponential_endomorphism.md) (for OI6).
 - D. Hestenes, *Space-Time Algebra*, Gordon and Breach (1966).
 - D. Hestenes, "Proper particle mechanics", *J. Math. Phys.* 15 (1974) 1768-1777, [PDF](https://davidhestenes.net/geocalc/pdf/Proper_mechanics.pdf).
 - R. da Rocha and J. Vaz Jr., "Conformal structures and twistors in the paravector model of spacetime", [arXiv:math-ph/0412074](https://arxiv.org/abs/math-ph/0412074). The idempotent $`(1 + \gamma_0)/2`$ and $`\mathrm{Cl}(1, 3) \cong M_2(\mathbb H)`$.

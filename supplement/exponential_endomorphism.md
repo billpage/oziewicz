@@ -428,6 +428,32 @@ it (EE5). Must-fail variants: a wrong root, the printed (28), and the printed (7
 `20261206-161534-verify_exponential_endomorphism`, FriCAS 1.4.0, 6 December 2026: 18 tests,
 `unexpected failures: 0`, `expected failures: 4`, `unexpected passes: 0`.
 
+## 9b. Applications to the analysis ladder
+
+Added 7 December 2026. The paper's Observation 4.1 and EE6 apply to the boosts of the ladder.
+
+- **The boost of a pair is a polynomial in the pair's bivector** (OI6 in
+  [`observer_idempotents.md`](../analysis/observer_idempotents.md#4-two-bodies)). For bodies
+  $`X, Y`$ with $`\gamma = -g(X, Y)`$, the bivector $`X \wedge Y`$ acting on vectors,
+  $`\bar X(v) = X\, g(Y, v) - Y\, g(X, v)`$, has $`\bar X^3 = (\gamma^2 - 1) \bar X = \sinh^2 r\, \bar X`$,
+  the case $`m_X = x^3 - r^2 x`$ of Observation 4.1 with $`\bar X = \sinh X`$ (EE6), and (41)
+  becomes $`L_{YX} = \mathrm{id} + \bar X + \bar X^2/(1 + \gamma)`$, the boost of MC1. It has no
+  square root, so a boost between bodies with rational components is a rational matrix.
+  Proved in Lean over any commutative ring (`lean/Oziewicz/BoostPolynomial.lean`).
+- **The composite of two boosts** (step 9,
+  [`composite_boosts.md`](../analysis/composite_boosts.md)). The paper's machinery gives the
+  composite $`C = L_{ZY} L_{YX}`$ in the same form: its rescaled generator
+  $`\bar X_C = (C - C^{-1})/2`$ is a rational multiple of $`X \wedge Y + Y \wedge Z + X \wedge Z`$,
+  $`\bar X_C^3 = \sinh^2 a\, \bar X_C`$, and $`C = \mathrm{id} + \bar X_C + \bar X_C^2/(1 + \cosh a)`$.
+  The minimal polynomial of $`\bar X_C`$ is therefore the degree-3 case, never the degree-4 case
+  with roots $`\pm \sinh a, \pm i \sin\beta`$ (Problem 6.2 in EE6; EE10): the composite of two boosts is a pure boost
+  along an axis through the two equal-mass centres, with no rotation of its own. An earlier
+  proposal in the conversation that led to step 9 expected $`\beta \ne 0`$; the checks showed
+  $`\beta = 0`$ always. The Wigner rotation belongs to the composite together with an observer
+  (CB4).
+- **Step 8.** The reduced momentum of body $`i`$ relative to the centre $`Z`$ of MD1 is
+  $`k_i = m_i \bar X_{Z X_i}(Z)`$ (with $`c = 1`$): the pair's bivector applied to the centre.
+
 ## 10. Open items
 
 - **EE-SP1.** Problem 9.1: re-derive Lounesto's exponential of an isoclinic generator
