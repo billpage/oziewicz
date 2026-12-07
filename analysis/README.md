@@ -56,10 +56,11 @@ title, and `check_abstracts` keeps the two copies equal.
   the centre's space inversion exchanges the reduced momenta, not the momenta,
   which no Lorentz transformation can exchange. CB1, CB2, the exchange and the
   rotor identities of CB5 and CB6 are proved in Lean; the rest is checked
-  exactly with SymPy and numerically. The mathematics is classical hyperbolic
-  geometry (two half-turns make a translation); Tuynman (2013) writes the area
-  through the midpoints, and the observer dependence and CB6 (3) were not found
-  stated in the papers read. No new prediction.
+  exactly with SymPy, CB5 and CB6 also with Sage's Clifford algebra, and
+  numerically. The mathematics is classical hyperbolic geometry (two half-turns
+  make a translation); Tuynman (2013) writes the area through the midpoints, and
+  the observer dependence and CB6 (3) were not found stated in the papers read.
+  No new prediction.
 - **8.** **[`mass_centre_dynamics.md`](mass_centre_dynamics.md)** \
   Step 1 found that Oziewicz's mass centre $`Z`$ comes with a balance law but no
   force law (MC-SP2), and Souriau showed that bodies which each keep their own

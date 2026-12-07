@@ -105,6 +105,7 @@ check(f"four boosts: the rotor is m45 m34 m23 m12, with A rev(A) = det of the mi
       Rt == m[3] * m[2] * m[1] * m[0] and A4 * A4.transpose() == Gm.det() * Cl.one()
       and action(Rt) == boost(X5[3], X5[4]) * boost(X5[2], X5[3]) * boost(X5[1], X5[2]) * boost(X5[0], X5[1]))
 
-print(f"Sage {version()}")
+from sage.version import version as sage_version
+print(f"Sage {sage_version}")
 print("CHECKS", CHECKS)
 print("FAILURES", FAILURES)
