@@ -1,6 +1,6 @@
 # Two boosts make a boost: the composite through the mass centres, and the observer's Wigner rotation
 
-> Textbooks say that two boosts in different directions compose to a boost and a rotation, the Thomas-Wigner rotation of OI3. This note asks what the composite is without reference to an observer. **Definition CB0**: for bodies $`X, Y`$ the boost $`L_{YX}`$ is OI6's polynomial in the bivector $`X \wedge Y`$, and $`P_u`$ is the space inversion of the observer along $`u`$, which fixes $`u`$ and reverses its rest space. **Proposition CB1**: $`L_{YX} = P_Y P_m = P_m P_X`$, where $`m = X + Y`$ points along the mass centre of two equal masses, and $`P_m`$ exchanges $`X`$ and $`Y`$; in the spacetime algebra this is Urbantke's product of two reflections, used in OI2. **Theorem CB2**: the composite of the boosts $`X \to Y \to Z`$ is $`C = L_{ZY} L_{YX} = P_{m'} P_m`$ with $`m' = Y + Z`$, so it is a pure boost: its rapidity $`a`$ is twice the distance between the two centres in velocity space, it moves only the plane of $`m`$ and $`m'`$, and it is the boost from $`m`$ to $`Cm`$ and the square of the boost from $`m`$ to $`m'`$. **Proposition CB3**: $`\cosh a = S^2/(2(1 + \gamma_{XY})(1 + \gamma_{YZ})) - 1`$ with $`S = 1 + \gamma_{XY} + \gamma_{YZ} + \gamma_{ZX}`$, the characteristic polynomial of $`C`$ is $`(x - 1)^2 (x^2 - 2x\cosh a + 1)`$, its generator is a rational multiple of $`X \wedge Y + Y \wedge Z + X \wedge Z`$, and $`\cosh(a/2) = \cosh(r_{XZ}/2) \cos(\theta/2)`$ with $`\theta`$ the Wigner angle of OI3, so $`a \le r_{XZ}`$, the hyperbolic midline inequality. **Proposition CB4**: every observer $`W`$ sees $`C`$ as the composite of the two boosts $`W \to P_m W \to CW`$, so $`\cosh(a/2) = \cosh(r_W/2) \cos(\theta_W/2)`$ for the rapidity $`r_W`$ from $`W`$ to $`CW`$ and the Wigner angle $`\theta_W`$ that $`W`$ sees; $`\theta_W = 0`$ exactly for observers on the axis of $`C`$, and $`\theta_W`$ tends to $`\pi`$ far from it. The Wigner rotation belongs to the composite together with an observer, not to the composite. On step 2's example $`\cosh a = 5227/3848`$ against $`\gamma_{SC} = 37/24`$. **Proposition CB5**: in the spacetime algebra $`(1 + ZY)(1 + YX) = (Y + Z)(X + Y)`$, so the rotor of $`C`$ is a product of two vectors, with scalar part $`S`$. **Proposition CB6**: three boosts $`X_1 \to X_2 \to X_3 \to X_4`$ have the rotor $`(X_3 + X_4) X_3 (X_2 + X_3)(X_1 + X_2)`$, whose grade-4 part is $`X_4 \wedge X_3 \wedge X_2 \wedge X_1`$; so the composite is a screw, a boost with a rotation $`\beta`$ of its own, exactly when the four bodies are linearly independent, with $`\cosh(a/2)\cos(\beta/2)`$ and $`\sinh(a/2)\sin(\beta/2)`$ given by the Gram determinant and the gamma factors, and every observer sees a Wigner rotation of at least $`\beta`$; four coplanar bodies can even give a pure rotation. **Proposition CB7**: masses do not enter the boosts; for unequal masses the boost still factors through the mass centre, $`L_{YX} = L_{YZ} L_{ZX}`$, and the centre's space inversion exchanges the reduced momenta, not the momenta, which no Lorentz transformation can exchange. CB1, CB2, the exchange and the rotor identities of CB5 and CB6 are proved in Lean; the rest is checked exactly with SymPy, CB5 and CB6 also with Sage's Clifford algebra, and numerically. The mathematics is classical hyperbolic geometry (two half-turns make a translation); Tuynman (2013) writes the area through the midpoints, and the observer dependence and CB6 (3) were not found stated in the papers read. No new prediction.
+> Textbooks say that two boosts in different directions compose to a boost and a rotation, the Thomas-Wigner rotation of OI3. This note asks what the composite is without reference to an observer. **Definition CB0**: for bodies $`X, Y`$ the boost $`L_{YX}`$ is OI6's polynomial in the bivector $`X \wedge Y`$, and $`P_u`$ is the space inversion of the observer along $`u`$, which fixes $`u`$ and reverses its rest space. **Proposition CB1**: $`L_{YX} = P_Y P_m = P_m P_X`$, where $`m = X + Y`$ points along the mass centre of two equal masses, and $`P_m`$ exchanges $`X`$ and $`Y`$; in the spacetime algebra this is Urbantke's product of two reflections, used in OI2. **Theorem CB2**: the composite of the boosts $`X \to Y \to Z`$ is $`C = L_{ZY} L_{YX} = P_{m'} P_m`$ with $`m' = Y + Z`$, so it is a pure boost: its rapidity $`a`$ is twice the distance between the two centres in velocity space, it moves only the plane of $`m`$ and $`m'`$, and it is the boost from $`m`$ to $`Cm`$ and the square of the boost from $`m`$ to $`m'`$. **Proposition CB3**: $`\cosh a = S^2/(2(1 + \gamma_{XY})(1 + \gamma_{YZ})) - 1`$ with $`S = 1 + \gamma_{XY} + \gamma_{YZ} + \gamma_{ZX}`$, the characteristic polynomial of $`C`$ is $`(x - 1)^2 (x^2 - 2x\cosh a + 1)`$, its generator is a rational multiple of $`X \wedge Y + Y \wedge Z + X \wedge Z`$, and $`\cosh(a/2) = \cosh(r_{XZ}/2) \cos(\theta/2)`$ with $`\theta`$ the Wigner angle of OI3, so $`a \le r_{XZ}`$, the hyperbolic midline inequality. **Proposition CB4**: every observer $`W`$ sees $`C`$ as the composite of the two boosts $`W \to P_m W \to CW`$, so $`\cosh(a/2) = \cosh(r_W/2) \cos(\theta_W/2)`$ for the rapidity $`r_W`$ from $`W`$ to $`CW`$ and the Wigner angle $`\theta_W`$ that $`W`$ sees; $`\theta_W = 0`$ exactly for observers on the axis of $`C`$, and $`\theta_W`$ tends to $`\pi`$ far from it. The Wigner rotation belongs to the composite together with an observer, not to the composite. On step 2's example $`\cosh a = 5227/3848`$ against $`\gamma_{SC} = 37/24`$. **Proposition CB5**: in the spacetime algebra $`(1 + ZY)(1 + YX) = (Y + Z)(X + Y)`$, so the rotor of $`C`$ is a product of two vectors, with scalar part $`S`$. **Proposition CB6**: three boosts $`X_1 \to X_2 \to X_3 \to X_4`$ have the rotor $`(X_3 + X_4) X_3 (X_2 + X_3)(X_1 + X_2)`$, whose grade-4 part is $`X_4 \wedge X_3 \wedge X_2 \wedge X_1`$; so the composite is a screw, a boost with a rotation $`\beta`$ of its own, exactly when the four bodies are linearly independent, with $`\cosh(a/2)\cos(\beta/2)`$ and $`\sinh(a/2)\sin(\beta/2)`$ given by the Gram determinant and the gamma factors, and every observer sees a Wigner rotation of at least $`\beta`$; four coplanar bodies can even give a pure rotation; and any two boosts compose with no rotation of their own exactly when their four bodies are dependent. **Proposition CB7**: masses do not enter the boosts; for unequal masses the boost still factors through the mass centre, $`L_{YX} = L_{YZ} L_{ZX}`$, and the centre's space inversion exchanges the reduced momenta, not the momenta, which no Lorentz transformation can exchange. CB1, CB2, the exchange and the rotor identities of CB5 and CB6 are proved in Lean; the rest is checked exactly with SymPy, CB5 and CB6 also with Sage's Clifford algebra, and numerically. The mathematics is classical hyperbolic geometry (two half-turns make a translation); Tuynman (2013) writes the area through the midpoints; van Wyk (1999) states that two boosts out of one observer compose to a boost and classifies one family of three; the observer dependence and the criteria of CB6 were not found stated in the papers read. No new prediction.
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
 
@@ -65,13 +65,26 @@ statement is sharpened:
   product of two boosts into a rotation and a pure boost and give the Wigner angle in the form of
   OI3; as far as an automated summary of the PDF shows, they do not treat three boosts,
   classify the composite, or use midpoints.
+- Van Wyk (1999), read in full (a copy supplied by Bill Page, 7 December 2026). §XI sorts products
+  of boosts and rotations into three types: $`L(a, b, 0, \phi)`$, which leaves two space-like
+  vectors invariant (a pure boost in some plane), $`L(a, b, \theta, 0)`$, which leaves a time-like
+  vector invariant (a pure rotation of some observer), and the null type $`L(a, b)`$. He states that
+  the product of any two boosts always has the first type, citing his 1991 paper for the count of
+  parameters. His boosts $`L(\hat u, \phi)`$ are taken from one frame, so in our terms they are
+  $`L_{UO}`$ and $`L_{PO}`$ with a common observer $`O`$: this is CB6 (6) with a repeated body, and
+  CB2 (1) is its analogue for a shared body $`Y`$. He does not give the axis, the centres, the
+  rapidity or the observer dependence. He then classifies one product of three boosts whose
+  rotation axes coincide by whether $`\cos(\theta/2)\cosh(\phi/2)`$ is less than, equal to or greater than
+  1 (his (43), (55), (67)), the dependent case of CB6 (3), and adds that when the directions of
+  three or more boosts are independent one "must expect" more than five parameters; CB6 (3)
+  makes this a criterion. His decomposition (12), $`R(\hat n, \theta_1) L R(\hat n, \theta_2)`$ with
+  $`\theta_1 + \theta_2 = \theta_W`$ fixed, splits the Wigner angle between two rotations of the same
+  frame; it is not the change of observer of CB4.
 - Ben-Menahem (1985): abstract read; the Wigner rotation is separated from the product of two
-  boosts by three-space tensor algebra. Van Wyk (1999), from a search snippet only: among the
-  forms he lists, the product of two boosts always has one particular form, and classifying a
-  product of three is "more complicated". This may contain CB2 and part of CB6; it was not read (CB-SP3).
-- Not found in this search (7 December 2026): a statement that the composite of two boosts is
-  always a pure boost for the observers on the axis through the two equal-mass centres, that the
-  Wigner angle runs from $`0`$ to $`\pi`$ with the observer, or the criterion of CB6 (3).
+  boosts by three-space tensor algebra.
+- Not found in the papers read (7 December 2026): that the composite of two boosts is a pure boost
+  along the axis through the two equal-mass centres with rapidity twice their distance, that the
+  Wigner angle runs from $`0`$ to $`\pi`$ with the observer (CB4), or the criteria of CB6 (3) and (6).
 
 ---
 
@@ -309,6 +322,7 @@ S_4=1+\sum_{i < j}\gamma_{ij}+\gamma_{12}\gamma_{34}-\gamma_{13}\gamma_{24}+\gam
 
    and $`r_W \ge a`$, $`\theta_W \ge \beta`$, with equality on the axis of the screw. Every observer sees a Wigner rotation of at least $`\beta`$. For two boosts, $`\beta = 0`$, the second equation forces $`n \perp k`$, and the first is CB4.
 5. Four boosts $`X_1 \to \dots \to X_5`$: the rotor is $`(X_4 + X_5)(X_3 + X_4)(X_2 + X_3)(X_1 + X_2)`$, the product of the four consecutive midpoints, so the composite has a rotation of its own exactly when these four midpoints are linearly independent.
+6. Two arbitrary boosts $`L_{B_2A_2}`$ and $`L_{B_1A_1}`$, which need not share a body: the rotor $`(1 + B_2A_2)(1 + B_1A_1)`$ has grade-4 part $`B_2 \wedge A_2 \wedge B_1 \wedge A_1`$, so the product has a rotation of its own exactly when the four bodies are linearly independent, that is, when the two boost axes do not lie in one hyperbolic plane of velocity space. With $`G`$ the $`\gamma`$-matrix of $`(B_2, A_2, B_1, A_1)`$, $`S = \langle (1 + B_2A_2)(1 + B_1A_1)\rangle_0`$ and $`P_2 = (1 + \gamma_{A_1B_1})(1 + \gamma_{A_2B_2})`$: $`\mathrm{tr} = (S^2 - \det G)/P_2`$ and the coefficient of $`x^2`$ is $`2(S^2 + \det G)/P_2 - 2`$. CB2 (a shared body) and van Wyk's two boosts out of one observer (§1) are the cases with a repeated vector.
 
 *Proof.* Item 1: CB5 applied to the last two factors, and $`1 + X_4X_3 = (X_3 + X_4) X_3`$. For
 four vectors $`\langle abcd\rangle_0 = (a\cdot b)(c\cdot d) - (a\cdot c)(b\cdot d) + (a\cdot d)(b\cdot c)`$,
@@ -324,9 +338,11 @@ the unit bivector of the rest space of $`W`$ dual to $`k`$, which is $`\pm I kW`
 scalar part $`\cosh\tfrac{r_W}2\cos\tfrac{\theta_W}2`$ and grade-4 part
 $`\pm I \sinh\tfrac{r_W}2\sin\tfrac{\theta_W}2\,(n\cdot k)`$. That $`r_W \ge a`$ is the classical statement that
 a screw motion of hyperbolic space moves the points of its axis least; it and $`\theta_W \ge \beta`$ are
-checked numerically here. Item 5: CB5 applied to both pairs. ∎ Lean: `rotor_product3`,
+checked numerically here. Item 5: CB5 applied to both pairs. Item 6: as item 1, with the
+expansion of a product of two rotors. ∎ Lean: `rotor_product3`,
 `rotor_product4` (in any ring). SymPy: Part G, exact for four paths; Part H numerically for 2000
-random paths and observers.
+random paths and observers; item 6 exactly for two boosts out of one observer, two boosts with
+skew axes, two with coplanar axes, and a shared body (Part G).
 
 *Examples.* Add to step 2's $`S, B, C`$ a fourth body $`D`$ with velocity $`(2/7, -2/7, 4/7)`$. Then
 $`\det G_4 = -529/225`$, $`S_4 = 1753/120`$, $`P = 71669/2880`$, and the path $`S \to B \to C \to D`$
@@ -391,8 +407,9 @@ and $`r_{XZ} + r_{ZY} = r`$. ∎ SymPy: Part I, exact for two pairs of masses.
   2+1 dimensions every composite of boosts is a pure boost, a null rotation or a pure rotation.
 - **What composes.** The boosts compose to a boost, not to the boost between the end bodies.
   This is TV6 seen from the other side: no link built from the pair alone composes along the
-  pair groupoid, but two boosts are closed under composition up to the choice of pair. Three
-  are not.
+  pair groupoid, but two boosts that share a body are closed under composition up to the
+  choice of pair. Two boosts whose axes do not lie in one hyperbolic plane are not, and neither
+  are three boosts along a path that leaves such a plane (CB6).
 
 ---
 
@@ -417,12 +434,11 @@ and $`r_{XZ} + r_{ZY} = r`$. ∎ SymPy: Part I, exact for two pairs of masses.
   any masses, but the masses do not enter the boosts; the centre's space inversion exchanges the
   reduced momenta; nothing new for the dynamics.
 - **CB-SP3.** Literature. *Answered in part* (§1, read 7 December 2026): Tuynman (2013), O'Donnell
-  and Visser (2011), the abstract of Ben-Menahem (1985). Not read in full, because they are behind
-  the publisher's paywall: van Wyk (1984; 1991, which associates a triangle with the
-  decomposition; 1999, whose text, as shown by a search snippet, says that the product of any two
-  boosts has a special form and that classifying the product of three is "more complicated"),
-  Ben-Menahem (1985), Baylis and Jones (1988, on symmetry properties of products of boosts). CB2,
-  CB4 and CB6 may be there. Ungar's gyromidpoints and gyroparallelograms were not read. A
+  and Visser (2011), the abstract of Ben-Menahem (1985). Van Wyk (1999) read in full: it states CB2 (1) for two
+  boosts out of one observer and the dependent case of CB6 (3) for one family. Not read, because
+  they are behind the publisher's paywall: van Wyk (1984; 1991, which associates a triangle with
+  the decomposition), Ben-Menahem (1985), Baylis and Jones (1988, on symmetry properties of
+  products of boosts). CB4 and the criteria of CB6 may be there. Ungar's gyromidpoints and gyroparallelograms were not read. A
   textbook reference for the half-turn and midline statements is still wanted.
 - **CB-SP4.** Five or more boosts: a criterion, in terms of the bodies, for the composite to have
   no rotation of its own. The grade-4 part of a product of more than four vectors is not a single
@@ -433,7 +449,7 @@ and $`r_{XZ} + r_{ZY} = r`$. ∎ SymPy: Part I, exact for two pairs of masses.
 ## 13. Verification
 
 `PYTHONPATH=src python3 -u src/verify_composite_boosts.py` runs every check below and ends with
-`CHECKS 99` and `FAILURES []` (run of 7 December 2026, SymPy 1.14.0, NumPy 2.5.3, Python 3; about
+`CHECKS 103` and `FAILURES []` (run of 7 December 2026, SymPy 1.14.0, NumPy 2.5.3, Python 3; about
 two minutes). Parts A to E, G and I are exact (SymPy); Parts F and H are numerical (NumPy).
 
 | Part | What is checked | How |
@@ -444,7 +460,7 @@ two minutes). Parts A to E, G and I are exact (SymPy); Parts F and H are numeric
 | D | CB2 (2), (3), CB3 on the three triangles; OI3's $`25109/29341`$; Tuynman's $`\sin^2(\theta/2)`$ as the determinant of the unit midpoints (D11) | exact rationals and square roots |
 | E | CB4 for eight rational observers and an observer on the axis | exact |
 | F | the eigenvalues of CB2, CB3, CB4 | 2000 random triples and 2000 random observers, speeds up to 0.95; worst relative errors about $`10^{-13}`$ |
-| G | CB6 (2), (3): trace and $`x^2`$ coefficient; dependent bodies give $`(x - 1)^2(x^2 - 2cx + 1)`$ and, for $`c < 1`$, a fixed observer | exact, for two independent paths in 3+1, a coplanar path and a closed path |
+| G | CB6 (2), (3): trace and $`x^2`$ coefficient; dependent bodies give $`(x - 1)^2(x^2 - 2cx + 1)`$ and, for $`c < 1`$, a fixed observer; CB6 (6) for two arbitrary boosts | exact, for two independent paths in 3+1, a coplanar path and a closed path; four pairs of boosts |
 | H | CB6 (2), (4): eigenvalues from $`S_4`$, $`\det G_4`$, $`P`$; the observer equations; $`r_W \ge a`$, $`\theta_W \ge \beta`$ | 2000 random paths with a random observer each; worst errors about $`10^{-12}`$ |
 | I | CB7 | exact, masses 2 and 7, and 1 and 3 |
 
@@ -496,8 +512,8 @@ Second build, after CB6: `lean_build` of commit `53f8353`, 7 December 2026 (buil
   spacetime", [arXiv:math-ph/0405026](https://arxiv.org/abs/math-ph/0405026) (2004). $`L^2 = u_B u_A`$,
   read for OI §6.3.
 - C. B. van Wyk, "Momentum and spin of a particle with spin unity", *J. Math. Phys.* 40 (1999)
-  2716-2734, [doi:10.1063/1.532725](https://doi.org/10.1063/1.532725). Not read (paywalled); a
-  search snippet only. Also van Wyk, *Am. J. Phys.* 52 (1984) 853-854,
+  2716-2734, [doi:10.1063/1.532725](https://doi.org/10.1063/1.532725). Read in full, 7 December
+  2026: §II, eqs. (1)-(16); §V, eqs. (43), (48)-(51); §VI, (55); §VII, (67)-(68); §XI. Also van Wyk, *Am. J. Phys.* 52 (1984) 853-854,
   [doi:10.1119/1.13538](https://doi.org/10.1119/1.13538), and *J. Math. Phys.* 32 (1991) 425-430,
   [doi:10.1063/1.529429](https://doi.org/10.1063/1.529429), not read.
 - A. Ben-Menahem, "Wigner's rotation revisited", *Am. J. Phys.* 53 (1985) 62-66,

@@ -50,17 +50,20 @@ title, and `check_abstracts` keeps the two copies equal.
   of its own, exactly when the four bodies are linearly independent, with
   $`\cosh(a/2)\cos(\beta/2)`$ and $`\sinh(a/2)\sin(\beta/2)`$ given by the Gram
   determinant and the gamma factors, and every observer sees a Wigner rotation
-  of at least $`\beta`$; four coplanar bodies can even give a pure rotation.
-  **Proposition CB7**: masses do not enter the boosts; for unequal masses the
-  boost still factors through the mass centre, $`L_{YX} = L_{YZ} L_{ZX}`$, and
-  the centre's space inversion exchanges the reduced momenta, not the momenta,
-  which no Lorentz transformation can exchange. CB1, CB2, the exchange and the
-  rotor identities of CB5 and CB6 are proved in Lean; the rest is checked
-  exactly with SymPy, CB5 and CB6 also with Sage's Clifford algebra, and
-  numerically. The mathematics is classical hyperbolic geometry (two half-turns
-  make a translation); Tuynman (2013) writes the area through the midpoints, and
-  the observer dependence and CB6 (3) were not found stated in the papers read.
-  No new prediction.
+  of at least $`\beta`$; four coplanar bodies can even give a pure rotation; and
+  any two boosts compose with no rotation of their own exactly when their four
+  bodies are dependent. **Proposition CB7**: masses do not enter the boosts; for
+  unequal masses the boost still factors through the mass centre, $`L_{YX} =
+  L_{YZ} L_{ZX}`$, and the centre's space inversion exchanges the reduced
+  momenta, not the momenta, which no Lorentz transformation can exchange. CB1,
+  CB2, the exchange and the rotor identities of CB5 and CB6 are proved in Lean;
+  the rest is checked exactly with SymPy, CB5 and CB6 also with Sage's Clifford
+  algebra, and numerically. The mathematics is classical hyperbolic geometry
+  (two half-turns make a translation); Tuynman (2013) writes the area through
+  the midpoints; van Wyk (1999) states that two boosts out of one observer
+  compose to a boost and classifies one family of three; the observer dependence
+  and the criteria of CB6 were not found stated in the papers read. No new
+  prediction.
 - **8.** **[`mass_centre_dynamics.md`](mass_centre_dynamics.md)** \
   Step 1 found that Oziewicz's mass centre $`Z`$ comes with a balance law but no
   force law (MC-SP2), and Souriau showed that bodies which each keep their own

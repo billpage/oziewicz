@@ -22,7 +22,8 @@ Parts
      observers, and no rotation on the axis
   F  numerical (NumPy): 2000 random triples, speeds up to 0.95; 2000 random observers
   G  CB6, exact: three boosts X1 -> X2 -> X3 -> X4; trace and second coefficient of the
-     characteristic polynomial from S4, det G4 and the gammas of the path; four cases
+     characteristic polynomial from S4, det G4 and the gammas of the path; four cases; and
+     CB6 (6), two arbitrary boosts, four cases
   H  CB6, numerical: 2000 random paths with a random observer each: eigenvalues, the observer's
      pair (r_W, th_W) and the axis term |n.k|, r_W >= a, th_W >= beta
   I  CB7, exact: unequal masses
@@ -289,6 +290,27 @@ for name, Xs in paths.items():
         disc = sp.Poly(T.charpoly(x).as_expr(), x)
         check(f"G2 {name}: independent bodies: no eigenvalue 1 (no fixed observer, no fixed plane)",
               disc.eval(1) != 0)
+
+O_ = body(0, 0)
+pairs = {
+    "two boosts out of one observer (van Wyk 1999)": (O_, body(R(3, 5), 0), O_, body(R(2, 7), R(-2, 7), R(4, 7))),
+    "skew axes": (body(R(3, 5), 0), body(0, R(4, 5)), body(R(-3, 13), R(-4, 13)), body(R(2, 7), R(-2, 7), R(4, 7))),
+    "axes in one hyperbolic plane": (body(R(3, 5), 0), body(0, R(4, 5)), body(R(-3, 13), R(-4, 13)), body(R(5, 13), 0)),
+    "shared body (CB2)": (body(R(3, 5), 0), body(0, R(4, 5)), body(0, R(4, 5)), body(R(-3, 13), R(-4, 13))),
+}
+for name, (A1, B1, A2, B2) in pairs.items():
+    T = boost(A2, B2) * boost(A1, B1)
+    V4 = [B2, A2, B1, A1]
+    Gm = sp.Matrix(4, 4, lambda i, j: -ip(V4[i], V4[j]))
+    Sv = 1 + Gm[0, 1] + Gm[2, 3] + Gm[0, 1] * Gm[2, 3] - Gm[0, 2] * Gm[1, 3] + Gm[0, 3] * Gm[1, 2]
+    P2 = (1 + Gm[0, 1]) * (1 + Gm[2, 3])
+    dG = Gm.det()
+    chi = sp.Poly(T.charpoly(x).as_expr(), x)
+    cp = chi.all_coeffs()
+    check(f"G4 {name}: tr = (S^2 - det G)/P2, x^2 coefficient 2(S^2 + det G)/P2 - 2, det G = {dG}; "
+          f"eigenvalue 1 exactly when det G = 0",
+          sp.simplify(T.trace() - (Sv**2 - dG) / P2) == 0 and sp.simplify(cp[2] - (2 * (Sv**2 + dG) / P2 - 2)) == 0
+          and ((chi.eval(1) == 0) == (dG == 0)))
 
 # ------------------------------------------------------------------------------------------ H
 print("H. CB6 numerical: three boosts and an observer")
