@@ -189,6 +189,17 @@ corrected in
 is a set of events, not of places; or with `ker ev_X` over all of `F`, which contains
 `t`; or with the factor algebra (3.1.18), which is the algebra of an instant.
 
+### Pure boost
+
+A Lorentz transformation that moves only one time-like 2-plane, as a boost, and is the identity
+on its orthogonal complement: eigenvalues `1, 1, e^a, e^-a`. In the textbook sense a boost is
+"pure" *relative to a frame*: it carries the frame's time axis within such a plane, with no
+rotation of axes. A pure boost is pure relative to the observers on its axis and to no others.
+**Defined:** [`composite_boosts.md`](analysis/composite_boosts.md#4-two-boosts-make-a-boost),
+Theorem CB2, where the composite of two boosts is shown to be one. **Not to confuse with** the
+polar factor `L_ZX` of a composite relative to the observer `X` (OI3 (5)), which is pure relative
+to `X` but is not the composite.
+
 ### Reciprocity of clocks
 
 `Gamma_XY = Gamma_YX`, Oziewicz's symmetry of the gamma factor, (1.4.13) and Postulate
@@ -251,5 +262,10 @@ Proposition RV3;
 [`ternary_mass_centre.md`](analysis/ternary_mass_centre.md#6-the-no-go-theorem)
 Theorem TV6; as a product of observer idempotents,
 [`observer_idempotents.md`](analysis/observer_idempotents.md#5-three-bodies-the-loop-is-the-wigner-rotation)
-Theorem OI3. **Not to confuse with** a failure of associativity of the groupoid, which
+Theorem OI3. The angle depends on the observer: for the composite of two boosts it is
+zero for observers on the composite's axis and tends to `pi` far from it,
+[`composite_boosts.md`](analysis/composite_boosts.md#6-what-an-observer-sees) Proposition CB4. Three boosts among four linearly independent bodies
+compose to a screw, and then every observer sees at least its angle `beta`,
+[`composite_boosts.md`](analysis/composite_boosts.md#8-three-boosts-and-more) Proposition CB6.
+**Not to confuse with** a failure of associativity of the groupoid, which
 is automatic and carries no orientation.

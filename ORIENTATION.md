@@ -1,8 +1,8 @@
 # Orientation
 
 **A guide for a reader arriving with no context: what this repository is for, which
-words mean what, and what is established, open or retracted.** Current to step 7 of
-the ladder, 22 November 2026.
+words mean what, and what is established, open or retracted.** Current to step 9 of
+the ladder, 7 December 2026.
 
 ---
 
@@ -10,7 +10,7 @@ the ladder, 22 November 2026.
 
 | Where | What is there |
 |---|---|
-| [`analysis/`](analysis/README.md) | The derivation ladder, seven steps so far: [`mass_centre.md`](analysis/mass_centre.md) (1 November 2026), [`ternary_mass_centre.md`](analysis/ternary_mass_centre.md) (2 November), [`metric_free_body.md`](analysis/metric_free_body.md) and [`clock_centre.md`](analysis/clock_centre.md) (3 November), [`observer_idempotents.md`](analysis/observer_idempotents.md) (20 November), [`grammar_of_a_body.md`](analysis/grammar_of_a_body.md) (21–22 November) and [`heat_and_helicity.md`](analysis/heat_and_helicity.md) (22 November) |
+| [`analysis/`](analysis/README.md) | The derivation ladder, nine steps so far: [`mass_centre.md`](analysis/mass_centre.md) (1 November 2026), [`ternary_mass_centre.md`](analysis/ternary_mass_centre.md) (2 November), [`metric_free_body.md`](analysis/metric_free_body.md) and [`clock_centre.md`](analysis/clock_centre.md) (3 November), [`observer_idempotents.md`](analysis/observer_idempotents.md) (20 November), [`grammar_of_a_body.md`](analysis/grammar_of_a_body.md) (21–22 November) [`heat_and_helicity.md`](analysis/heat_and_helicity.md) (22 November), [`mass_centre_dynamics.md`](analysis/mass_centre_dynamics.md) (5 December) and [`composite_boosts.md`](analysis/composite_boosts.md) (7 December) |
 | [`supplement/`](supplement/README.md) | [`bodies_first.md`](supplement/bodies_first.md), his reading of relativity in his own terms; [`velocity_draft.md`](supplement/velocity_draft.md), a summary of an unpublished draft of 2004; [`oziewicz_on_science.md`](supplement/oziewicz_on_science.md), his views on the practice of science (§3 below); [`grassmann_to_clifford.md`](supplement/grassmann_to_clifford.md), his 1986 paper on Grassmann and Clifford algebras, with its 1997 sequel and the readings of Jadczyk and Sobczyk; [`magnetismo.md`](supplement/magnetismo.md), a summary of his lecture notes on electricity and magnetism (2014–2020), the source of his observer operators; [`cartan_calculus_in_sympy.md`](supplement/cartan_calculus_in_sympy.md), a tutorial on how the scripts in `src/` compute with forms and Cartan's calculus; [`fricas_package_spec.md`](supplement/fricas_package_spec.md), a specification for a coordinate-free FriCAS package; [`isometry_trivector.md`](supplement/isometry_trivector.md), a summary of his unpublished draft with Bill Page on isometries from trivectors (2009–2010); [`exponential_endomorphism.md`](supplement/exponential_endomorphism.md), his paper with Jerzy Cisło and Bill Page on the exponential of an endomorphism (2014–2023), checked and extended |
 | [`talks/`](talks/README.md) | His talk to the Natural Philosophy Alliance, 2009, as narrated slides; a talk introducing this repository, with the Grassmann–Clifford supplement as its example (2026) |
 | [`references/bibliography.md`](references/bibliography.md) | Links to the papers, with what was and was not checked for each |
@@ -48,8 +48,10 @@ exactly (by computer algebra where possible, numerically otherwise), and what
 remains unchecked.
 
 So far the ladder covers the kinematics of special relativity and the mass centre
-(steps 1 to 4), the algebra of observers (step 5) and the exterior calculus of a
-single body (steps 6 and 7). Quantum mechanics has not been taken up as such. It is
+(steps 1 to 4), the algebra of observers (step 5), the exterior calculus of a
+single body (steps 6 and 7), the dynamics of bodies in the clock of their mass centre
+(step 8) and the composite of two boosts, which is a pure boost whose Wigner rotation
+depends on the observer (step 9). Quantum mechanics has not been taken up as such. It is
 touched at two points: Pryce's difficulty with commuting coordinates (CS-SP4), and
 the spin of a fluid ring as a period of a closed momentum form, where the
 Bohr–Sommerfeld condition enters (HH6).
@@ -138,8 +140,8 @@ Einstein's), and *clock* is a covector, not a time.
 | Standing | Meaning | Items |
 |---|---|---|
 | Established | derived and checked exactly (or numerically, saying which) | Step 1: MC1 to MC6 (SymPy); MC7 on eight cases (SymPy). Step 2: TV1 to TV5, TV7 to TV10 (SymPy); TV6 proved by hand. Step 3: MF1 to MF3, MF9, MF10 (SymPy); MF4 to MF8, MF11 proved by hand with instances checked. Step 4: CS1, CS2, CS5 proved and checked (SymPy); CS3, CS4 on examples; CS6 for dust (SymPy). Step 5: OI1 to OI5 (SymPy). Step 6: GB1 to GB6 (SymPy). Step 7: HH1 to HH5 and HH7 (SymPy); HH6 by hand; HH8, HH9 granted finite order and polynomiality (proved by hand; SymPy for weights 2 and 3). Supplement: the RV results (SymPy), and 98 exact checks of the 2004 draft and its 2007 revision (SymPy; one side remark in (9.6) fails) |
-| Open | stated, not yet settled | MC-SP2, MC-SP4, MC-SP5; TV-SP3 to TV-SP5; MF-SP2 to MF-SP6; CS-SP1 to CS-SP5; OI-SP3 to OI-SP5; GB-SP2; HH-SP1 to HH-SP7; RV-SP2, RV-SP4; VD-SP1, VD-SP2. In part: MC-SP3 and MF-SP1 (by CS5, CS6), RV-SP1 (by MF6, MF7), TV-SP1 (by OI4, OI5), OI-SP2 (`observer_idempotents.md` §6.3), GB-SP3 (by HH7), GB-SP5 (by HH8, HH9: yes for forms); HH-SP4 now asks for Conjecture HH10 on vector-valued forms |
-| Answered | an open item since closed | MC-SP1 (CS3), MC-SP6, TV-SP2, RV-SP3 (TV5), OI-SP1 (GB3), GB-SP1 (HH4, HH5: no), GB-SP4 (HH3) |
+| Open | stated, not yet settled | MC-SP2, MC-SP4, MC-SP5; TV-SP3 to TV-SP5; MF-SP2 to MF-SP6; CS-SP1 to CS-SP5; OI-SP3 to OI-SP5; GB-SP2; HH-SP1 to HH-SP7; MD-SP1 to MD-SP5; CB-SP4; RV-SP2, RV-SP4; VD-SP1, VD-SP2. In part: MC-SP3 and MF-SP1 (by CS5, CS6), RV-SP1 (by MF6, MF7), TV-SP1 (by OI4, OI5), OI-SP2 (`observer_idempotents.md` §6.3), GB-SP3 (by HH7), GB-SP5 (by HH8, HH9: yes for forms), CB-SP3 (literature, paywalled papers unread); HH-SP4 now asks for Conjecture HH10 on vector-valued forms |
+| Answered | an open item since closed | MC-SP1 (CS3), MC-SP6, TV-SP2, RV-SP3 (TV5), OI-SP1 (GB3), GB-SP1 (HH4, HH5: no), GB-SP4 (HH3), CB-SP1 (CB6), CB-SP2 (CB7) |
 | Corrected | an earlier statement changed by a later note, which says how in its §0 | `mass_centre.md` §§8, 9 on the worldline (CS3), §6 on `mu_kl` (TV2, TV9); `bodies_first.md` §2 on the metric and position space (MF4, MF9), §4 on Pryce's problem (CS3), §6 on reciprocity (TV3); `grammar_of_a_body.md` §6 on what CS6 links (HH5) |
 | Retracted | withdrawn, kept with the reason | The June 2025 Project-chat summaries of *Many-body mass-centre* (not in this repository; see step 1, §0) and their applications to Pioneer, rotation curves, wide binaries and cosmic rays ([`supplement/bodies_first.md`](supplement/bodies_first.md) §7) |
 

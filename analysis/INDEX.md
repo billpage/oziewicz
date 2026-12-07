@@ -26,6 +26,7 @@ defined in the [glossary](../GLOSSARY.md).
 | GB | 6 | [`grammar_of_a_body.md`](grammar_of_a_body.md) |
 | HH | 7 | [`heat_and_helicity.md`](heat_and_helicity.md) |
 | MD | 8 | [`mass_centre_dynamics.md`](mass_centre_dynamics.md) |
+| CB | 9 | [`composite_boosts.md`](composite_boosts.md) |
 
 ## Results by note
 
@@ -97,6 +98,7 @@ defined in the [glossary](../GLOSSARY.md).
 | [Thm OI3](observer_idempotents.md#5-three-bodies-the-loop-is-the-wigner-rotation) | 5 | `e_X e_Z e_Y e_X = (1/8)(1+XZ)(1+ZY)(1+YX) e_X = prod cosh(r/2) H e_X`, `H` the Wigner rotation; `tan(theta/2) = sqrt(det G)/(1 + sum gamma)` = Aravind's (2); TV7's angle exactly; polygons: path-ordered product | `Lambda` and the angle formula are Urbantke's (1990; Chruściel-Urbantke 2025; Macfarlane); angle = area is Aravind's (1997); the idempotent form, for triangles and polygons, not found |
 | [Prop OI4](observer_idempotents.md#6-the-orientation-groupoid-in-the-algebra) | 6 | Corners `e_Y A e_X` are 4-dimensional; their unit elements form the gauge groupoid with isotropy `Spin(3)`; the boost section fails to compose by `H` | Answers TV-SP1 in part |
 | [Prop OI5](observer_idempotents.md#7-what-the-algebra-of-mc6-cannot-see) | 7 | Rank-one projectors have 1-dimensional corners, as postulate (8) of 2007 demands, and real loops: only the pair groupoid; `Cl(V, g)` has no `e_X` | — |
+| [Prop OI6](observer_idempotents.md#4-two-bodies) | 4 | On vectors `L_YX = id + Xbar + Xbar^2/(1 + gamma)`, `Xbar = X ∧ Y`, `Xbar^3 = (gamma^2 - 1) Xbar` (Observation 4.1, (41) of Cisło-Oziewicz-Page); `k_i = m_i Xbar_{Z X_i}(Z)` | Lean (`BoostPolynomial.lean`); added 7 Dec 2026 |
 
 ### Step 6: [`grammar_of_a_body.md`](grammar_of_a_body.md)
 
@@ -135,6 +137,20 @@ defined in the [glossary](../GLOSSARY.md).
 | [Prop MD3](mass_centre_dynamics.md#5-forces) | 5 | `D g(p,p) = 2 g(p, Dp)`; third law in the rest space of `Z`; `sum f_i = -(dV/dtau) Z/c^2` | Lean (`bc3620f`) |
 | [Prop MD4](mass_centre_dynamics.md#6-two-bodies-with-a-harmonic-interaction) | 6 | Harmonic binary: `omega^2 = kappa/mu_dyn`; `mu_12` of (2.2.9) is not `mu_dyn`; (2.2.10) with `sum eps_i` for `E_ZZ`; precession `2 pi lambda mu^2 omega ell` per period | Item 5: averaging, numerical support only |
 | [Prop MD5](mass_centre_dynamics.md#7-where-is-the-interaction-energy) | 7 | The bodies' energy centroid drifts; conservation places the interaction energy only up to `C/V`; energy-weighted places make velocity and momentum non-parallel | — |
+
+
+### Step 9: [`composite_boosts.md`](composite_boosts.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Def CB0](composite_boosts.md#2-setting) | 2 | Boost as OI6's polynomial; space inversion `P_u v = -v + 2 g(u,v) u / g(u,u)`; `m = X + Y`, `m' = Y + Z`, `C = L_ZY L_YX`, `S = 1 + sum gamma` | — |
+| [Prop CB1](composite_boosts.md#3-one-boost-is-two-space-inversions) | 3 | `L_YX = P_Y P_m = P_m P_X`; `P_m` exchanges `X` and `Y` | Lean; vector form of Urbantke's two reflections (OI2) |
+| [Thm CB2](composite_boosts.md#4-two-boosts-make-a-boost) | 4 | `L_ZY L_YX = P_m' P_m`: a pure boost in `span(m, m')`, rapidity twice the distance of the centres; `C = L_{Cm,m} = L_{m'm}^2` | Lean (factorization); classical as half-turns |
+| [Prop CB3](composite_boosts.md#5-the-invariants-of-the-composite) | 5 | `cosh a = S^2/(2(1+g_XY)(1+g_YZ)) - 1`; charpoly `(x-1)^2(x^2 - 2x cosh a + 1)`; generator `∝ X∧Y + Y∧Z + X∧Z`; `cosh(a/2) = cosh(r_XZ/2) cos(theta/2)`, `a <= r_XZ` | SymPy exact; numerical |
+| [Prop CB4](composite_boosts.md#6-what-an-observer-sees) | 6 | `C = L_{CW,U} L_{UW}`, `U = P_m W`; `cosh(a/2) = cosh(r_W/2) cos(theta_W/2)`; `cosh r_W = cosh a + abs(w_perp)^2 (cosh a - 1)`; `theta_W` from 0 on the axis towards `pi` | SymPy exact; numerical |
+| [Prop CB5](composite_boosts.md#7-in-the-spacetime-algebra) | 7 | `(1 + ZY)(1 + YX) = (Y + Z)(X + Y)` when `Y^2 = 1`; the rotor of `C` is a product of two vectors with scalar part `S` | Lean (`rotor_product`) |
+| [Prop CB6](composite_boosts.md#8-three-boosts-and-more) | 8 | Three boosts: rotor `(X3+X4) X3 (X2+X3)(X1+X2)`, scalar part `S4`, grade 4 `X4^X3^X2^X1`; a screw iff the bodies are independent, `cosh(a/2)cos(b/2) = abs(S4)/sqrt(8P)`, `sinh(a/2)sin(b/2) = sqrt(-det G4)/sqrt(8P)`; every observer sees at least `b`; four boosts: the midpoints; two arbitrary boosts: the same with `B2^A2^B1^A1` | Lean (rotor identities); SymPy exact; observer inequalities numerical |
+| [Prop CB7](composite_boosts.md#9-unequal-masses) | 9 | Unequal masses: no Lorentz map exchanges `p_X`, `p_Y`; `P_Z k_X = k_Y`, `P_Z p_X = p_Y + (eps_X - eps_Y) Z`; `L_YX = L_YZ L_ZX = P_(Y+Z) P_(Z+X)`; `m_X sinh r_XZ = m_Y sinh r_ZY` | SymPy exact |
 
 ## Open items
 
@@ -184,3 +200,7 @@ defined in the [glossary](../GLOSSARY.md).
 | [MD-SP3](mass_centre_dynamics.md#10-open-items) | Quantization with `M` as operator and the clock of `Z` as time; relation to Horwitz-Piron | open |
 | [MD-SP4](mass_centre_dynamics.md#10-open-items) | MD1 without a metric, with MF7's unit surface and SO5's Legendre map | open |
 | [MD-SP5](mass_centre_dynamics.md#10-open-items) | Radiation: a law taking `V` to null `G`, and the decrease of `M` | open |
+| [CB-SP1](composite_boosts.md#12-open-items) | Three boosts: when a pure boost, and the invariant angle | answered by CB6: pure iff the four bodies are dependent; screw invariants from `S4`, `det G4`, `P` |
+| [CB-SP2](composite_boosts.md#12-open-items) | Unequal masses: a factorization through the mass centre of MC3 | answered by CB7: factors through the centre; masses do not enter the boosts; nothing new for step 8 |
+| [CB-SP3](composite_boosts.md#12-open-items) | Literature | answered in part: van Wyk 1999 read in full (CB2 (1) for boosts out of one observer; one family of three); Tuynman 2013, O'Donnell-Visser 2011 via summary; van Wyk 1984/1991, Ben-Menahem 1985, Baylis-Jones 1988 paywalled; Ungar not read |
+| [CB-SP4](composite_boosts.md#12-open-items) | Five or more boosts: a criterion in the bodies for no rotation of its own | open |

@@ -14,6 +14,56 @@ Newest first: the most recent step is at the top, and the list runs back to
 step 1 at the bottom. Each entry is repeated word for word under the note's own
 title, and `check_abstracts` keeps the two copies equal.
 
+- **9.** **[`composite_boosts.md`](composite_boosts.md)** \
+  Textbooks say that two boosts in different directions compose to a boost and a
+  rotation, the Thomas-Wigner rotation of OI3. This note asks what the composite
+  is without reference to an observer. **Definition CB0**: for bodies $`X, Y`$
+  the boost $`L_{YX}`$ is OI6's polynomial in the bivector $`X \wedge Y`$, and
+  $`P_u`$ is the space inversion of the observer along $`u`$, which fixes $`u`$
+  and reverses its rest space. **Proposition CB1**: $`L_{YX} = P_Y P_m = P_m
+  P_X`$, where $`m = X + Y`$ points along the mass centre of two equal masses,
+  and $`P_m`$ exchanges $`X`$ and $`Y`$; in the spacetime algebra this is
+  Urbantke's product of two reflections, used in OI2. **Theorem CB2**: the
+  composite of the boosts $`X \to Y \to Z`$ is $`C = L_{ZY} L_{YX} = P_{m'}
+  P_m`$ with $`m' = Y + Z`$, so it is a pure boost: its rapidity $`a`$ is twice
+  the distance between the two centres in velocity space, it moves only the
+  plane of $`m`$ and $`m'`$, and it is the boost from $`m`$ to $`Cm`$ and the
+  square of the boost from $`m`$ to $`m'`$. **Proposition CB3**: $`\cosh a =
+  S^2/(2(1 + \gamma_{XY})(1 + \gamma_{YZ})) - 1`$ with $`S = 1 + \gamma_{XY} +
+  \gamma_{YZ} + \gamma_{ZX}`$, the characteristic polynomial of $`C`$ is $`(x -
+  1)^2 (x^2 - 2x\cosh a + 1)`$, its generator is a rational multiple of $`X
+  \wedge Y + Y \wedge Z + X \wedge Z`$, and $`\cosh(a/2) = \cosh(r_{XZ}/2)
+  \cos(\theta/2)`$ with $`\theta`$ the Wigner angle of OI3, so $`a \le r_{XZ}`$,
+  the hyperbolic midline inequality. **Proposition CB4**: every observer $`W`$
+  sees $`C`$ as the composite of the two boosts $`W \to P_m W \to CW`$, so
+  $`\cosh(a/2) = \cosh(r_W/2) \cos(\theta_W/2)`$ for the rapidity $`r_W`$ from
+  $`W`$ to $`CW`$ and the Wigner angle $`\theta_W`$ that $`W`$ sees; $`\theta_W
+  = 0`$ exactly for observers on the axis of $`C`$, and $`\theta_W`$ tends to
+  $`\pi`$ far from it. The Wigner rotation belongs to the composite together
+  with an observer, not to the composite. On step 2's example $`\cosh a =
+  5227/3848`$ against $`\gamma_{SC} = 37/24`$. **Proposition CB5**: in the
+  spacetime algebra $`(1 + ZY)(1 + YX) = (Y + Z)(X + Y)`$, so the rotor of $`C`$
+  is a product of two vectors, with scalar part $`S`$. **Proposition CB6**:
+  three boosts $`X_1 \to X_2 \to X_3 \to X_4`$ have the rotor $`(X_3 + X_4) X_3
+  (X_2 + X_3)(X_1 + X_2)`$, whose grade-4 part is $`X_4 \wedge X_3 \wedge X_2
+  \wedge X_1`$; so the composite is a screw, a boost with a rotation $`\beta`$
+  of its own, exactly when the four bodies are linearly independent, with
+  $`\cosh(a/2)\cos(\beta/2)`$ and $`\sinh(a/2)\sin(\beta/2)`$ given by the Gram
+  determinant and the gamma factors, and every observer sees a Wigner rotation
+  of at least $`\beta`$; four coplanar bodies can even give a pure rotation; and
+  any two boosts compose with no rotation of their own exactly when their four
+  bodies are dependent. **Proposition CB7**: masses do not enter the boosts; for
+  unequal masses the boost still factors through the mass centre, $`L_{YX} =
+  L_{YZ} L_{ZX}`$, and the centre's space inversion exchanges the reduced
+  momenta, not the momenta, which no Lorentz transformation can exchange. CB1,
+  CB2, the exchange and the rotor identities of CB5 and CB6 are proved in Lean;
+  the rest is checked exactly with SymPy, CB5 and CB6 also with Sage's Clifford
+  algebra, and numerically. The mathematics is classical hyperbolic geometry
+  (two half-turns make a translation); Tuynman (2013) writes the area through
+  the midpoints; van Wyk (1999) states that two boosts out of one observer
+  compose to a boost and classifies one family of three; the observer dependence
+  and the criteria of CB6 were not found stated in the papers read. No new
+  prediction.
 - **8.** **[`mass_centre_dynamics.md`](mass_centre_dynamics.md)** \
   Step 1 found that Oziewicz's mass centre $`Z`$ comes with a balance law but no
   force law (MC-SP2), and Souriau showed that bodies which each keep their own
@@ -163,7 +213,13 @@ title, and `check_abstracts` keeps the two copies equal.
   postulate (8) demands, and real loops, so the algebra of MC6 carries only the
   pair groupoid, and $`\mathrm{Cl}(V, g)`$ has no idempotent of this kind. The
   representation decides whether the algebra of observers sees the rotation.
-  Checked exactly with SymPy; the triangle also numerically. No new prediction.
+  **Proposition OI6**: on vectors the boost $`L_{YX}`$ is the polynomial
+  $`\mathrm{id} + \bar X + \bar X^2/(1 + \gamma_{XY})`$ in the bivector $`\bar X
+  = X \wedge Y`$, with $`\bar X^3 = (\gamma_{XY}^2 - 1)\bar X`$, which is
+  Observation 4.1 and (41) of Cisło, Oziewicz and Page, so it needs no square
+  root; and step 8's reduced momenta are $`k_i = m_i \bar X_{Z X_i}(Z)`$.
+  Checked exactly with SymPy; the triangle also numerically; OI6 proved in Lean.
+  No new prediction.
 - **4.** **[`clock_centre.md`](clock_centre.md)** \
   Step 3 found that a rotating body has no time function of its own and left
   open how its vorticity relates to Møller's spin (MF-SP1, MC-SP3). This note
